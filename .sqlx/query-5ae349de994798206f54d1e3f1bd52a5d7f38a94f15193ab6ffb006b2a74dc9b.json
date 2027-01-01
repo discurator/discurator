@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_connections",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "5ae349de994798206f54d1e3f1bd52a5d7f38a94f15193ab6ffb006b2a74dc9b"
+}

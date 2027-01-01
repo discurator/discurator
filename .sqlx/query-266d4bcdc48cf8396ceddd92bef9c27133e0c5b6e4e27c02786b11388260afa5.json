@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE copies SET updated_at = now(), revision = revision + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "266d4bcdc48cf8396ceddd92bef9c27133e0c5b6e4e27c02786b11388260afa5"
+}

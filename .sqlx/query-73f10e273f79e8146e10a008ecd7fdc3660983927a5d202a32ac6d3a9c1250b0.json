@@ -1,0 +1,137 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT suggested_copy_id, outcome AS \"outcome: Outcome\", copy_id, release_id,\n               release_created, copy_linked, reason, done_at\n        FROM suggested_copy_accept_items\n        WHERE collection_id = $1 AND ($2::suggested_copy_accept_outcome IS NULL OR outcome = $2)\n        ORDER BY position\n        LIMIT $3 OFFSET $4\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "suggested_copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "suggested_copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "outcome: Outcome",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_copy_accept_outcome",
+            "kind": {
+              "Enum": [
+                "pending",
+                "accepted",
+                "skipped"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "outcome"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "release_created",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "release_created"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "copy_linked",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "copy_linked"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "reason"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "done_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accept_items",
+            "name": "done_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "suggested_copy_accept_outcome",
+            "kind": {
+              "Enum": [
+                "pending",
+                "accepted",
+                "skipped"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "73f10e273f79e8146e10a008ecd7fdc3660983927a5d202a32ac6d3a9c1250b0"
+}

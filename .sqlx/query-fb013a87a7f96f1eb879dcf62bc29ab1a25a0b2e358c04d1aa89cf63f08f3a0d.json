@@ -1,0 +1,389 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id, t.kind AS \"kind: TransferKind\", t.relayed,\n                  t.state AS \"state: TransferState\",\n                  t.stopped_by AS \"stopped_by: StoppedBy\", t.error, t.source_agent_id,\n                  l.agent_id AS target_agent_id, t.source_media_library_id,\n                  t.target_media_library_id, t.holding_id, t.target_holding_id, t.rip_id,\n                  t.bulk_job_id, t.switched, t.created_by, t.created_at, t.finished_at, t.held,\n                  coalesce(w.paused IS NOT NULL, false) AS \"paused!\",\n                  coalesce(w.rests_until > now(), false) AS \"rests!\",\n                  (SELECT count(*) FROM transfer_files f WHERE f.transfer_id = t.id) AS \"files!\",\n                  (SELECT coalesce(sum(size), 0) FROM transfer_files f WHERE f.transfer_id = t.id)::bigint AS \"bytes!\",\n                  (SELECT count(*) FROM transfer_files f WHERE f.transfer_id = t.id AND f.state = 'placed') AS \"placed!\",\n                  (SELECT coalesce(sum(size), 0) FROM transfer_files f\n                   WHERE f.transfer_id = t.id AND f.state = 'placed')::bigint AS \"placed_bytes!\",\n                  (SELECT count(*) FROM transfer_files f WHERE f.transfer_id = t.id\n                   AND f.state IN ('sending', 'sent', 'fetching')) AS \"spooled!\",\n                  count(*) OVER () AS \"total!\"\n           FROM transfers t JOIN media_libraries l ON l.id = t.target_media_library_id\n           LEFT JOIN following_libraries w ON w.media_library_id = l.id\n           WHERE ($1::bigint IS NULL OR t.id = $1)\n             AND (cardinality($2::transfer_state[]) = 0 OR t.state = ANY($2))\n             AND ($3::bigint IS NULL OR t.source_media_library_id = $3\n                  OR t.target_media_library_id = $3)\n             AND ($4::bigint IS NULL OR t.holding_id = $4 OR t.target_holding_id = $4)\n             AND (t.kind = ANY($7) OR (cardinality($7::transfer_kind[]) = 0\n                                       AND (t.kind <> 'follow' OR $1 IS NOT NULL)))\n             AND ($8::bigint IS NULL OR t.source_agent_id = $8 OR l.agent_id = $8)\n             -- No schedule makes one.\n             AND (cardinality($9::text[]) = 0\n                  OR CASE WHEN t.created_by IS NOT NULL THEN 'user' ELSE 'server' END = ANY($9))\n             AND (NOT $11::boolean\n                  OR t.source_media_library_id = ANY($12::bigint[])\n                  OR t.target_media_library_id = ANY($12)\n                  OR t.holding_id = ANY($13::bigint[]) OR t.target_holding_id = ANY($13)\n                  OR t.rip_id IN (SELECT p.id FROM rips p JOIN media m ON m.id = p.medium_id\n                                  WHERE m.release_id = ANY($14::bigint[])))\n           ORDER BY CASE WHEN $10 THEN t.id ELSE -t.id END\n           LIMIT $5 OFFSET $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: TransferKind",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_kind",
+            "kind": {
+              "Enum": [
+                "copy",
+                "move",
+                "rip",
+                "follow",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "relayed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "relayed"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: TransferState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_state",
+            "kind": {
+              "Enum": [
+                "copying",
+                "removing",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "source_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "target_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "target_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "bulk_job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "bulk_job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "switched",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "switched"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "created_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "held",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "held"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "paused!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 20,
+        "name": "rests!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 21,
+        "name": "files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 22,
+        "name": "bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 23,
+        "name": "placed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 24,
+        "name": "placed_bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 25,
+        "name": "spooled!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 26,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "transfer_state[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "transfer_state",
+                  "kind": {
+                    "Enum": [
+                      "copying",
+                      "removing",
+                      "succeeded",
+                      "failed",
+                      "cancelled"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "transfer_kind[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "transfer_kind",
+                  "kind": {
+                    "Enum": [
+                      "copy",
+                      "move",
+                      "rip",
+                      "follow",
+                      "restore"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8",
+        "TextArray",
+        "Bool",
+        "Bool",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "fb013a87a7f96f1eb879dcf62bc29ab1a25a0b2e358c04d1aa89cf63f08f3a0d"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE discogs_accounts SET\n                discogs_user_id = $2, username = $3, verified_at = now(), refreshed_at = now()\n            WHERE collection_id = $1 AND token = $4\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "14acfe5200216b0693cf5f173e226af0bef67234eac5b81a2471d31874b5af83"
+}

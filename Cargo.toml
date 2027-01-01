@@ -1,0 +1,17 @@
+# Discurator: the server, the agent and the protocol they share, in one
+# workspace (ADR 0002).
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "1.10.0"
+edition = "2024"
+rust-version = "1.101"
+publish = false
+# MIT, except the Agent, which overrides it (ADR 0015).
+license = "MIT"
+
+[workspace.dependencies]
+discurator-protocol = { path = "crates/protocol" }
+discurator-drive = { path = "crates/drive" }

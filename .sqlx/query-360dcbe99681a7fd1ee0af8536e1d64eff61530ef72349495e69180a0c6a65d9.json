@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files\n         SET verification = $3, verified_at = now(), verified_by = $4,\n             found_size = $5, found_sha256 = $6, found_audio_sha256 = $7,\n             tags_sha256 = CASE WHEN $3::file_verification = 'intact' THEN tags_sha256 END, updated_at = now()\n         WHERE media_library_id = $1 AND path = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        {
+          "Custom": {
+            "name": "file_verification",
+            "kind": {
+              "Enum": [
+                "intact",
+                "changed",
+                "audio_changed",
+                "missing"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "360dcbe99681a7fd1ee0af8536e1d64eff61530ef72349495e69180a0c6a65d9"
+}

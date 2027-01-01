@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_links\n        SELECT s.* FROM linked_suggested_links l,\n             jsonb_populate_record(NULL::suggested_links, l.suggested_link) s\n        WHERE l.change_set_id = $1\n          AND CASE s.kind\n              WHEN 'release' THEN EXISTS (\n                  SELECT 1 FROM releases r WHERE r.id = s.release_id\n                    AND CASE s.source WHEN 'musicbrainz' THEN r.musicbrainz_id IS NULL\n                                      ELSE r.discogs_id IS NULL END)\n              ELSE EXISTS (\n                  SELECT 1 FROM artists a WHERE a.id = s.artist_id\n                    AND CASE s.source WHEN 'musicbrainz' THEN a.musicbrainz_id IS NULL\n                                      ELSE a.discogs_id IS NULL END)\n          END\n        ON CONFLICT DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "35b557e3750e3ab8b78f75c8c30c81f1bbf62a884c922f48d67857f037f895ae"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE discogs_imports SET releases_fetched = $3, releases_total = $4\n                WHERE collection_id = $1 AND started_at = $2 AND state = 'running'\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "18239a2bdca02f0c07c92baafa85f1689d3dfc44256b155e6e5030d6a5d50817"
+}

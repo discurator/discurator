@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO rip_sessions (drive_id, state, musicbrainz_id, toc, tracks)\n         VALUES ($1, 'ripping', 'lwHl8fGzJyLXQR33ug60E8jhf4k-', '1 1 200000 150', '{1}')\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "04a64a35a9a932c6c8810537208441a495cd7ef645d0056b8a4f9b723d4c7a8e"
+}

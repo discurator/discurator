@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO fill_in_pulls (state, user_id, fields, change_set_key)\n        VALUES ('running', $1, $2, $3)\n        ON CONFLICT (one) DO UPDATE\n        SET state = 'running', user_id = $1, fields = $2, change_set_key = $3,\n            started_at = now(), finished_at = NULL, error = NULL, stopped_by = NULL\n        WHERE fill_in_pulls.state <> 'running'\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e02af0a75bcf28756fcf20e3dda20f8de2aff37d4fd36d9a5e28b338a2a02ca5"
+}

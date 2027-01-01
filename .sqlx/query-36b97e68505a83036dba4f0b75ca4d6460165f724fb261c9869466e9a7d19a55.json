@@ -1,0 +1,98 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE releases\n        SET date = $2, barcode = $3, country = $4,\n            genres = $5, notes = $6, musicbrainz_id = $7, discogs_id = $8, release_type = $9,\n            musicbrainz_release_group_id = CASE WHEN $10 THEN $11::uuid\n                                                ELSE musicbrainz_release_group_id END,\n            packaging = CASE WHEN $12 THEN $13 ELSE packaging END,\n            comes_with = coalesce($14, comes_with),\n            status = CASE WHEN $15 THEN $16 ELSE status END,\n            original_date = CASE WHEN $17 THEN $18 ELSE original_date END,\n            updated_at = now(), revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Uuid",
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_type",
+            "kind": {
+              "Enum": [
+                "album",
+                "single",
+                "ep",
+                "compilation",
+                "live",
+                "soundtrack",
+                "other"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Uuid",
+        "Bool",
+        {
+          "Custom": {
+            "name": "release_packaging",
+            "kind": {
+              "Enum": [
+                "jewel_case",
+                "slim_jewel_case",
+                "super_jewel_box",
+                "digipak",
+                "digifile",
+                "digibook",
+                "book",
+                "box",
+                "cardboard_sleeve",
+                "gatefold_cover",
+                "plastic_sleeve",
+                "other",
+                "none"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Bool",
+        {
+          "Custom": {
+            "name": "release_status",
+            "kind": {
+              "Enum": [
+                "official",
+                "promotion",
+                "bootleg",
+                "pseudo_release",
+                "withdrawn",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36b97e68505a83036dba4f0b75ca4d6460165f724fb261c9869466e9a7d19a55"
+}

@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DISTINCT ON (s.token_id) s.token_id AS \"id!\", s.token_name AS \"name!\",\n               s.user_id, s.user_name,\n               (SELECT u.username FROM users u WHERE u.id = s.user_id) AS username,\n               EXISTS (SELECT 1 FROM personal_tokens t WHERE t.id = s.token_id)\n                   AS \"current!\"\n        FROM change_sets s\n        WHERE s.token_id IS NOT NULL AND ($2 OR s.user_id = $1)\n        ORDER BY s.token_id, s.id DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "token_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "token_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "user_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "user_name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "username",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "current!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "0f1838bd8606f543f1aac16213441f4637c89aa900262a2cdffff3a83e5f0eea"
+}

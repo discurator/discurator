@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT min(g) AS \"genre!\", count(*) AS \"count!\"\n        FROM releases r, unnest(r.genres) AS g\n        WHERE (NOT $2 OR EXISTS (\n            SELECT 1 FROM copies c WHERE c.release_id = r.id AND c.collection_id = ANY ($1)))\n        GROUP BY lower(g)\n        ORDER BY count(*) DESC, lower(g)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "genre!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e00285e92b633a2921c0e936b905a7f14262390a1c6012dbcf68b9507ca86c37"
+}

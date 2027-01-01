@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO medium_disc_ids (medium_id, disc_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b84302f549ed9af04c8f9fe9a0759ca2b4f64ad2ce42af53a1c1bb2d6d3afa17"
+}

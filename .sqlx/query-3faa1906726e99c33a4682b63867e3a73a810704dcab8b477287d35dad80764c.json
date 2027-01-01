@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT t.id, t.title_id AS \"title_id: TextId\",\n               t.artist_credit_id AS \"artist_credit_id: ArtistCreditId\"\n        FROM tracks t JOIN media m ON m.id = t.medium_id\n        WHERE m.release_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title_id: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "title_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "artist_credit_id: ArtistCreditId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "artist_credit_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "3faa1906726e99c33a4682b63867e3a73a810704dcab8b477287d35dad80764c"
+}

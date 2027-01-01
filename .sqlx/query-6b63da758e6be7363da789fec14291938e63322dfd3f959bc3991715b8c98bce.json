@@ -1,0 +1,49 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT sha256, audio_sha256,\n                  EXISTS (SELECT 1 FROM following_jobs w JOIN jobs j ON j.id = w.job_id\n                          WHERE w.job_id = $3 AND j.kind = 'holding_verify') AS \"own_check!\"\n           FROM library_files WHERE media_library_id = $1 AND path = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "own_check!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "6b63da758e6be7363da789fec14291938e63322dfd3f959bc3991715b8c98bce"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE release_images i SET position = o.position::integer, updated_at = now()\n        FROM unnest($1::bigint[]) WITH ORDINALITY AS o (id, position)\n        WHERE i.id = o.id AND i.position <> o.position\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "820bfb8551a196bcc376446c5dca4d13b01d3e8c19fb44700f8a6916fbf8de9a"
+}

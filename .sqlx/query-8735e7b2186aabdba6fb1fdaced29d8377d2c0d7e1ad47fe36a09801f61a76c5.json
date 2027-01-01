@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT to_path, message FROM transfer_files\n                 WHERE transfer_id = $1 AND failures >= $2 ORDER BY position LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "to_path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "message"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "8735e7b2186aabdba6fb1fdaced29d8377d2c0d7e1ad47fe36a09801f61a76c5"
+}

@@ -1,0 +1,111 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, holding_id AS \"holding_id!\", path, kind AS \"kind: LibraryFileKind\", sha256,\n                  audio_sha256, audio_format\n           FROM library_files WHERE media_library_id = $1 AND holding_id IS NOT NULL\n           ORDER BY path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "a92522bfe505d485222d7001410e473c41c26c206a6e4bbd32f7fc4885fd5a62"
+}

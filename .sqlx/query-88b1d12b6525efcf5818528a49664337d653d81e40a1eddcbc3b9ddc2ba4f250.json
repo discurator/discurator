@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT release_id AS \"release_id!\" FROM scan_changes\n               WHERE scan_id = $1 AND release_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "release_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "88b1d12b6525efcf5818528a49664337d653d81e40a1eddcbc3b9ddc2ba4f250"
+}

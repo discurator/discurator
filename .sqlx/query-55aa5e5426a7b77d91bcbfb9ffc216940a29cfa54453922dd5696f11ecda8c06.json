@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.state AS \"state: RipSessionState\", s.drive_id, d.agent_id, d.device\n           FROM rip_sessions s JOIN drives d ON d.id = s.drive_id WHERE s.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: RipSessionState",
+        "type_info": {
+          "Custom": {
+            "name": "rip_session_state",
+            "kind": {
+              "Enum": [
+                "inserted",
+                "ripping",
+                "ripped",
+                "cancelled",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "drive_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "drive_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "device",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "device"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "55aa5e5426a7b77d91bcbfb9ffc216940a29cfa54453922dd5696f11ecda8c06"
+}

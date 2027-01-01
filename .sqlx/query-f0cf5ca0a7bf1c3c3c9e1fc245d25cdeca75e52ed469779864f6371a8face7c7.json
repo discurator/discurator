@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.media_library_id FROM following_libraries f\n         WHERE f.kind = 'mirror'\n           AND NOT EXISTS (SELECT 1 FROM holdings s\n                           WHERE s.media_library_id = f.source_media_library_id\n                             AND s.release_id = $1\n                             AND NOT EXISTS (SELECT 1 FROM unfinished_restores r\n                                             WHERE r.holding_id = s.id))\n         ORDER BY f.media_library_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f0cf5ca0a7bf1c3c3c9e1fc245d25cdeca75e52ed469779864f6371a8face7c7"
+}

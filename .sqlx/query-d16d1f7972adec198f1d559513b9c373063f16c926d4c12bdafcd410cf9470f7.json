@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files f\n         SET verification = NULL, verified_at = NULL, verified_by = NULL, found_size = NULL,\n             found_sha256 = NULL, found_audio_sha256 = NULL\n         FROM following_libraries l\n         WHERE f.media_library_id = $1 AND l.media_library_id = $1\n           AND f.verification <> 'intact' AND f.sha256 = f.found_sha256\n           AND EXISTS (SELECT 1 FROM library_files s\n                       WHERE s.media_library_id = l.source_media_library_id AND s.path = f.path\n                         AND s.sha256 = f.sha256)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d16d1f7972adec198f1d559513b9c373063f16c926d4c12bdafcd410cf9470f7"
+}

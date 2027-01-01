@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.to_path, f.sha256, f.replaces_sha256, f.kept_path,\n                    t.kind = 'restore' AS \"restores!\"\n             FROM transfer_files f JOIN transfers t ON t.id = f.transfer_id\n             WHERE f.transfer_id = $1 AND f.state = 'sent' ORDER BY f.position LIMIT $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "to_path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "replaces_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "replaces_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "kept_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "kept_path"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "restores!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "718ad9dc8187233cbef9adaa9fb747ea50c3d3839fc78d01fc65d4e6d034af45"
+}

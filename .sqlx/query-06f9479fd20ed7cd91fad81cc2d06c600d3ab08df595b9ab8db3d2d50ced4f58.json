@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT finish FROM rip_sessions WHERE rip_id = $1 ORDER BY id DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "finish",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "finish"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "06f9479fd20ed7cd91fad81cc2d06c600d3ab08df595b9ab8db3d2d50ced4f58"
+}

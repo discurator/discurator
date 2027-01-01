@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT access_to_collection(k.id, $2, $3) AS \"access!: Access\"\n           FROM rips r JOIN discs d ON d.id = r.disc_id\n           JOIN copies c ON c.id = d.copy_id JOIN collections k ON k.id = c.collection_id\n           WHERE r.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "access!: Access",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access",
+            "kind": {
+              "Enum": [
+                "hidden",
+                "view",
+                "edit"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "1179983527391226c444c3067041a7f4c767534406f9151659912c35becb26cd"
+}

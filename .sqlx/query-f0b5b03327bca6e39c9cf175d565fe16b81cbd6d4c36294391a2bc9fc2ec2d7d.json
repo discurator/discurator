@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM trashed_files\n                     WHERE media_library_id = $1 AND (path = $2 OR starts_with(path, $2 || '/'))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f0b5b03327bca6e39c9cf175d565fe16b81cbd6d4c36294391a2bc9fc2ec2d7d"
+}

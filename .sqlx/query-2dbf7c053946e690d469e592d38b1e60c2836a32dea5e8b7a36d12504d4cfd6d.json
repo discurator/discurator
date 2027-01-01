@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT username, discogs_user_id, connected_at, verified_at\n         FROM discogs_connections WHERE user_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_connections",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_connections",
+            "name": "discogs_user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "connected_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_connections",
+            "name": "connected_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "verified_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_connections",
+            "name": "verified_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2dbf7c053946e690d469e592d38b1e60c2836a32dea5e8b7a36d12504d4cfd6d"
+}

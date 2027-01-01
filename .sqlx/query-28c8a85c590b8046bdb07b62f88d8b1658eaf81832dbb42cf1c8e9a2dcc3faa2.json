@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs SET state = 'failed', error = $2 WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "28c8a85c590b8046bdb07b62f88d8b1658eaf81832dbb42cf1c8e9a2dcc3faa2"
+}

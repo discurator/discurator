@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET paused = NULL, paused_at = NULL, rests_until = NULL,\n                 answer = $2, answered_by = $3, answered_at = now()\n             WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "removal_answer",
+            "kind": {
+              "Enum": [
+                "remove",
+                "keep"
+              ]
+            }
+          }
+        },
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c0a6d717d43262bcee26a9fb133ae8169398013aa2cd289d80e55bfc99b0a1e7"
+}

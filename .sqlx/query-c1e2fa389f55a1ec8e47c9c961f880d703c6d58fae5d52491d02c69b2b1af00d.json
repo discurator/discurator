@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.drive_id FROM rip_sessions s JOIN drives d ON d.id = s.drive_id\n         WHERE d.agent_id = $1 AND d.device = $2 AND s.state = 'ripping' AND s.disc_id = $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "drive_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "drive_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c1e2fa389f55a1ec8e47c9c961f880d703c6d58fae5d52491d02c69b2b1af00d"
+}

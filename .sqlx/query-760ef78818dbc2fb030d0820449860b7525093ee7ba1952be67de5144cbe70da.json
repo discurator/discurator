@@ -1,0 +1,290 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT d.id, d.agent_id, d.name, d.device, d.vendor, d.model, d.serial, d.port,\n               d.present, d.looked_up_offset, d.offset_override, d.read_speed,\n               d.slow_below_percent, d.slow_below_times, d.first_seen_at, d.last_seen_at,\n               d.tray AS \"tray: StoredTray\", d.cache_setting, d.cache_kib, d.c2_setting,\n               f.features AS \"features?: Json<DriveFeatures>\",\n               f.detected_at AS \"detected_at?\"\n        FROM drives d LEFT JOIN drive_features f ON f.drive_id = d.id\n        WHERE d.agent_id = $1\n        ORDER BY d.present DESC, d.device, d.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "device",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "device"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "vendor",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "vendor"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "model",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "model"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "serial",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "serial"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "port",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "port"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "present",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "present"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "looked_up_offset",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "looked_up_offset"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "offset_override",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "offset_override"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "read_speed",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "read_speed"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "slow_below_percent",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "slow_below_percent"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "slow_below_times",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "slow_below_times"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "first_seen_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "first_seen_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "last_seen_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "last_seen_at"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "tray: StoredTray",
+        "type_info": {
+          "Custom": {
+            "name": "drive_tray",
+            "kind": {
+              "Enum": [
+                "open",
+                "closed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "tray"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "cache_setting",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "cache_setting"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "cache_kib",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "cache_kib"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "c2_setting",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "c2_setting"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "features?: Json<DriveFeatures>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "drive_features",
+            "name": "features"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "detected_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "drive_features",
+            "name": "detected_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "760ef78818dbc2fb030d0820449860b7525093ee7ba1952be67de5144cbe70da"
+}

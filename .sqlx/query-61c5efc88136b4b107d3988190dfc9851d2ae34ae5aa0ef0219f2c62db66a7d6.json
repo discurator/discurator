@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums f\n         SET matched_at = NULL, suggestions = NULL, lookup_failed = NULL, updated_at = now()\n         FROM (SELECT id FROM found_albums\n               WHERE media_library_id = $1 AND state = 'pending'\n                 AND ($2::bigint[] IS NULL OR id = ANY($2))\n               ORDER BY id FOR NO KEY UPDATE) AS waiting\n         WHERE f.id = waiting.id RETURNING f.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "61c5efc88136b4b107d3988190dfc9851d2ae34ae5aa0ef0219f2c62db66a7d6"
+}

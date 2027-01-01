@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH ours AS (\n               SELECT track_id,\n                      -- What a verify found there, if that is something else.\n                      CASE WHEN found_sha256 IS NULL THEN coalesce(audio_sha256, sha256)\n                           ELSE coalesce(found_audio_sha256, found_sha256) END AS audio\n               FROM library_files\n               WHERE media_library_id = $1 AND holding_id IS NOT NULL\n                 AND verification IS DISTINCT FROM 'missing'\n           ), had AS (SELECT DISTINCT audio FROM ours),\n           tracks AS (SELECT DISTINCT track_id FROM ours WHERE track_id IS NOT NULL),\n           theirs AS (\n               SELECT f.holding_id, CASE WHEN f.holding_id IS NULL THEN f.rip_id END AS rip_id,\n                      f.size, f.kind = 'track' AS is_track, h.audio IS NOT NULL AS had,\n                      f.kind = 'track' AND h.audio IS NULL AND t.track_id IS NOT NULL AS other\n               FROM library_files f\n               LEFT JOIN had h ON h.audio = coalesce(f.audio_sha256, f.sha256)\n               LEFT JOIN tracks t ON t.track_id = f.track_id\n               WHERE f.media_library_id = $2 AND f.kind <> 'cover'\n                 AND (f.holding_id IS NULL OR NOT $3)\n           )\n           SELECT holding_id, rip_id,\n                  count(*) FILTER (WHERE is_track AND (had OR other)) AS \"tracks_there!\",\n                  count(*) FILTER (WHERE NOT had AND NOT other) AS \"missing!\",\n                  count(*) FILTER (WHERE other) AS \"outdated!\",\n                  coalesce(sum(size) FILTER (WHERE NOT had), 0)::bigint AS \"bytes!\"\n           FROM theirs GROUP BY holding_id, rip_id\n           HAVING count(*) FILTER (WHERE NOT had) > 0",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "tracks_there!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "missing!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "outdated!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "908f765f5520e3acc2b6c273beaff399a52833e1c4dbab9226e2b1a3ac23af34"
+}

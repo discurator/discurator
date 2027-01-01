@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT field AS \"field!\", count(*) AS \"count!\"\n        FROM fill_in_pull_items, unnest(filled) AS field\n        GROUP BY field\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "field!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "2b0230f978a6be220759ddc8fb5045d3a2390b9c5286ac4a7d8424231f4144a7"
+}

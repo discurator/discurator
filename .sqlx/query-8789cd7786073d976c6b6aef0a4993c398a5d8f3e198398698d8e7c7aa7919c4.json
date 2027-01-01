@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, source_id AS \"source_id!\" FROM release_images\n           WHERE release_id = $1 AND source = $2 AND source_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "source_id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "source_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "image_source",
+            "kind": {
+              "Enum": [
+                "upload",
+                "cover_art_archive",
+                "discogs",
+                "apple_music"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "8789cd7786073d976c6b6aef0a4993c398a5d8f3e198398698d8e7c7aa7919c4"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums SET matched_at = NULL, suggestions = NULL, lookup_failed = NULL,\n                                   updated_at = now()\n           WHERE id = $1 AND state = 'pending' RETURNING media_library_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "219023ebe857856739e906780c007580b8f47d07471e7a714c54771027408809"
+}

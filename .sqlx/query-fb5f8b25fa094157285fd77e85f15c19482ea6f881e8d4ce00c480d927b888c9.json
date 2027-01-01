@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO suggested_links\n                (kind, release_id, artist_id, source, candidates, documents, best, lookup_failed)\n            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "Jsonb",
+        "Jsonb",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fb5f8b25fa094157285fd77e85f15c19482ea6f881e8d4ce00c480d927b888c9"
+}

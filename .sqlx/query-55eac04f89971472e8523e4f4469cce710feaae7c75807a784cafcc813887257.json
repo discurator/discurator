@@ -1,0 +1,90 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT g.user_group_id, c.id, c.name, c.owner_id, u.name AS owner_name,\n                u.username AS owner_username\n         FROM collection_user_group_grants g\n         JOIN collections c ON c.id = g.collection_id\n         JOIN users u ON u.id = c.owner_id\n         WHERE ($1::bigint IS NULL OR g.user_group_id = $1)\n           AND access_to_collection(c.id, $2, $3) >= 'view'\n         ORDER BY lower(c.name), lower(u.name), c.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_group_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collection_user_group_grants",
+            "name": "user_group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "owner_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "owner_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "owner_username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "55eac04f89971472e8523e4f4469cce710feaae7c75807a784cafcc813887257"
+}

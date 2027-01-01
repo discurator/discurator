@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS (\n            SELECT 1 FROM link_search_items i\n            LEFT JOIN releases r ON i.kind = 'release' AND r.id = i.object_id\n            LEFT JOIN artists a ON i.kind = 'artist' AND a.id = i.object_id\n            WHERE NOT i.done AND (r.discogs_id IS NULL AND r.id IS NOT NULL\n                                  OR a.discogs_id IS NULL AND a.id IS NOT NULL)) AS \"needs!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "needs!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ffa284b1a4e51dd62dcb5c639a956101c853ecbb5a8ce544b7eb412099c413c7"
+}

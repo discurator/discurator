@@ -1,0 +1,96 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH linked AS (\n               SELECT holding_id AS \"holding_id\", copy_id, 0 AS rank FROM found_albums\n               WHERE holding_id = ANY($1) AND copy_id IS NOT NULL\n               UNION\n               SELECT DISTINCT f.holding_id, d.copy_id, 1 FROM library_files f\n               JOIN rips r ON r.id = f.rip_id JOIN discs d ON d.id = r.disc_id\n               WHERE f.holding_id = ANY($1)\n           )\n           SELECT l.holding_id AS \"holding_id!\", l.copy_id AS \"copy_id!\",\n                  c.kind AS \"kind: crate::copies::CopyKind\", c.collection_id, k.name,\n                  access_to_collection(k.id, $2, $3) AS \"access!: Access\"\n           FROM linked l JOIN copies c ON c.id = l.copy_id\n           JOIN collections k ON k.id = c.collection_id\n           ORDER BY l.holding_id, l.rank, l.copy_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "copy_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "kind: crate::copies::CopyKind",
+        "type_info": {
+          "Custom": {
+            "name": "copy_kind",
+            "kind": {
+              "Enum": [
+                "physical",
+                "digital"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "access!: Access",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access",
+            "kind": {
+              "Enum": [
+                "hidden",
+                "view",
+                "edit"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "020be79f89779b438c2ec8e549eadd3e298a0e071fac314a5f2de2d8ce5fe599"
+}

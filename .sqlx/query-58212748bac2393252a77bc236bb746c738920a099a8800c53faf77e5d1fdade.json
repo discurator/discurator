@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT discogs_id FROM releases WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "discogs_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "58212748bac2393252a77bc236bb746c738920a099a8800c53faf77e5d1fdade"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE tracks\n        SET medium_id = $2, position = $3, number = $4, artist_credit_id = $5, length_ms = $6,\n            musicbrainz_recording_id = CASE WHEN $7 THEN $8::uuid\n                                            ELSE musicbrainz_recording_id END,\n            musicbrainz_track_id = CASE WHEN $7 THEN $9::uuid ELSE musicbrainz_track_id END,\n            isrcs = coalesce($10, isrcs)\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int2",
+        "Text",
+        "Int8",
+        "Int4",
+        "Bool",
+        "Uuid",
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7ad936ef5883c41c048d94def29bef5aab8c04310b3b87d429b4aba636eae02f"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings SET source_holding_id = NULL, removal = NULL, updated_at = now()\n         WHERE media_library_id = $1\n           AND (source_holding_id IS NOT NULL OR removal IS NOT NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a132267310a6eed0a8409fe18068de9ab404373f27d16d035f0035da43c6e85f"
+}

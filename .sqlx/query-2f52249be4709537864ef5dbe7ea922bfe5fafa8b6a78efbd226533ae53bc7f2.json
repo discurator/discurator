@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM removed_holding_files f USING removed_holdings r\n         WHERE r.id = f.removed_holding_id AND r.media_library_id = $1\n           AND f.trashed_file_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2f52249be4709537864ef5dbe7ea922bfe5fafa8b6a78efbd226533ae53bc7f2"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files m SET\n             kind = s.kind, track_id = s.track_id, rip_id = s.rip_id,\n             embedded_cover = s.embedded_cover,\n             -- A verify that finds the source's file changed forgets which tags\n             -- it has; the copy has them still.\n             tags_sha256 = coalesce(s.tags_sha256, m.tags_sha256), updated_at = now()\n         FROM holdings h JOIN library_files s ON s.holding_id = h.source_holding_id\n         WHERE h.media_library_id = $1 AND m.holding_id = h.id\n           AND s.path = m.path AND s.sha256 = m.sha256\n           AND (s.kind, s.track_id, s.rip_id, s.embedded_cover,\n                coalesce(s.tags_sha256, m.tags_sha256))\n               IS DISTINCT FROM (m.kind, m.track_id, m.rip_id, m.embedded_cover, m.tags_sha256)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0fa3c4ef767c9e9c03ba619ac548e38166f87e28ac18114f6d37fdddbe894f68"
+}

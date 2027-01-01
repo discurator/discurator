@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET admin_from_group = false WHERE admin_from_group",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "67635d7b6b52a91d117f6b292c591dfacabf8ff26760af133937e87ca9ee36d9"
+}

@@ -1,0 +1,108 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.*, (\n                   SELECT t.size FROM library_files t\n                   WHERE t.path = f.path AND t.sha256 = f.sha256\n                     AND t.media_library_id IN (\n                         f.media_library_id,\n                         (SELECT source_media_library_id FROM following_libraries\n                          WHERE media_library_id = f.media_library_id))\n                   LIMIT 1) AS size\n             FROM unnest($1::bigint[]) l (id)\n             CROSS JOIN LATERAL (\n                 SELECT media_library_id, path, sha256, holding_id, message, failures, next_try_at\n                 FROM following_failures\n                 WHERE media_library_id = l.id AND failing_since IS NOT NULL\n                 ORDER BY path LIMIT $2) f",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "message"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "failures",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "failures"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "next_try_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "next_try_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "0bd649cb999cb14f7f960f6caf34142c00c6047594cdfeb25b29cb6705984723"
+}

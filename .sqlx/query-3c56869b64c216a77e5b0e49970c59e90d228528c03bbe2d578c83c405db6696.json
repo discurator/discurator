@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n               SELECT 1 FROM bulk_job_items i\n               JOIN jobs j ON j.id = i.job_id\n               JOIN library_files f ON f.verified_by = i.job_id\n               JOIN following_libraries l ON l.media_library_id = f.media_library_id\n               JOIN holdings h ON h.id = f.holding_id\n               JOIN holdings s ON s.id = h.source_holding_id\n                              AND s.media_library_id = l.source_media_library_id\n               WHERE i.bulk_job_id = $1 AND f.verification <> 'intact' AND l.paused IS NULL\n                 AND j.finished_at > now() - interval '1 day'\n                 AND NOT EXISTS (SELECT 1 FROM following_failures w\n                                 WHERE w.media_library_id = f.media_library_id\n                                   AND w.path = f.path AND w.failing_since IS NOT NULL\n                                   AND w.failed_at > f.verified_at)) AS \"unsettled!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "unsettled!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3c56869b64c216a77e5b0e49970c59e90d228528c03bbe2d578c83c405db6696"
+}

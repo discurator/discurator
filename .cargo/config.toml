@@ -1,0 +1,36 @@
+[env]
+# sqlx's query macros check queries against the offline data in .sqlx/ instead
+# of a live database, so a build never connects anywhere. `cargo sqlx prepare`
+# overrides this to regenerate that data (see AGENTS.md).
+SQLX_OFFLINE = "true"
+# Four tests at a time per test binary, which is what fits the connections
+# sqlx's #[sqlx::test] can have: up to 5 for each test, all borrowed from one
+# pool of 20 per test binary (docs/agents/rewrite/tests.md). With more, tests
+# wait for one another's connections, which made the suite slower and timed
+# out under CI load (PoolTimedOut, #288). Set RUST_TEST_THREADS to override.
+RUST_TEST_THREADS = "4"
+# In debug builds, every request that changes something is checked to have
+# recorded its Changes in the edit history (`history::check`, #540).
+DISCURATOR_CHECK_HISTORY = "1"
+
+# Debug builds (and tests, whose profile inherits dev's) keep only line
+# tables (#571): enough for a backtrace to name each frame's file and line,
+# which is all CI and most local runs need, and much less to compile, link
+# and cache than full debug info. The dependencies keep none: their frames
+# still have names. For a debugger, override it for one build:
+# CARGO_PROFILE_DEV_DEBUG=full for the workspace's crates, and
+# --config 'profile.dev.package."*".debug="full"' for the dependencies too.
+# It is here rather than in Cargo.toml because the key of CI's build cache
+# is a hash of this file, so a change starts new entries (#576).
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Hashing a password is slow on purpose, and tens of times slower without
+# optimisation, which every test and debug server that signs in would wait for.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

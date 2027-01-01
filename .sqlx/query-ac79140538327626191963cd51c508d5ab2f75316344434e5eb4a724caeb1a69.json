@@ -1,0 +1,306 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, kind AS \"kind: JobKind\", agent_id, media_library_id, root_path,\n                  state AS \"state: JobState\", cancel_requested,\n                  stopped_by AS \"stopped_by: StoppedBy\", corrupted,\n                  operations AS \"operations: Json<Vec<Operation>>\", operation_count, error,\n                  created_by, scheduled, retry_of,\n                  (SELECT r.id FROM jobs r WHERE r.retry_of = j.id) AS retried_by,\n                  created_at, queued_at, started_at, finished_at\n           FROM jobs j WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: JobKind",
+        "type_info": {
+          "Custom": {
+            "name": "job_kind",
+            "kind": {
+              "Enum": [
+                "manual",
+                "finish_rip",
+                "discard_rip",
+                "holding_cover",
+                "holding_verify",
+                "holding_loudness",
+                "holding_replay_gain",
+                "remove_holding",
+                "empty_trash",
+                "holding_retag",
+                "holding_rename",
+                "settle_cut_off",
+                "library_scan",
+                "holding_rip_check",
+                "bulk_survey",
+                "transfer_copy",
+                "transfer_upload",
+                "transfer_download",
+                "transfer_clear_spool",
+                "mirror_holding",
+                "mirror_removal",
+                "follow_dry_run",
+                "transfer_clear_parts"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "root_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "root_path"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "state: JobState",
+        "type_info": {
+          "Custom": {
+            "name": "job_state",
+            "kind": {
+              "Enum": [
+                "planned",
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "cancel_requested",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "cancel_requested"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "corrupted",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "corrupted"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "operations: Json<Vec<Operation>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "operations"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "operation_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "operation_count"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "created_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "scheduled",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "scheduled"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "retry_of",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "retry_of"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "retried_by",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 16,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "queued_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "queued_at"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "finished_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      null,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "ac79140538327626191963cd51c508d5ab2f75316344434e5eb4a724caeb1a69"
+}

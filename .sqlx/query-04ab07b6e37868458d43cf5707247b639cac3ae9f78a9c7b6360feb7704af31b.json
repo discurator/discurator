@@ -1,0 +1,99 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, folder, album_key, state AS \"state: FoundAlbumState\", files_digest,\n                  holding_id\n           FROM found_albums WHERE media_library_id = $1 ORDER BY id FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "album_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "album_key"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: FoundAlbumState",
+        "type_info": {
+          "Custom": {
+            "name": "found_album_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "ignored"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "files_digest",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "files_digest"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "holding_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "04ab07b6e37868458d43cf5707247b639cac3ae9f78a9c7b6360feb7704af31b"
+}

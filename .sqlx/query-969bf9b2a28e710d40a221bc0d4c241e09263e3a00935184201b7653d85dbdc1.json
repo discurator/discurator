@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO media (id, release_id, position, title_id, format) OVERRIDING SYSTEM VALUE\n        VALUES (coalesce($5, nextval(pg_get_serial_sequence('media', 'id'))), $1, $2, $3, $4)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int2",
+        "Int8",
+        {
+          "Custom": {
+            "name": "medium_format",
+            "kind": {
+              "Enum": [
+                "cd",
+                "vinyl",
+                "cassette",
+                "dvd",
+                "blu_ray",
+                "digital_media",
+                "other"
+              ]
+            }
+          }
+        },
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "969bf9b2a28e710d40a221bc0d4c241e09263e3a00935184201b7653d85dbdc1"
+}

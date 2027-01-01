@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT holding_id AS \"holding_id!\" FROM following_removals\n           WHERE media_library_id = $1 AND holding_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "holding_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "9eab442bec5ea76df004d82a3b095d765a297cd361ad560774c7b5953ad726c4"
+}

@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.release_id, d.medium_id, r.staged_extras AS \"staged_extras: Json<Vec<Extra>>\"\n         FROM rips r JOIN discs d ON d.id = r.disc_id\n         WHERE r.id = $1 FOR NO KEY UPDATE OF r",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "staged_extras: Json<Vec<Extra>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "staged_extras"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8c734f71129c41790734448d22eba874100cb3260f904bc9263d7327d2e1dbc4"
+}

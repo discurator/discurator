@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.removed_holding_id, f.path, f.kind AS \"kind: LibraryFileKind\", f.size,\n                  f.sha256, f.audio_sha256\n           FROM removed_holdings r JOIN removed_holding_files f ON f.removed_holding_id = r.id\n           WHERE r.media_library_id = $1 AND f.trashed_file_id IS NULL\n             AND r.removal IS DISTINCT FROM 'keep'\n             AND ($2::bigint IS NULL OR r.id = $2)\n           ORDER BY f.removed_holding_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "removed_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "removed_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "audio_sha256"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "3b6c69885826c3046ee4cafe26d595b8a08697c72613cbec187eb28506e5bd34"
+}

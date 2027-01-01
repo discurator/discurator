@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries\n         SET source_media_library_id = $2, look_at = now(), stalled = 0, rests_until = NULL\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3073661559b3adc01d8df3a5687880331caadcc43c7ce1b9eb4c4bcf0b2cc03b"
+}

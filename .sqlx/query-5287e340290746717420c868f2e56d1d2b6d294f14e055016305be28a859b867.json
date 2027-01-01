@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE release_images SET kind = 'other', updated_at = now() WHERE release_id = $1 AND kind = 'front'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5287e340290746717420c868f2e56d1d2b6d294f14e055016305be28a859b867"
+}

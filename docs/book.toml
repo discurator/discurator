@@ -1,0 +1,26 @@
+# The install and admin docs (#787): an mdBook whose pages are docs/guide/.
+#   mdbook serve docs          # http://localhost:3000, rebuilt on every save
+#   docs/build.sh [<out>]      # the site as published, with the API reference
+# docs/agents/rewrite/docs-site.md says how it is built, checked and published.
+[book]
+title = "Discurator"
+description = "Install and run Discurator, a self-hosted tracker for CD collections and the media libraries ripped from them."
+authors = ["The Discurator contributors"]
+language = "en"
+src = "guide"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/discurator/discurator"
+edit-url-template = "https://github.com/discurator/discurator/edit/main/docs/{path}"
+site-url = "/"
+no-section-label = true
+# The website's colours and fonts, over mdBook's own (docs/theme/).
+additional-css = ["theme/colours.css", "theme/book.css"]
+additional-js = ["theme/theme.js"]
+
+[output.html.search]
+enable = true

@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT log, state = 'ripping' AS \"ripping!\" FROM rip_sessions WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "log",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "log"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "ripping!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "775703475c11e07ef75bd04cbb1fb20f8d733e86f1d05fac07f06e172d833d75"
+}

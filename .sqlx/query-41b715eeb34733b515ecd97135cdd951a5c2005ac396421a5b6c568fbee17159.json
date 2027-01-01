@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH due AS (\n            SELECT c.id, m.folder_id\n            FROM copies c CROSS JOIN LATERAL discogs_mapped_folder(c.collection_id, c.location_id) m\n            WHERE c.collection_id = $1 AND c.discogs_folder_id IS DISTINCT FROM m.folder_id\n            ORDER BY c.id\n            FOR NO KEY UPDATE OF c\n        )\n        UPDATE copies c SET discogs_folder_id = due.folder_id, updated_at = now(),\n                            revision = revision + 1\n        FROM due WHERE c.id = due.id\n        RETURNING c.id, c.location_id, c.release_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "41b715eeb34733b515ecd97135cdd951a5c2005ac396421a5b6c568fbee17159"
+}

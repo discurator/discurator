@@ -1,0 +1,89 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.size, f.state AS \"state: FileState\", t.source_agent_id,\n                  l.agent_id AS target_agent_id, t.relayed\n           FROM transfer_files f JOIN transfers t ON t.id = f.transfer_id\n           JOIN media_libraries l ON l.id = t.target_media_library_id\n           WHERE f.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "state: FileState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_file_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "sending",
+                "sent",
+                "fetching",
+                "placed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "target_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "relayed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "relayed"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2ee99a047ee1ffaaa0004f0c06cf11551870124cd84197c81bbf9849fec76392"
+}

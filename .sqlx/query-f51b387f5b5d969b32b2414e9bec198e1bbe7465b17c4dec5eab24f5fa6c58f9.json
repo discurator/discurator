@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM following_libraries WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f51b387f5b5d969b32b2414e9bec198e1bbe7465b17c4dec5eab24f5fa6c58f9"
+}

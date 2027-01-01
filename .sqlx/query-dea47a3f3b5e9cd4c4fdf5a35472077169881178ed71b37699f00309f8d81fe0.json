@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE releases SET revision = revision + 1, updated_at = now()\n        WHERE id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dea47a3f3b5e9cd4c4fdf5a35472077169881178ed71b37699f00309f8d81fe0"
+}

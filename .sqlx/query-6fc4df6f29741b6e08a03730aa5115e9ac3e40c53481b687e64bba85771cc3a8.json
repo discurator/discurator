@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO transfer_files\n             (transfer_id, position, from_path, to_path, kind, track_id, rip_id, size, sha256,\n              audio_sha256, audio_format, embedded_cover, tags_sha256, replaces_sha256,\n              keeps_replaced, whole_size)\n         SELECT $1, w.position::integer - 1, $2 || '/' || f.path, f.path, f.kind, f.track_id,\n                f.rip_id, coalesce(w.metadata, f.size), f.sha256, f.audio_sha256, f.audio_format,\n                f.embedded_cover, f.tags_sha256, w.replaces, w.keeps,\n                CASE WHEN w.metadata IS NOT NULL THEN f.size END\n         FROM unnest($3::bigint[], $4::text[], $5::boolean[], $6::bigint[])\n              WITH ORDINALITY w (id, replaces, keeps, metadata, position)\n         JOIN library_files f ON f.id = w.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8Array",
+        "TextArray",
+        "BoolArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6fc4df6f29741b6e08a03730aa5115e9ac3e40c53481b687e64bba85771cc3a8"
+}

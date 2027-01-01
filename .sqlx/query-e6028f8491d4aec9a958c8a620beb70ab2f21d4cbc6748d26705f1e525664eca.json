@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH matched AS (\n               SELECT id, folder, key.number, key.words FROM found_albums f\n               CROSS JOIN LATERAL (\n                   SELECT CASE WHEN f.release_choice IS NULL THEN f.suggestions -> 0\n                               ELSE (SELECT s FROM jsonb_array_elements(f.suggestions)\n                                                WITH ORDINALITY AS o(s, n)\n                                     WHERE CASE f.release_choice ->> 'from'\n                                               WHEN 'release' THEN\n                                                   s -> 'release_id' = f.release_choice -> 'release_id'\n                                               WHEN 'musicbrainz' THEN\n                                                   s -> 'musicbrainz_id' = f.release_choice -> 'musicbrainz_id'\n                                               WHEN 'discogs' THEN\n                                                   s -> 'discogs_id' = f.release_choice -> 'discogs_id'\n                                           END\n                                     ORDER BY n LIMIT 1)\n                          END AS goes_by\n               ) g\n               CROSS JOIN LATERAL (\n                   SELECT (CASE WHEN f.release_choice IS NULL THEN g.goes_by\n                                ELSE f.release_choice END ->> 'release_id')::bigint AS release_id\n               ) p\n               CROSS JOIN LATERAL (\n                   SELECT CASE $8::text\n                              WHEN 'strength' THEN\n                                  array_position('{weak,good,strong}', g.goes_by ->> 'strength')\n                              WHEN 'copy' THEN\n                                  CASE WHEN f.state = 'pending' AND f.release_choice IS NULL\n                                            AND g.goes_by IS NULL THEN NULL\n                                       ELSE array_position(\n                                           '{files_of_copy,new_digital_copy,holding_only}',\n                                           coalesce(f.copy_choice ->> 'kind',\n                                               CASE WHEN EXISTS (SELECT 1 FROM copies c\n                                                                 WHERE c.release_id = p.release_id\n                                                                   AND c.kind = 'physical')\n                                                        THEN 'files_of_copy'\n                                                    WHEN EXISTS (SELECT 1 FROM scans s\n                                                                 WHERE s.id = f.scan_id\n                                                                   AND s.collection_id IS NOT NULL)\n                                                        THEN 'new_digital_copy'\n                                                    ELSE 'holding_only' END))\n                                  END\n                          END AS number,\n                          CASE $8\n                              WHEN 'log' THEN lower(concat_ws(' ', f.logs -> 0 -> 'log' ->> 'engine',\n                                                              f.logs -> 0 -> 'log' ->> 'engine_version'))\n                              WHEN 'release' THEN lower(coalesce(\n                                  g.goes_by ->> 'title',\n                                  (SELECT coalesce(\n                                       (SELECT v.value FROM text_variants v\n                                        WHERE v.text_id = t.id AND v.tag = ANY($10::text[])\n                                        ORDER BY array_position($10, v.tag) LIMIT 1), t.original)\n                                   FROM releases r JOIN texts t ON t.id = r.title_id\n                                   WHERE r.id = p.release_id),\n                                  CASE WHEN f.release_choice ->> 'from' = 'tags' THEN f.title END))\n                          END AS words\n               ) key\n               WHERE media_library_id = $1\n                 AND ($2::found_album_state IS NULL OR state = $2)\n                 AND ($3::boolean IS NULL\n                      OR ($3 AND jsonb_array_length(coalesce(suggestions, '[]')) > 0)\n                      OR (NOT $3 AND matched_at IS NOT NULL\n                          AND jsonb_array_length(coalesce(suggestions, '[]')) = 0))\n                 AND ($4::text IS NULL OR suggestions -> 0 ->> 'strength' = $4)\n                 -- Folded together: folding is what costs, and it is by the call.\n                 AND ($5::text IS NULL\n                      OR p.release_id = ANY($11::bigint[])\n                      OR strpos(search_fold(concat_ws(E'\\n', folder, title, album_artist,\n                                                      g.goes_by ->> 'title', g.goes_by ->> 'artist')),\n                                (SELECT search_fold($5))) > 0)\n           )\n           SELECT ARRAY(SELECT id FROM matched\n                        ORDER BY number IS NULL,\n                                 CASE WHEN $9 THEN -number ELSE number END,\n                                 CASE WHEN NOT $9 THEN nullif(words, '') END,\n                                 CASE WHEN $9 THEN nullif(words, '') END DESC NULLS LAST,\n                                 CASE WHEN $8 = 'folder' AND $9 THEN lower(folder) END DESC,\n                                 lower(folder), id LIMIT $6 OFFSET $7)\n                      AS \"ids!\",\n                  (SELECT count(*) FROM matched) AS \"total!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ids!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "found_album_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "ignored"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Bool",
+        "TextArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e6028f8491d4aec9a958c8a620beb70ab2f21d4cbc6748d26705f1e525664eca"
+}

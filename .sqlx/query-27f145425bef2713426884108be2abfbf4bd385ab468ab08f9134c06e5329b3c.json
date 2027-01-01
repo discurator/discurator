@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.id, s.kind AS \"kind: SuggestedLinkKind\",\n               coalesce(s.release_id, s.artist_id) AS \"object_id!\",\n               s.source AS \"source: Source\", s.candidates\n        FROM suggested_links s\n        LEFT JOIN releases r ON r.id = s.release_id\n        LEFT JOIN artists a ON a.id = s.artist_id\n        WHERE ($1::suggested_link_kind IS NULL OR s.kind = $1)\n            AND ($2::metadata_source IS NULL OR s.source = $2)\n            AND s.best = 'strong' AND NOT s.dismissed\n            AND CASE s.source WHEN 'musicbrainz' THEN coalesce(r.musicbrainz_id, a.musicbrainz_id) IS NULL\n                              ELSE coalesce(r.discogs_id, a.discogs_id) IS NULL END\n        ORDER BY s.kind, s.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: SuggestedLinkKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "object_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "candidates",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "candidates"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "27f145425bef2713426884108be2abfbf4bd385ab468ab08f9134c06e5329b3c"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET rests_until = now() + interval '10 minutes'\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "72852e69bcb0e2a068f0d6550d1b6324f2cfd5a3fe49d8d05eefb251da7f402f"
+}

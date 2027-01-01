@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_failures SET in_the_way = true, message = $4\n         WHERE media_library_id = $1 AND path = $2 AND sha256 = $3\n           AND next_try_at > now() AND NOT try_now",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "309f4148afba3df0fc471bda9ca5e8fb21678c81183f7da046fe0f284be59043"
+}

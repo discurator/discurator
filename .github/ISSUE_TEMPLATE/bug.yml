@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in Discurator doesn't work as the docs say it should.
+labels: ["kind/fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. Leave out anything private, such as tokens or your server's address. `CONTRIBUTING.md` says how reports are handled, and which AI-written ones are accepted.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`discurator-server --version`, or the web app's About dialog. For the Agent, `discurator-agent --version`."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. Logs help, without secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Where it runs
+      description: How the server is deployed (the image with compose, or built yourself), and for the Agent, the distribution and the drive, if it's about ripping.
+  - type: dropdown
+    id: written-by
+    attributes:
+      label: Who wrote this
+      options:
+        - By hand
+        - With an AI agent, entirely or in part
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: The model and its reasoning effort
+      description: If an agent wrote any of it, with the model's version. Only capable current models, at medium effort or above, are accepted (`CONTRIBUTING.md`).

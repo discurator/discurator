@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            DELETE FROM suggested_links\n            WHERE (release_id = $1 OR artist_id = $2) AND source = $3 AND NOT dismissed\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fc7ec19e439f99bd84d1e2a698dd23e98f344d598f7468ba6f796d28c16f6005"
+}

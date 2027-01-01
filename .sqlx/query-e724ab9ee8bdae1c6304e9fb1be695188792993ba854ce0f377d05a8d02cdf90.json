@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM following_dry_runs\n                          WHERE media_library_id = $1 AND state <> 'started') AS \"unfinished!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "unfinished!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e724ab9ee8bdae1c6304e9fb1be695188792993ba854ce0f377d05a8d02cdf90"
+}

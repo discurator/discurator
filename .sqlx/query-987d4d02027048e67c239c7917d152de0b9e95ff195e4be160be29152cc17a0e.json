@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE suggested_copies\n        SET location_id = CASE WHEN $3 THEN $4 ELSE location_id END,\n            dismissed = coalesce($5, dismissed),\n            copy_id = CASE WHEN $6 THEN $7\n                           WHEN $8::boolean IS NOT NULL THEN NULL\n                           ELSE copy_id END,\n            new_copy = CASE WHEN $6 THEN false ELSE coalesce($8, new_copy) END,\n            updated_at = now()\n        WHERE collection_id = $1 AND ($2::bigint[] IS NULL OR id = ANY ($2))\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Bool",
+        "Int8",
+        "Bool",
+        "Bool",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "987d4d02027048e67c239c7917d152de0b9e95ff195e4be160be29152cc17a0e"
+}

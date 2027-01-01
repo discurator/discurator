@@ -1,0 +1,123 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id AS \"id!\", f.holding_id AS \"holding_id!\", f.path AS \"path!\",\n                  f.kind AS \"kind!: LibraryFileKind\",\n                  CASE WHEN d.damaged THEN coalesce(f.found_size, f.size) ELSE f.size END AS \"size!\",\n                  CASE WHEN d.damaged THEN f.found_sha256 ELSE f.sha256 END AS \"sha256!\",\n                  CASE WHEN d.damaged THEN f.found_audio_sha256 ELSE f.audio_sha256 END\n                      AS audio_sha256,\n                  a.bytes AS \"audio_bytes?\", d.damaged AS \"damaged!\",\n                  EXISTS (SELECT 1 FROM following_foreign_files o\n                          WHERE o.library_file_id = f.id AND o.sha256 = f.sha256) AS \"foreign!\"\n           FROM library_files f\n           LEFT JOIN following_libraries l ON l.media_library_id = f.media_library_id\n           CROSS JOIN LATERAL (SELECT l.media_library_id IS NOT NULL\n                                      AND f.found_sha256 IS NOT NULL AS damaged) d\n           LEFT JOIN audio_sizes a ON $2 AND f.audio_format IN ('flac', 'mp3')\n                AND a.audio_sha256 = CASE WHEN d.damaged THEN f.found_audio_sha256\n                                          ELSE f.audio_sha256 END\n           WHERE f.holding_id = ANY($1)\n             AND (l.media_library_id IS NULL OR f.verification IS DISTINCT FROM 'missing')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "path!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "kind!: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "size!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "sha256!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "audio_bytes?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "audio_sizes",
+            "name": "bytes"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "damaged!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "foreign!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      null,
+      null,
+      null,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "197012a1ea244642783fda297148b49740b18daba156963fef1a922ee1211cc1"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH ended AS (\n            UPDATE rip_sessions SET removed_at = coalesce(removed_at, now()), updated_at = now(),\n                state = CASE WHEN state = 'ripping' THEN 'failed' ELSE state END,\n                message = CASE WHEN state = 'ripping' THEN $1 ELSE message END,\n                progress = NULL\n            WHERE removed_at IS NULL OR state = 'ripping'\n            RETURNING old.state = 'ripping' AS was_ripping\n        )\n        SELECT count(*) AS \"ended!\", count(*) FILTER (WHERE was_ripping) AS \"ripping!\" FROM ended\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ended!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "ripping!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "bec88124228c09e970c9e0f44b44fe314679a069d24ab6ff9c0e5bbc66f65e2f"
+}

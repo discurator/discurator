@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.files_digest,\n                      coalesce((SELECT s.look_up FROM scans s WHERE s.id = f.scan_id), true)\n                          AS \"look_up!\",\n                      (SELECT s.collection_id FROM scans s WHERE s.id = f.scan_id) AS collection_id\n               FROM found_albums f\n               WHERE f.media_library_id = $1 AND f.state = 'pending' AND f.matched_at IS NULL\n               ORDER BY f.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "files_digest",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "files_digest"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "look_up!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "7db6173c2e381cb1ac347cce62aa3d1caf478589f753156ee1204d83f288c870"
+}

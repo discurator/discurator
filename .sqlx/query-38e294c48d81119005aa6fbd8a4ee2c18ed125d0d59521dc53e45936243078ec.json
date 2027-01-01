@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files SET\n               size = $3, sha256 = $4, audio_sha256 = $5,\n               audio_format = coalesce($9, CASE WHEN $5::text IS NULL THEN NULL ELSE audio_format END),\n               embedded_cover = COALESCE($6, embedded_cover),\n               tags_sha256 = CASE WHEN $7 THEN tags_sha256 ELSE $8 END,\n               updated_at = now()\n           WHERE media_library_id = $1 AND path = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "38e294c48d81119005aa6fbd8a4ee2c18ed125d0d59521dc53e45936243078ec"
+}

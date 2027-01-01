@@ -1,0 +1,118 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.id, r.id AS \"linked_release?\", s.dismissed, s.copy_id, s.new_copy,\n               ARRAY(SELECT search_code(b) FROM unnest(s.barcodes) AS b) AS \"barcodes!\",\n               ARRAY(SELECT coalesce(search_code(regexp_replace(l->>'name', '\\s+\\(\\d+\\)$', '')), '')\n                     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.listing->'labels') = 'array'\n                                                    THEN s.listing->'labels' ELSE '[]' END)\n                         WITH ORDINALITY AS t (l, n)\n                     ORDER BY n) AS \"label_names!\",\n               ARRAY(SELECT coalesce(search_code(l->>'catno'), '')\n                     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.listing->'labels') = 'array'\n                                                    THEN s.listing->'labels' ELSE '[]' END)\n                         WITH ORDINALITY AS t (l, n)\n                     ORDER BY n) AS \"catalogue_numbers!\",\n               coalesce(search_code(s.listing->>'title'), '') AS \"title!\",\n               coalesce((SELECT string_agg(coalesce(search_code(\n                                    regexp_replace(a->>'name', '\\s+\\(\\d+\\)$', '')), ''), '' ORDER BY n)\n                         FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.listing->'artists') = 'array'\n                                                        THEN s.listing->'artists' ELSE '[]' END)\n                             WITH ORDINALITY AS t (a, n)), '') AS \"artist_names!\",\n               coalesce((SELECT string_agg(coalesce(search_code(coalesce(\n                                    nullif(trim(a->>'anv'), ''),\n                                    regexp_replace(a->>'name', '\\s+\\(\\d+\\)$', ''))), ''), '' ORDER BY n)\n                         FROM jsonb_array_elements(CASE WHEN jsonb_typeof(s.listing->'artists') = 'array'\n                                                        THEN s.listing->'artists' ELSE '[]' END)\n                             WITH ORDINALITY AS t (a, n)), '') AS \"artist_credited!\"\n        FROM suggested_copies s\n        LEFT JOIN releases r ON r.discogs_id = s.discogs_release_id\n        WHERE s.collection_id = $1\n            AND NOT EXISTS (SELECT 1 FROM copies c WHERE c.discogs_instance_id = s.discogs_instance_id)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "linked_release?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "dismissed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "dismissed"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "new_copy",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "new_copy"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "barcodes!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "label_names!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "catalogue_numbers!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "title!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "artist_names!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "artist_credited!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "8585d275bce9c19669d90f189441700a47579f6a0d1c745efe0a906c2a2be5f2"
+}

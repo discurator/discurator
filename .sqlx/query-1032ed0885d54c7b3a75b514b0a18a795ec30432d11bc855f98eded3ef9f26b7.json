@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.transfer_file_id, p.to_path FROM transfer_parts p\n         WHERE p.media_library_id = $1 AND p.failures < $2\n           AND NOT EXISTS (\n               SELECT 1 FROM transfer_files f JOIN transfers t ON t.id = f.transfer_id\n               WHERE f.id = p.transfer_file_id AND f.state <> 'placed'\n                 AND (t.state = 'copying' OR t.state = 'failed' AND t.kind <> 'follow'))\n           AND NOT EXISTS (\n               SELECT 1 FROM jobs j\n               WHERE j.media_library_id = $1 AND j.kind = 'transfer_clear_parts'\n                 AND j.state IN ('planned', 'queued', 'running'))\n         ORDER BY p.failures, p.transfer_file_id LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "transfer_file_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_parts",
+            "name": "transfer_file_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_parts",
+            "name": "to_path"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "1032ed0885d54c7b3a75b514b0a18a795ec30432d11bc855f98eded3ef9f26b7"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET held = $2, updated_at = now()\n             WHERE id = $1 AND state = 'copying'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "12491de4cf354cf4a845e1b345bb861c67aa174dd34e3220a5fff581dbbc18cc"
+}

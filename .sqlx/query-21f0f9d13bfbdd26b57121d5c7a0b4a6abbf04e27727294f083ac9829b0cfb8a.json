@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files SET\n               path = $3,\n               holding_id = COALESCE(holding_id, $4),\n               size = COALESCE($5, size),\n               sha256 = COALESCE($6, sha256),\n               audio_sha256 = CASE WHEN $5::bigint IS NULL THEN audio_sha256 ELSE $7 END,\n               audio_format = CASE WHEN $5::bigint IS NULL THEN audio_format\n                                   ELSE coalesce($8, CASE WHEN $7::text IS NULL THEN NULL\n                                                          ELSE audio_format END) END,\n               -- One left as it was for an edit has been put back, or the\n               -- Agent wouldn't have moved it.\n               (verification, verified_at, verified_by) = (\n                   SELECT o.verification, o.verified_at, o.verified_by FROM library_files o\n                   WHERE o.id = library_files.id\n                     AND NOT (o.verification = 'changed' AND o.found_sha256 IS NULL\n                              AND coalesce(o.sha256 = $6, false))),\n               updated_at = now()\n           WHERE media_library_id = $1 AND path = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "21f0f9d13bfbdd26b57121d5c7a0b4a6abbf04e27727294f083ac9829b0cfb8a"
+}

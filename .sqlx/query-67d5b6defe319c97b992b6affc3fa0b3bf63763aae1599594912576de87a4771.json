@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE media_libraries SET\n            name = $2, agent_id = $3, root_path = $4,\n            -- A Mirror's are its source's: what the request says of them is\n            -- left alone ($14).\n            folder_pattern = CASE WHEN $14 THEN folder_pattern ELSE $5 END,\n            medium_pattern = CASE WHEN $14 THEN medium_pattern ELSE $6 END,\n            track_pattern = CASE WHEN $14 THEN track_pattern ELSE $7 END,\n            path_variants = CASE WHEN $14 THEN path_variants ELSE $8 END,\n            tag_variants = CASE WHEN $14 THEN tag_variants ELSE $9 END,\n            embed_front_cover = CASE WHEN $14 THEN embed_front_cover ELSE $10 END,\n            write_cover_sidecar = CASE WHEN $14 THEN write_cover_sidecar ELSE $11 END,\n            trash_retention_days = $12, excluded_paths = $13,\n            updated_at = now(),\n            revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "TextArray",
+        "Bool",
+        "Bool",
+        "Int4",
+        "TextArray",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "67d5b6defe319c97b992b6affc3fa0b3bf63763aae1599594912576de87a4771"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT condition_mapping_revision FROM discogs_accounts WHERE collection_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "condition_mapping_revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "condition_mapping_revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "272e4c05d8631ea5863eb6fcaefa792757ca4a834ed7e6fb41e18614aca39cf7"
+}

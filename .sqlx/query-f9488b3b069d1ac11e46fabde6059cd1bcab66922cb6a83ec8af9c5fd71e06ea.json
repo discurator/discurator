@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO artists (id, name_id, sort_name, musicbrainz_id, discogs_id,\n                             artist_type, area, country, begin_date, end_date, disambiguation)\n        OVERRIDING SYSTEM VALUE\n        VALUES (coalesce($5, nextval(pg_get_serial_sequence('artists', 'id'))), $1, $2, $3, $4,\n                $6, $7, $8, $9, $10, $11)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Uuid",
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "artist_type",
+            "kind": {
+              "Enum": [
+                "person",
+                "group",
+                "orchestra",
+                "choir",
+                "character",
+                "other"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f9488b3b069d1ac11e46fabde6059cd1bcab66922cb6a83ec8af9c5fd71e06ea"
+}

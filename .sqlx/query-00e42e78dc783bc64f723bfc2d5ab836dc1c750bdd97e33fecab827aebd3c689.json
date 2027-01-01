@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE link_searches\n        SET state = 'interrupted', finished_at = now(),\n            error = 'the server stopped while it ran: resume it'\n        WHERE state = 'running'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "00e42e78dc783bc64f723bfc2d5ab836dc1c750bdd97e33fecab827aebd3c689"
+}

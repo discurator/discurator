@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO discogs_pushes (kind, collection_id, copy_id, discogs_user_id, username,\n                                        instance_id, discogs_release_id, reason)\n            VALUES ('remove', $1, $2, $3, $4, $5, $6, 'moved')\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1e9313ad30bd5c6a49a7fa6cf8284b9a862886532caf94d54df3b0d457efc6c5"
+}

@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT root_path, cut_off, operations AS \"operations: Json<Vec<Operation>>\",\n                  (SELECT r.id FROM jobs r WHERE r.retry_of = j.id) AS retried_by\n           FROM jobs j WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "root_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "root_path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "cut_off",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "cut_off"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "operations: Json<Vec<Operation>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "operations"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "retried_by",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "e86dec7e200952c8817f630d87b3355decb3978df6cf23e2f38a8b765256a513"
+}

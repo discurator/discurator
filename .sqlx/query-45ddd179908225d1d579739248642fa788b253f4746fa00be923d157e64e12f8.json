@@ -1,0 +1,139 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: FollowDryRunFileKind\", path, from_path, size, bytes,\n                  replaces_size, release_id\n           FROM following_dry_run_changes\n           WHERE media_library_id = $1\n             AND (cardinality($2::follow_dry_run_file[]) = 0 OR kind = ANY($2))\n             AND ($3::text IS NULL\n                  OR strpos(search_fold(concat_ws(E'\\n', path, from_path)),\n                            (SELECT search_fold($3))) > 0)\n           ORDER BY position LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: FollowDryRunFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "follow_dry_run_file",
+            "kind": {
+              "Enum": [
+                "kept",
+                "moved",
+                "copied",
+                "replaced",
+                "left_alone",
+                "removed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "from_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "from_path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "bytes",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "bytes"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "replaces_size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "replaces_size"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_run_changes",
+            "name": "release_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "follow_dry_run_file[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "follow_dry_run_file",
+                  "kind": {
+                    "Enum": [
+                      "kept",
+                      "moved",
+                      "copied",
+                      "replaced",
+                      "left_alone",
+                      "removed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "45ddd179908225d1d579739248642fa788b253f4746fa00be923d157e64e12f8"
+}

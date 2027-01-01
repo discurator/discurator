@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files f\n         SET size = d.size, sha256 = d.sha256, audio_sha256 = d.audio_sha256,\n             audio_format = d.audio_format, writable = d.writable,\n             tags_sha256 = CASE WHEN f.sha256 = d.sha256 THEN f.tags_sha256 END,\n             embedded_cover = CASE WHEN f.sha256 = d.sha256 THEN f.embedded_cover END,\n             verification = 'intact', verified_at = now(), verified_by = $2,\n             found_size = NULL, found_sha256 = NULL, found_audio_sha256 = NULL, updated_at = now()\n         FROM following_dry_run_files d\n         WHERE f.media_library_id = $1 AND d.media_library_id = $1 AND d.path = f.path",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "04e2fccb6f5490e2675fdc4281d51cce8fb41c855a06027018100cb6f038a326"
+}

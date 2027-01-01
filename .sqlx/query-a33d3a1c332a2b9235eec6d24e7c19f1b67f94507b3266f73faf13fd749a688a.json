@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT old_holding_id, trash FROM transfers WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "old_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "old_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "trash",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "trash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "a33d3a1c332a2b9235eec6d24e7c19f1b67f94507b3266f73faf13fd749a688a"
+}

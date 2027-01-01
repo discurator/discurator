@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO removed_holding_files (removed_holding_id, path, kind, track_id, rip_id, size,\n                                            sha256, audio_sha256, audio_format, embedded_cover,\n                                            tags_sha256, damaged)\n         -- As they are on the disk, as far as a verify found out.\n         SELECT $2, path, kind, track_id, rip_id, coalesce(found_size, size),\n                coalesce(found_sha256, sha256),\n                CASE WHEN found_sha256 IS NULL THEN audio_sha256 ELSE found_audio_sha256 END,\n                audio_format, embedded_cover, tags_sha256,\n                coalesce(verification <> 'intact', false)\n         FROM library_files\n         WHERE holding_id = $1 AND verification IS DISTINCT FROM 'missing'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f7d78508690ec5e633a5509a35356f44167de5b2b93b05acf9bb9b8af02e6e62"
+}

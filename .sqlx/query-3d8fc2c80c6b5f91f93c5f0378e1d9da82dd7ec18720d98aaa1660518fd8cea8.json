@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM user_groups\n         WHERE provider_group IS NOT NULL\n           AND (provider_group = ANY ($1)) <> (provider_group = ANY ($2))\n         ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "user_groups",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3d8fc2c80c6b5f91f93c5f0378e1d9da82dd7ec18720d98aaa1660518fd8cea8"
+}

@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH now_has AS (\n               SELECT 'large_removal'::following_problem AS kind, paused_at AS since\n               FROM following_libraries WHERE media_library_id = $1 AND paused = 'large_removal'\n               UNION ALL\n               SELECT 'behind', behind_since FROM following_libraries\n               WHERE media_library_id = $1 AND behind_since < now() - $2 * interval '1 day'\n               UNION ALL\n               SELECT 'failing_files', min(failing_since) FROM following_failures\n               WHERE media_library_id = $1 HAVING min(failing_since) IS NOT NULL\n           ), solved AS (\n               DELETE FROM following_problems p\n               WHERE p.media_library_id = $1 AND p.kind NOT IN (SELECT kind FROM now_has)\n               RETURNING p.kind\n           ), started AS (\n               INSERT INTO following_problems (media_library_id, kind, since)\n               SELECT $1, kind, since FROM now_has\n               ON CONFLICT DO NOTHING\n               RETURNING kind\n           )\n           SELECT kind AS \"kind!: ProblemKind\", true AS \"started!\" FROM started\n           UNION ALL\n           SELECT kind, false FROM solved",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind!: ProblemKind",
+        "type_info": {
+          "Custom": {
+            "name": "following_problem",
+            "kind": {
+              "Enum": [
+                "large_removal",
+                "behind",
+                "failing_files"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "started!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "6db16ccebefb248a9f2c319aae92b5e0c25f791a605a04704dd0fa247fcb640d"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET stopped_by = 'user', updated_at = now()\n         WHERE id = $1 AND state = 'ripping' AND stopped_by IS NULL RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a63b3fe0024f93d5231788b70c52efc40b5490e7ac5e965d53c73ee762b1d5c8"
+}

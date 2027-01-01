@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.path FROM following_job_files f\n         JOIN jobs j ON j.id = f.job_id\n         JOIN job_results r ON r.job_id = f.job_id AND r.operation = f.operation\n         WHERE f.job_id = $1 AND f.operation >= $2 AND r.outcome ->> 'status' = 'done'\n           AND NOT ((j.operations -> r.operation) ? 'metadata_only'\n                    AND r.outcome -> 'file' ->> 'sha256' IS DISTINCT FROM f.sha256)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_job_files",
+            "name": "path"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4d561eb62d620c22268f2b06937fba0ec129b225ddf7f2c1cf78d855e8717112"
+}

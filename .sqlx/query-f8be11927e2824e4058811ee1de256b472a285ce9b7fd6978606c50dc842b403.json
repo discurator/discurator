@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT release_document, release_error FROM suggested_copies WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_document",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "release_document"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "release_error"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "f8be11927e2824e4058811ee1de256b472a285ce9b7fd6978606c50dc842b403"
+}

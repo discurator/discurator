@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT field_id::int8 AS \"field_id!\", option AS value,\n               grade AS \"grade: SleeveCondition\"\n        FROM discogs_condition_mappings\n        WHERE collection_id = $1\n        ORDER BY field_id, option\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "field_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "value",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_condition_mappings",
+            "name": "option"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "grade: SleeveCondition",
+        "type_info": {
+          "Custom": {
+            "name": "sleeve_condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M",
+                "Generic",
+                "No Cover"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_condition_mappings",
+            "name": "grade"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      false,
+      true
+    ]
+  },
+  "hash": "c9e8f77946c15068ce75f6b5b00af9cfef4a4a491bc127504f46d4f3a5b0d550"
+}

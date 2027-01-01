@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: JobKind\", error FROM jobs WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: JobKind",
+        "type_info": {
+          "Custom": {
+            "name": "job_kind",
+            "kind": {
+              "Enum": [
+                "manual",
+                "finish_rip",
+                "discard_rip",
+                "holding_cover",
+                "holding_verify",
+                "holding_loudness",
+                "holding_replay_gain",
+                "remove_holding",
+                "empty_trash",
+                "holding_retag",
+                "holding_rename",
+                "settle_cut_off",
+                "library_scan",
+                "holding_rip_check",
+                "bulk_survey",
+                "transfer_copy",
+                "transfer_upload",
+                "transfer_download",
+                "transfer_clear_spool",
+                "mirror_holding",
+                "mirror_removal",
+                "follow_dry_run",
+                "transfer_clear_parts"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "error"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "ecf167b7e59ae1f66db159090f0423f41ce067b4b49c7941bdbfd702828782c5"
+}

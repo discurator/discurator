@@ -1,0 +1,198 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, name_id AS \"name_id: TextId\", sort_name, musicbrainz_id, discogs_id,\n               artist_type AS \"artist_type: ArtistType\", area, country,\n               begin_date AS \"begin_date: PartialDate\", end_date AS \"end_date: PartialDate\",\n               disambiguation, created_at, updated_at, revision\n        FROM artists\n        WHERE id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name_id: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "name_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sort_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "sort_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "musicbrainz_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "musicbrainz_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "discogs_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "artist_type: ArtistType",
+        "type_info": {
+          "Custom": {
+            "name": "artist_type",
+            "kind": {
+              "Enum": [
+                "person",
+                "group",
+                "orchestra",
+                "choir",
+                "character",
+                "other"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "artist_type"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "area",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "area"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "country",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "country"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "begin_date: PartialDate",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "begin_date"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "end_date: PartialDate",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "end_date"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "disambiguation",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "disambiguation"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "31a4b5d14bf637d08b48280f5c5223234b12627074730516691b4b584c9c430b"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE suggested_copies\n            SET release_document = $3, release_warnings = $4, release_error = $5,\n                barcodes = $6, updated_at = now()\n            WHERE collection_id = $1 AND discogs_release_id = $2\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Jsonb",
+        "TextArray",
+        "Text",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36f9bd76229f5961b5050baee20f59585d4e7d31b6ff9e37a5038369dc722510"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH found AS (\n               SELECT t.id FROM texts t\n               WHERE strpos(t.original_folded, (SELECT search_fold($1))) > 0\n               UNION\n               SELECT v.text_id FROM text_variants v\n               WHERE strpos(v.value_folded, (SELECT search_fold($1))) > 0\n           ), credited AS (\n               SELECT e.credit_id\n               FROM artist_credit_entries e JOIN artists a ON a.id = e.artist_id\n               JOIN texts n ON n.id = a.name_id\n               LEFT JOIN texts c ON c.id = e.credited_name_id\n               GROUP BY e.credit_id\n               HAVING bool_or(a.name_id IN (SELECT id FROM found))\n                   OR bool_or(e.credited_name_id IN (SELECT id FROM found))\n                   OR strpos(string_agg(coalesce(c.original_folded, n.original_folded)\n                                            || lower(e.join_phrase), '' ORDER BY e.position),\n                             (SELECT search_fold($1))) > 0\n           )\n           SELECT r.id FROM releases r\n           WHERE r.title_id IN (SELECT id FROM found)\n              OR r.artist_credit_id IN (SELECT credit_id FROM credited)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "baf64684974afa121cd9bb04d7304b8c9224a1c3510d1a8a001235264baf96ba"
+}

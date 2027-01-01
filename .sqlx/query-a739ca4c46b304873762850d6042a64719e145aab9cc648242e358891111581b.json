@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT search_fold($1) AS \"fold!\", search_code($1) AS \"code!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "fold!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "code!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "a739ca4c46b304873762850d6042a64719e145aab9cc648242e358891111581b"
+}

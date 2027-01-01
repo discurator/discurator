@@ -1,0 +1,67 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        DELETE FROM discogs_conflicts WHERE id = $1 AND collection_id = $2\n        RETURNING field AS \"field: SyncField\", instance_id, discogs\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "field: SyncField",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "field"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "discogs",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "discogs"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3d438ed889c798cda2932ed0d1abeba6c65380d381d1746a3eecbe28f591e004"
+}

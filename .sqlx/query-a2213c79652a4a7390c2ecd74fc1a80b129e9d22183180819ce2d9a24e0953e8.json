@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO library_files\n                     (media_library_id, path, holding_id, kind, track_id, rip_id, size, sha256,\n                      audio_sha256, audio_format, embedded_cover, tags_sha256)\n                 SELECT $2, $3, $4, f.kind, t.id, r.id, coalesce($5, f.size),\n                        coalesce($6, f.sha256), f.audio_sha256, f.audio_format, f.embedded_cover,\n                        f.tags_sha256\n                 FROM removed_holding_files f\n                 LEFT JOIN tracks t ON t.id = f.track_id LEFT JOIN rips r ON r.id = f.rip_id\n                 WHERE f.id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a2213c79652a4a7390c2ecd74fc1a80b129e9d22183180819ce2d9a24e0953e8"
+}

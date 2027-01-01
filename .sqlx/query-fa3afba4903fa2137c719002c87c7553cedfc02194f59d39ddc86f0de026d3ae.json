@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE copies\n        SET collection_id = $2, location_id = $3, sleeve_condition = $4, sleeve_type = $5,\n            notes = $6, discogs_folder_id = $7, missing_parts = $8,\n            updated_at = now(), revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "sleeve_condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M",
+                "Generic",
+                "No Cover"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fa3afba4903fa2137c719002c87c7553cedfc02194f59d39ddc86f0de026d3ae"
+}

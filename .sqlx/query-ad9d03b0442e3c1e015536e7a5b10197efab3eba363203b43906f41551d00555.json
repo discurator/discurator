@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE bulk_job_items SET state = 'transfer', transfer_id = $3\n         WHERE bulk_job_id = $1 AND position = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ad9d03b0442e3c1e015536e7a5b10197efab3eba363203b43906f41551d00555"
+}

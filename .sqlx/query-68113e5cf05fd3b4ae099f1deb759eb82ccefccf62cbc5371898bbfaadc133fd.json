@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT state AS \"state: ImportState\" FROM discogs_imports WHERE collection_id = $1\n        FOR NO KEY UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: ImportState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_import_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "68113e5cf05fd3b4ae099f1deb759eb82ccefccf62cbc5371898bbfaadc133fd"
+}

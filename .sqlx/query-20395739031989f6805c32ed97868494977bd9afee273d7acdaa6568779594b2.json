@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO medium_disc_ids (medium_id, disc_id)\n        SELECT $1, disc_id FROM unnest($2::text[]) AS disc_id\n        ON CONFLICT DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "20395739031989f6805c32ed97868494977bd9afee273d7acdaa6568779594b2"
+}

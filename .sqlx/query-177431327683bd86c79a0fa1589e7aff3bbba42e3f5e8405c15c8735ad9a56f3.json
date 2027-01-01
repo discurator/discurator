@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO tracks (id, medium_id, position, number, title_id, artist_credit_id,\n                            length_ms, musicbrainz_recording_id, musicbrainz_track_id, isrcs)\n        OVERRIDING SYSTEM VALUE\n        VALUES (coalesce($9, nextval(pg_get_serial_sequence('tracks', 'id'))),\n                $1, $2, $3, $4, $5, $6, $7, $8, $10)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int2",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int4",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "177431327683bd86c79a0fa1589e7aff3bbba42e3f5e8405c15c8735ad9a56f3"
+}

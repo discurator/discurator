@@ -1,0 +1,144 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH own AS (\n               SELECT h.id, h.release_id, h.media_library_id, h.number, h.folder,\n                      h.newer_rip_id, h.created_at, h.updated_at, r.title_id,\n                      r.artist_credit_id, r.date\n               FROM holdings h JOIN releases r ON r.id = h.release_id\n               WHERE h.media_library_id = $1\n           ), credited AS (\n               SELECT e.credit_id,\n                      string_agg(coalesce(ct.original, nt.original) || e.join_phrase, ''\n                                 ORDER BY e.position) AS artist,\n                      (array_agg(a.sort_name ORDER BY e.position))[1] AS artist_sort\n               FROM artist_credit_entries e JOIN artists a ON a.id = e.artist_id\n               JOIN texts nt ON nt.id = a.name_id\n               LEFT JOIN texts ct ON ct.id = e.credited_name_id\n               WHERE e.credit_id IN (SELECT artist_credit_id FROM own)\n               GROUP BY e.credit_id\n           ), variants AS (\n               SELECT v.text_id FROM text_variants v\n               WHERE v.text_id IN (SELECT title_id FROM own)\n                 AND strpos(v.value_folded, (SELECT search_fold($2))) > 0\n           )\n           SELECT o.id AS \"id!\", o.release_id AS \"release_id!\",\n                  o.media_library_id AS \"media_library_id!\", o.number AS \"number!\",\n                  o.folder AS \"folder!\", o.newer_rip_id, o.created_at AS \"created_at!\",\n                  o.updated_at AS \"updated_at!\", t.original AS title, o.date,\n                  coalesce(c.artist_sort, '') AS \"artist_sort!\"\n           FROM own o JOIN texts t ON t.id = o.title_id\n           LEFT JOIN credited c ON c.credit_id = o.artist_credit_id\n           WHERE $2::text IS NULL\n              OR strpos(t.original_folded, (SELECT search_fold($2))) > 0\n              OR strpos(search_fold(concat_ws(E'\\n', o.folder, c.artist)),\n                        (SELECT search_fold($2))) > 0\n              OR o.title_id IN (SELECT text_id FROM variants)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "media_library_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "number!",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "folder!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "newer_rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "newer_rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "updated_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "original"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "date",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "artist_sort!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "c0f9c4fddf99183b694c54f773c6545d2cd7c3a33845f8c4276fd2813fadb079"
+}

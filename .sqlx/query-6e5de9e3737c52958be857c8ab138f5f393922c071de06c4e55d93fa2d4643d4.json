@@ -1,0 +1,91 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, release_id, position, title_id AS \"title_id: TextId\",\n               format AS \"format: Format\"\n        FROM media WHERE release_id = ANY ($1)\n        ORDER BY release_id, position\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "position",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "title_id: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "title_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "format: Format",
+        "type_info": {
+          "Custom": {
+            "name": "medium_format",
+            "kind": {
+              "Enum": [
+                "cd",
+                "vinyl",
+                "cassette",
+                "dvd",
+                "blu_ray",
+                "digital_media",
+                "other"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "format"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "6e5de9e3737c52958be857c8ab138f5f393922c071de06c4e55d93fa2d4643d4"
+}

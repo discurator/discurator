@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET two_factor_secret = NULL, two_factor_last_step = NULL\n         WHERE id = $1 AND two_factor_secret IS NOT NULL AND password_set_at = $2\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e95fc15c8def42b5998ef89fbbbb783208270b178b6da07b9d34bedbaa534ad3"
+}

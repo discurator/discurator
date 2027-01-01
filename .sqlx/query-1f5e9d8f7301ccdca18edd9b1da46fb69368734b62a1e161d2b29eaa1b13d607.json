@@ -1,0 +1,90 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (s.media_library_id)\n                  s.media_library_id, s.id, s.scheduled_for AS \"scheduled_for!\",\n                  s.state AS \"state: ScanState\",\n                  (s.summary ->> 'found_albums')::bigint AS found_albums,\n                  (SELECT count(*) FROM found_albums f\n                   WHERE f.media_library_id = s.media_library_id AND f.state = 'pending')\n                      AS \"waiting!\"\n           FROM scans s\n           WHERE s.media_library_id = ANY($1) AND s.scheduled_for IS NOT NULL\n           ORDER BY s.media_library_id, s.scheduled_for DESC, s.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "scheduled_for!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "scheduled_for"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: ScanState",
+        "type_info": {
+          "Custom": {
+            "name": "scan_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "found_albums",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "waiting!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "1f5e9d8f7301ccdca18edd9b1da46fb69368734b62a1e161d2b29eaa1b13d607"
+}

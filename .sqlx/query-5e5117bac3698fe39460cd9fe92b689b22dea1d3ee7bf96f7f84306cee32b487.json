@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET state = 'succeeded', finished_at = now(),\n                             updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5e5117bac3698fe39460cd9fe92b689b22dea1d3ee7bf96f7f84306cee32b487"
+}

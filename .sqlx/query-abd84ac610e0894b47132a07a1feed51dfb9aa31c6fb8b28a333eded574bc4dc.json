@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE collections SET\n            name = $2, owner_id = $3,\n            default_media_library_id = CASE WHEN $4 THEN $5 ELSE default_media_library_id END,\n            updated_at = now(), revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "abd84ac610e0894b47132a07a1feed51dfb9aa31c6fb8b28a333eded574bc4dc"
+}

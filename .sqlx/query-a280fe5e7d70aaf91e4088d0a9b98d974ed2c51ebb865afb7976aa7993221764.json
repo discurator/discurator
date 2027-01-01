@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT copy_id AS \"copy_id!\", state AS \"state: PushState\" FROM discogs_pushes\n        WHERE copy_id = ANY ($1) AND kind = 'update'\n        ORDER BY id\n        FOR UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "copy_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "state: PushState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "running",
+                "done",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "a280fe5e7d70aaf91e4088d0a9b98d974ed2c51ebb865afb7976aa7993221764"
+}

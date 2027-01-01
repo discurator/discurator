@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.id AS disc_id, d.copy_id, d.release_id, c.collection_id\n           FROM rips r JOIN discs d ON d.id = r.disc_id JOIN copies c ON c.id = d.copy_id\n           WHERE r.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "disc_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c1ee865e4cc414fce50d2acea1b49c88bc12b021bc02cadb60b09052591f48be"
+}

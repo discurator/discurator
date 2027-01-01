@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs\n                 SET listing = $2, total_files = $3, total_bytes = $4 WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5c78e836da44ba86f1d1076c15201b76f02bd4db591ab45f5f1fcbf2158ee33b"
+}

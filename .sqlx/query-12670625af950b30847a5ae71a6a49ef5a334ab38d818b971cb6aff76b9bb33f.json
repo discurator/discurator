@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT EXISTS (SELECT 1 FROM discogs_pushes\n                               WHERE kind = 'remove' AND copy_id = $1 AND instance_id = $2\n                                 AND state <> 'done') AS \"old!\"\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "old!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "12670625af950b30847a5ae71a6a49ef5a334ab38d818b971cb6aff76b9bb33f"
+}

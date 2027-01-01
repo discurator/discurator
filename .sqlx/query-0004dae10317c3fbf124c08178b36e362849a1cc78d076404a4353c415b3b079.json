@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT path, sha256, next_try_at, try_now, in_the_way FROM following_failures\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "next_try_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "next_try_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "try_now",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "try_now"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "in_the_way",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "in_the_way"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0004dae10317c3fbf124c08178b36e362849a1cc78d076404a4353c415b3b079"
+}

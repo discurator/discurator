@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_failures (media_library_id, path, sha256, holding_id, failures,\n                                         message, next_try_at, failing_since, in_the_way,\n                                         refused)\n         SELECT $1, $2, $3, $4, $5, $6,\n                 now() + least(interval '5 minutes' * 4 ^ least($5::integer - 1, 5),\n                               interval '6 hours'),\n                 CASE WHEN $5 >= $7::integer THEN now() END, $8, $9\n         FROM following_libraries l WHERE l.media_library_id = $1\n         ON CONFLICT (media_library_id, path) DO UPDATE SET\n             (failures, next_try_at, failing_since) = (\n                 SELECT s.failures, s.next_try_at,\n                        CASE WHEN s.failures >= $7 THEN coalesce(s.since, now()) END\n                 FROM (SELECT following_failures.failures AS failures,\n                              following_failures.next_try_at AS next_try_at,\n                              following_failures.failing_since AS since\n                       WHERE following_failures.sha256 = EXCLUDED.sha256\n                         AND following_failures.try_now\n                         AND following_failures.next_try_at > now()\n                       UNION ALL\n                       SELECT following_failures.failures + 1,\n                              now() + least(\n                                  interval '5 minutes' * 4 ^ least(following_failures.failures, 5),\n                                  interval '6 hours'),\n                              following_failures.failing_since\n                       WHERE following_failures.sha256 = EXCLUDED.sha256\n                         AND NOT (following_failures.try_now\n                                  AND following_failures.next_try_at > now())\n                       UNION ALL\n                       SELECT EXCLUDED.failures, EXCLUDED.next_try_at, NULL\n                       WHERE following_failures.sha256 <> EXCLUDED.sha256) s),\n             sha256 = EXCLUDED.sha256, holding_id = EXCLUDED.holding_id,\n             message = EXCLUDED.message, failed_at = now(), try_now = false,\n             in_the_way = EXCLUDED.in_the_way, refused = EXCLUDED.refused,\n             verify_job_id = CASE WHEN following_failures.sha256 = EXCLUDED.sha256\n                                  THEN following_failures.verify_job_id END\n         RETURNING failures",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "failures",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "following_failures",
+            "name": "failures"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Int8",
+        "Int4",
+        "Text",
+        "Int4",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fe876565fbfe9bb5d08d32cba369d5aa5fa593001ece67e78ca6a0393d511310"
+}

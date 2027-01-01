@@ -1,0 +1,226 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.media_library_id, s.job_id, s.started_by, s.collection_id, s.look_up,\n                  s.excluded_paths, s.state AS \"state: ScanState\",\n                  s.stopped_by AS \"stopped_by: StoppedBy\", s.error, s.files, s.bytes,\n                  s.summary AS \"summary: Json<ScanSummary>\",\n                  (SELECT count(*) FROM found_albums f\n                   WHERE f.media_library_id = s.media_library_id AND f.state = 'pending'\n                     AND f.matched_at IS NULL) AS \"unmatched!\",\n                  s.created_at, s.finished_at\n           FROM scans s WHERE s.media_library_id = $1\n           ORDER BY s.id DESC LIMIT $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "started_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "started_by"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "look_up",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "look_up"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "excluded_paths",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "excluded_paths"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "state: ScanState",
+        "type_info": {
+          "Custom": {
+            "name": "scan_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "files",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "files"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "bytes",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "bytes"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "summary: Json<ScanSummary>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "unmatched!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "finished_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      null,
+      false,
+      true
+    ]
+  },
+  "hash": "dc1eabd4995f1dab7896c8a943496e97c1f70c4d52a14b4a5fa28e3bd93532f5"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_merge_searches (state) VALUES ('running')\n        ON CONFLICT (one) DO UPDATE\n        SET state = 'running', started_at = now(), finished_at = NULL, to_ask = 0, asked = 0,\n            failed = 0, confirmed = 0, possible = 0, error = NULL\n        WHERE suggested_merge_searches.state <> 'running'\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_merge_searches",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "eb17314ca33ace3f2a0064f5b1018f356e01a1ba9387a8f3cfa8f819b7700edf"
+}

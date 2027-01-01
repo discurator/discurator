@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Discurator
+Source: https://discurator.org
+Comment: The crates built into the agent are under permissive licences
+ (MIT, Apache-2.0, ISC, MPL-2.0 and the like).
+
+Files: *
+Copyright: @COPYRIGHT@
+License: MIT
+
+License: MIT
+@LICENSE@

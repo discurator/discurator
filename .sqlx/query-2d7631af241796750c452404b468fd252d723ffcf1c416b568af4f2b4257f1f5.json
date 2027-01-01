@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT m.user_group_id AS \"user_group_id!\", u.id, u.name, u.username,\n                  bool_or(NOT m.from_provider) AS \"by_hand!\",\n                  bool_or(m.from_provider) AS \"from_provider!\"\n           FROM user_group_memberships m JOIN users u ON u.id = m.user_id\n           WHERE $1::bigint IS NULL OR m.user_group_id = $1\n           GROUP BY m.user_group_id, u.id\n           ORDER BY lower(u.name), u.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_group_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "user_group_memberships",
+            "name": "user_group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "by_hand!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "from_provider!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "2d7631af241796750c452404b468fd252d723ffcf1c416b568af4f2b4257f1f5"
+}

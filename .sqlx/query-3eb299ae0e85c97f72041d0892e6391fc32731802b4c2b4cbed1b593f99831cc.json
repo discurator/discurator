@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM link_search_items",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "3eb299ae0e85c97f72041d0892e6391fc32731802b4c2b4cbed1b593f99831cc"
+}

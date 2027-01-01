@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH titled AS (\n                   SELECT r.id FROM releases r\n                   WHERE r.title_id IN (SELECT t.id FROM texts t\n                                        WHERE strpos(t.original_folded, (SELECT search_fold($1))) > 0)\n                      OR r.title_id IN (SELECT v.text_id FROM text_variants v\n                                        WHERE strpos(v.value_folded, (SELECT search_fold($1))) > 0)\n               )\n               SELECT ARRAY(SELECT id FROM titled) AS \"releases!\",\n                      ARRAY(SELECT h.id FROM holdings h\n                            WHERE h.release_id IN (SELECT id FROM titled)\n                               OR strpos(search_fold(h.folder), (SELECT search_fold($1))) > 0)\n                          AS \"holdings!\",\n                      ARRAY(SELECT h.id FROM removed_holdings h\n                            WHERE h.release_id IN (SELECT id FROM titled)\n                               OR strpos(search_fold(concat_ws(E'\\n', h.folder, h.release_title)),\n                                         (SELECT search_fold($1))) > 0)\n                          AS \"removed_holdings!\",\n                      ARRAY(SELECT l.id FROM media_libraries l\n                            WHERE strpos(search_fold(l.name), (SELECT search_fold($1))) > 0)\n                          AS \"libraries!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "releases!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "holdings!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "removed_holdings!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "libraries!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "f1093a887c886d046c6f2f7b9061ce8740570d0cf922a1b1403ccb5b165c0478"
+}

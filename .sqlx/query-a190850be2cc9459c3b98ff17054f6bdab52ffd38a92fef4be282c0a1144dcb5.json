@@ -1,0 +1,184 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT state AS \"state: ImportState\", location_id, started_at, finished_at,\n               items_total, items_listed, releases_total, releases_fetched, error,\n               copies_updated, conflicts_found, items_suggested, items_skipped\n        FROM discogs_imports WHERE collection_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: ImportState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_import_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "items_total",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "items_total"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "items_listed",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "items_listed"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "releases_total",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "releases_total"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "releases_fetched",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "releases_fetched"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "copies_updated",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "copies_updated"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "conflicts_found",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "conflicts_found"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "items_suggested",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "items_suggested"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "items_skipped",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "items_skipped"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a190850be2cc9459c3b98ff17054f6bdab52ffd38a92fef4be282c0a1144dcb5"
+}

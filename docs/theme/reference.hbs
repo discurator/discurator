@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf8" />
+  <title>{{title}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg">
+  <!-- A theme newly chosen in the guide applies here too, until another is
+       chosen here: Redoc keeps its own choice, in words of its own. -->
+  <script>
+    try {
+      const chosen = { light: "light", navy: "dark" }[localStorage.getItem("mdbook-theme")] ?? "";
+      if (chosen !== (localStorage.getItem("guide-theme-seen") ?? "")) {
+        localStorage.setItem("guide-theme-seen", chosen);
+        if (chosen) localStorage.setItem("redoc.colorMode", chosen);
+        else localStorage.removeItem("redoc.colorMode");
+      }
+    } catch (e) { }
+  </script>
+  {{{redocHead}}}
+  <link rel="stylesheet" href="reference.css">
+</head>
+
+<body>
+  {{{redocHTML}}}
+</body>
+
+</html>

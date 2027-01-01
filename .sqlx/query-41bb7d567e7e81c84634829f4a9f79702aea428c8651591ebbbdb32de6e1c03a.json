@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n               SELECT 1 FROM media_libraries l JOIN agents a ON a.id = l.agent_id\n               JOIN media_libraries s ON s.id = $2 JOIN agents b ON b.id = s.agent_id\n               WHERE l.id = $1 AND a.id <> b.id\n                 AND $3 = ANY (a.features) AND $3 = ANY (b.features)) AS \"able!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "able!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "41bb7d567e7e81c84634829f4a9f79702aea428c8651591ebbbdb32de6e1c03a"
+}

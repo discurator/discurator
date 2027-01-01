@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO job_log (job_id, level, message)\n         SELECT $1,\n                CASE WHEN lines < $3::bigint - 1 THEN $4::log_level ELSE 'warning' END,\n                CASE WHEN lines < $3::bigint - 1 THEN $2\n                     ELSE 'later lines are left out: a log keeps ' || $3 || ' lines'\n                END\n         FROM (SELECT count(*) AS lines FROM job_log WHERE job_id = $1) AS logged\n         WHERE lines < $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        {
+          "Custom": {
+            "name": "log_level",
+            "kind": {
+              "Enum": [
+                "info",
+                "warning",
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b3646ca1bf806b8a22a6231f4f18faeae6007bb67e2e3f9671c0b0fa5e844441"
+}

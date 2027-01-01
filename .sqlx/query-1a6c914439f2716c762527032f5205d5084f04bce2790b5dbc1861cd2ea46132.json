@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE paths (id, path) AS (\n            SELECT id, ARRAY[name] FROM locations WHERE parent_id IS NULL\n            UNION ALL\n            SELECT l.id, p.path || l.name FROM locations l JOIN paths p ON p.id = l.parent_id\n        )\n        SELECT m.location_id, p.path AS \"path!\", m.folder_id, m.folder_name\n        FROM discogs_folder_mappings m JOIN paths p ON p.id = m.location_id\n        WHERE m.collection_id = $1\n        ORDER BY p.path\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "path!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "folder_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings",
+            "name": "folder_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "folder_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings",
+            "name": "folder_name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "1a6c914439f2716c762527032f5205d5084f04bce2790b5dbc1861cd2ea46132"
+}

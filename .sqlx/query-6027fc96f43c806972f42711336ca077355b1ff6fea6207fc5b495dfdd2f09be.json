@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO audio_sizes (audio_sha256, bytes)\n         SELECT DISTINCT ON (a.sha256) a.sha256, a.bytes\n         FROM unnest($1::text[], $2::bigint[]) a (sha256, bytes)\n         ORDER BY a.sha256 ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6027fc96f43c806972f42711336ca077355b1ff6fea6207fc5b495dfdd2f09be"
+}

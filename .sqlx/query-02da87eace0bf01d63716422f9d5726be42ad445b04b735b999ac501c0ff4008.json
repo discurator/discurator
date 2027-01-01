@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM transfer_jobs tj USING jobs j\n         WHERE tj.job_id = j.id AND tj.transfer_id = $1 AND j.kind = 'remove_holding'\n           AND j.state IN ('failed', 'cancelled', 'succeeded')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "02da87eace0bf01d63716422f9d5726be42ad445b04b735b999ac501c0ff4008"
+}

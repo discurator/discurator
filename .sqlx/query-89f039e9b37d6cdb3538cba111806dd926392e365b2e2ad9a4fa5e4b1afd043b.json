@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO artist_credit_entries\n            (credit_id, position, artist_id, credited_name_id, join_phrase)\n        SELECT $1, e.position, e.artist_id, e.credited_name_id, e.join_phrase\n        FROM UNNEST($2::smallint[], $3::bigint[], $4::bigint[], $5::text[])\n            AS e (position, artist_id, credited_name_id, join_phrase)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int2Array",
+        "Int8Array",
+        "Int8Array",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "89f039e9b37d6cdb3538cba111806dd926392e365b2e2ad9a4fa5e4b1afd043b"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs\n         SET state = 'reading', error = NULL, job_id = NULL, cut_off = 0, listing = NULL,\n             total_files = NULL, total_bytes = NULL, files = 0, bytes = 0, files_before = 0,\n             revision = NULL, digest = NULL, summary = NULL, changed = $2, worked_out_at = NULL,\n             confirmed_by = NULL\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a92954ca56fddfb8f6be643494163417cd2e26a00bde1e0efed8f52d3f5fb899"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO discs (copy_id, release_id, medium_id)\n        SELECT id, release_id, $2 FROM copies WHERE release_id = $1 AND kind = 'physical'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "43ec0d80a48bdf8f38500c200159dd39bbac2261d9985a6b23474c54125c3c83"
+}

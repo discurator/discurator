@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT d.copy_id, count(*) AS \"rips!\" FROM rips r JOIN discs d ON d.id = r.disc_id\n        WHERE d.copy_id = ANY ($1)\n        GROUP BY d.copy_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "rips!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "1a4a3df46d461c1a22542c98f9dfbd2217446aac89a89495cf0e80a486558355"
+}

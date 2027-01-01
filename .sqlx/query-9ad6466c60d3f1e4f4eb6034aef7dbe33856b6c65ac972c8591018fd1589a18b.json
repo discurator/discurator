@@ -1,0 +1,87 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"total!\",\n               count(*) FILTER (WHERE c.kind = 'digital') AS \"digital!\",\n               count(*) FILTER (WHERE c.location_id IS NULL) AS \"without_location!\",\n               count(*) FILTER (WHERE c.kind = 'physical' AND mc.worst IS NULL)\n                   AS \"not_graded!\",\n               count(*) FILTER (WHERE rs.state = 'accurate') AS \"accurate!\",\n               count(*) FILTER (WHERE rs.state = 'secure') AS \"secure!\",\n               count(*) FILTER (WHERE rs.state = 'suspect') AS \"suspect!\",\n               count(*) FILTER (WHERE c.kind = 'physical'\n                                  AND coalesce(rs.state, 'not_ripped') = 'not_ripped')\n                   AS \"not_ripped!\",\n               min(substr(r.date, 1, 4)::int) AS year_min,\n               max(substr(r.date, 1, 4)::int) AS year_max\n        FROM copies c JOIN releases r ON r.id = c.release_id\n        LEFT JOIN LATERAL (SELECT CASE WHEN count(*) = count(d.media_condition)\n                           THEN min(d.media_condition) END AS worst\n                           FROM discs d WHERE d.copy_id = c.id AND NOT d.missing) mc ON true\n        LEFT JOIN (SELECT d.copy_id, CASE WHEN count(*) = count(b.best)\n                          THEN max(b.best)::text ELSE 'not_ripped' END AS state\n                   FROM discs d JOIN media m ON m.id = d.medium_id AND m.format = 'cd'\n                   LEFT JOIN (\n                       SELECT disc_id, min(verdict) AS best FROM rips GROUP BY disc_id) b\n                   ON b.disc_id = d.id WHERE NOT d.missing GROUP BY d.copy_id) rs\n            ON rs.copy_id = c.id\n        WHERE c.collection_id = ANY ($1)\n          AND ($2::bigint[] IS NULL OR c.location_id = ANY ($2))\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "digital!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "without_location!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "not_graded!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "accurate!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "secure!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "suspect!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "not_ripped!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "year_min",
+        "type_info": "Int4",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "year_max",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "9ad6466c60d3f1e4f4eb6034aef7dbe33856b6c65ac972c8591018fd1589a18b"
+}

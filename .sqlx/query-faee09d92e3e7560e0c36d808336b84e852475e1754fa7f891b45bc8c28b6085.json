@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH pairs AS (\n               SELECT f.id AS own_id, s.id AS source_id, n.id AS new_id\n               FROM holdings f\n               JOIN holdings s ON s.id = f.source_holding_id AND s.media_library_id = $3\n               LEFT JOIN holdings n ON n.source_holding_id = s.id AND n.media_library_id = $2\n               WHERE f.media_library_id = $1\n           ), files AS (\n               SELECT holding_id,\n                      CASE WHEN found_sha256 IS NULL THEN coalesce(audio_sha256, sha256)\n                           ELSE coalesce(found_audio_sha256, found_sha256) END AS audio\n               FROM library_files\n               WHERE media_library_id IN ($1, $2) AND holding_id IS NOT NULL\n                 AND verification IS DISTINCT FROM 'missing'\n           )\n           SELECT count(*) AS \"only!\" FROM (\n               SELECT p.own_id FROM pairs p JOIN files f ON f.holding_id = p.own_id\n               WHERE p.new_id IS NULL\n               UNION\n               SELECT own_id FROM (\n                   SELECT p.own_id, f.audio FROM pairs p JOIN files f ON f.holding_id = p.own_id\n                   INTERSECT\n                   SELECT p.own_id, coalesce(s.audio_sha256, s.sha256)\n                   FROM pairs p JOIN library_files s ON s.holding_id = p.source_id\n                   WHERE s.kind <> 'cover'\n                   EXCEPT\n                   SELECT p.own_id, f.audio FROM pairs p JOIN files f ON f.holding_id = p.new_id\n               ) it\n           ) kept_here",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "only!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "faee09d92e3e7560e0c36d808336b84e852475e1754fa7f891b45bc8c28b6085"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_dry_run_files (media_library_id, path, size, sha256, audio_sha256,\n                                              audio_format, writable)\n         SELECT $1, f.path, f.size, f.sha256, f.audio_sha256, f.audio_format, f.writable\n         FROM ROWS FROM (jsonb_to_recordset($2) AS (path text, size bigint, sha256 text,\n                                                    audio_sha256 text, audio_format text,\n                                                    writable boolean))\n              WITH ORDINALITY AS f (path, size, sha256, audio_sha256, audio_format, writable, n)\n         ORDER BY f.n\n         ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7954e1274fdccd6972acd0b4fe1bf36c302c3aff526c86f4e388f82f7505b4a9"
+}

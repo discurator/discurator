@@ -1,0 +1,126 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.id, l.scan_schedule, l.scan_schedule_set_by, l.scan_schedule_set_at,\n                  l.verify_schedule, l.verify_schedule_set_by, l.verify_schedule_set_at,\n                  (SELECT max(greatest(s.scheduled_for, s.finished_at)) FROM scans s\n                   WHERE s.media_library_id = l.id AND s.scheduled_for IS NOT NULL)\n                      AS last_scan,\n                  EXISTS (SELECT 1 FROM scans s WHERE s.media_library_id = l.id\n                                                  AND s.state = 'running') AS \"scanning!\",\n                  (SELECT max(greatest(b.scheduled_for,\n                                       (SELECT max(j.finished_at) FROM bulk_job_items i\n                                        JOIN jobs j ON j.id = i.job_id\n                                        WHERE i.bulk_job_id = b.id)))\n                   FROM bulk_jobs b\n                   WHERE b.media_library_id = l.id AND b.action = 'verify'\n                     AND b.scheduled_for IS NOT NULL) AS last_verify,\n                  EXISTS (SELECT 1 FROM bulk_jobs b\n                          WHERE b.media_library_id = l.id AND b.action = 'verify'\n                            AND (b.state IN ('surveying', 'planned', 'executing')\n                                 OR EXISTS (SELECT 1 FROM bulk_job_items i JOIN jobs j ON j.id = i.job_id\n                                            WHERE i.bulk_job_id = b.id\n                                              AND j.state IN ('planned', 'queued', 'running'))))\n                      AS \"verifying!\"\n           FROM media_libraries l\n           WHERE l.scan_schedule IS NOT NULL OR l.verify_schedule IS NOT NULL\n           ORDER BY l.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "scan_schedule",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "scan_schedule_set_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule_set_by"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "scan_schedule_set_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule_set_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "verify_schedule",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "verify_schedule_set_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule_set_by"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "verify_schedule_set_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule_set_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "last_scan",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "scanning!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "last_verify",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "verifying!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "b1544e7cddefb4e46fef6af4d1ff4521ca0b4bfe404ce5dd13a589b9bf88a3ca"
+}

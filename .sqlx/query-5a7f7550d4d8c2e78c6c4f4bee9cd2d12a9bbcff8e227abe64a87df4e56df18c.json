@@ -1,0 +1,87 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT path, kind AS \"kind: LibraryFileKind\", sha256, embedded_cover, audio_format\n           FROM library_files WHERE holding_id = $1 ORDER BY path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "embedded_cover",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "embedded_cover"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "5a7f7550d4d8c2e78c6c4f4bee9cd2d12a9bbcff8e227abe64a87df4e56df18c"
+}

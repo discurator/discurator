@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT d.medium_id, d.disc_id\n        FROM medium_disc_ids d JOIN media m ON m.id = d.medium_id\n        WHERE m.release_id = ANY ($1)\n        ORDER BY d.medium_id, d.disc_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "medium_disc_ids",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "disc_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "medium_disc_ids",
+            "name": "disc_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "92910f88af089f389cba5123c6fa09b5aff69a965e643b148cc874b10cfb5836"
+}

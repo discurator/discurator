@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT outcome AS \"outcome: Json<OperationOutcome>\"\n           FROM job_results WHERE job_id = $1 AND operation < $2 ORDER BY operation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "outcome: Json<OperationOutcome>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "outcome"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "01f88196a50885efa6759a9b8024599ba79041d502ffa3aa86045632ae380be9"
+}

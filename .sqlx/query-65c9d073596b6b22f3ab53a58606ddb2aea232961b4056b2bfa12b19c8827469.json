@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET issuer = $2 WHERE issuer = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "65c9d073596b6b22f3ab53a58606ddb2aea232961b4056b2bfa12b19c8827469"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM found_albums\n             WHERE media_library_id = $1 AND state = 'pending' AND release_choice IS NULL\n               AND suggestions -> 0 ->> 'strength' = 'strong'\n             ORDER BY lower(folder), id LIMIT $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3fb233856969eda5fbe87121344816a55020081e287cfe43a3e1b34c58032f43"
+}

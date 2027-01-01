@@ -1,0 +1,90 @@
+[package]
+name = "discurator-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+# The integration tests are one binary, tests/integration.rs, whose modules
+# are the files in tests/ (#570): one link instead of one per file.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+# Users' passwords (`auth::password`, ADR 0023).
+argon2 = { version = "0.6.0", features = ["zeroize"] }
+axum = { version = "0.8.9", features = ["ws", "multipart"] }
+axum-extra = { version = "0.12.6", features = ["cookie", "query"] }
+base64 = "0.23.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "serde", "std"] }
+# MusicBrainz disc IDs and TOCs from the TOCs in rip logs (scans/logs.rs), as
+# the Agent makes them.
+cdtoc = { version = "0.14.1", default-features = false, features = ["musicbrainz"] }
+clap = { version = "4.6.7", features = ["derive", "env"] }
+discurator-protocol = { workspace = true, features = ["openapi"] }
+figment = { version = "0.10.19", features = ["toml", "env"] }
+# `std` for catching a panic in a job's end (`jobs::end`).
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+getrandom = "0.4.3"
+# Decoding uploads and making thumbnails, in pure Rust (release images).
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+# The networks of reverse proxies (`auth::address`); reqwest has it already.
+ipnet = "2.12.2"
+language-tags = "0.3.2"
+openidconnect = { version = "4.1.0", default-features = false, features = ["reqwest", "rustls-tls"] }
+# rustls with ring and the webpki roots, as openidconnect has it: no OpenSSL.
+# The AEAD Discogs tokens are sealed with (`secret_key`); rustls already
+# brings it in.
+ring = "0.17.14"
+# The MCP server (`/api/mcp`, ADR 0007): the official SDK's Streamable HTTP
+# server, stateless, tools only. Pinned exactly, and to a release at least
+# two weeks old when it was chosen, since its 3.x minors change often.
+rmcp = { version = "=3.9.0", default-features = false, features = ["server", "transport-streamable-http-server"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "http2"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.1"
+sqlx = { version = "0.9.0", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "macros", "migrate", "chrono", "uuid", "json"] }
+thiserror = "2.0.21"
+time = "0.3.55"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "signal", "net", "sync", "time"] }
+# The MCP server's tools call the REST API's router in-process (`oneshot`).
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["fs", "set-header", "trace"] }
+tracing = "0.1.44"
+# Only to tell a message that is too big from other socket errors; the
+# version axum's WebSocket uses.
+tungstenite = { version = "0.29.0", default-features = false }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+unicode-normalization = "0.1.26"
+# Putting a password read from a file into the database URL (`config`).
+url = "2.5.8"
+utoipa = { version = "6.0.0", features = ["chrono", "uuid"] }
+utoipa-axum = "0.3.0"
+uuid = { version = "1.29.2", features = ["serde"] }
+
+[features]
+# Faults the integration tests make on purpose (`jobs::faults`, #565). The
+# tests turn it on through the dev-dependency on this crate below; no build
+# that is shipped has it.
+faults = []
+
+[dev-dependencies]
+discurator-server = { path = ".", features = ["faults"] }
+chrono = "0.4.45"
+# The real Agent, run against the server in tests/jobs.rs.
+discurator-agent = { path = "../agent", features = ["faults", "fixtures"] }
+figment = { version = "0.10.19", features = ["test"] }
+# Reading back the tags the Agent wrote into MP3s (tests/holdings.rs, #500).
+lofty = "0.25.5"
+http-body-util = "0.1.5"
+# Driving the MCP server in tests (tests/mcp.rs), over a Unix socket so no
+# second HTTP client and TLS stack comes in.
+rmcp = { version = "=3.9.0", default-features = false, features = ["client", "transport-streamable-http-client-unix-socket"] }
+tokio = { version = "1.54.1", features = ["io-util", "net", "sync", "time", "test-util"] }
+tokio-tungstenite = "0.29.0"
+tower = { version = "0.5.3", features = ["util"] }

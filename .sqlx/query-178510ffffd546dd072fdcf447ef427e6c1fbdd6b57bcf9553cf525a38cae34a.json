@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.repairs, t.target_holding_id,\n                (SELECT hj.job_id FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                 WHERE hj.holding_id = t.target_holding_id\n                   AND j.kind IN ('holding_rename', 'remove_holding', 'finish_rip')\n                   AND j.state IN ('planned', 'queued', 'running')\n                 ORDER BY hj.job_id LIMIT 1) AS job_id\n         FROM transfers t WHERE t.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "repairs",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "repairs"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "target_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "178510ffffd546dd072fdcf447ef427e6c1fbdd6b57bcf9553cf525a38cae34a"
+}

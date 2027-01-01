@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH lead_texts (id) AS MATERIALIZED (\n                SELECT t.id FROM texts t\n                WHERE t.original_folded LIKE $3 OR t.original_folded LIKE $4\n                UNION ALL\n                SELECT v.text_id FROM text_variants v\n                WHERE v.value_folded LIKE $3 OR v.value_folded LIKE $4\n            ), lead_artists (id) AS MATERIALIZED (\n                SELECT a.id FROM artists a\n                WHERE a.name_id = ANY (ARRAY(SELECT id FROM lead_texts))\n                   OR a.sort_name_folded LIKE $3 OR a.sort_name_folded LIKE $4\n            ), looked_at (release_id, title_id, credit_id) AS MATERIALIZED (\n                SELECT r.id, r.title_id, r.artist_credit_id FROM releases r\n                WHERE r.title_id = ANY (ARRAY(SELECT id FROM lead_texts))\n                   OR r.artist_credit_id = ANY (ARRAY(\n                       SELECT e.credit_id FROM artist_credit_entries e\n                       WHERE e.artist_id = ANY (ARRAY(SELECT id FROM lead_artists))\n                          OR e.credited_name_id = ANY (ARRAY(SELECT id FROM lead_texts))))\n            ), entries (release_id, name_id, credited_name_id, sort_name) AS MATERIALIZED (\n                SELECT l.release_id, a.name_id, e.credited_name_id, a.sort_name_folded\n                FROM looked_at l JOIN artist_credit_entries e ON e.credit_id = l.credit_id\n                JOIN artists a ON a.id = e.artist_id\n            ), own_texts (release_id, text_id) AS MATERIALIZED (\n                SELECT release_id, title_id FROM looked_at\n                UNION ALL\n                SELECT release_id, name_id FROM entries\n                UNION ALL\n                SELECT release_id, credited_name_id FROM entries\n                WHERE credited_name_id IS NOT NULL\n            ), forms (release_id, form) AS MATERIALIZED (\n                SELECT o.release_id, t.original_folded\n                FROM own_texts o JOIN texts t ON t.id = o.text_id\n                UNION ALL\n                SELECT o.release_id, v.value_folded\n                FROM own_texts o JOIN text_variants v ON v.text_id = o.text_id\n                UNION ALL\n                SELECT release_id, sort_name FROM entries\n            ), compared (form, n, score) AS MATERIALIZED (\n                SELECT f.form, w.n,\n                       CASE WHEN f.form LIKE w.contains THEN 1\n                            WHEN char_length(w.word) >= $5 THEN word_similarity(w.word, f.form)\n                            ELSE 0 END\n                FROM (SELECT DISTINCT form FROM forms) f\n                CROSS JOIN unnest($1::text[], $2::text[])\n                    WITH ORDINALITY AS w (word, contains, n)\n            ), found (form, n, score, words) AS (\n                SELECT form, n, score, count(*) OVER (PARTITION BY form)\n                FROM compared WHERE score >= $6\n            ), best (release_id, score, words) AS (\n                SELECT f.release_id, max(w.score), max(w.words)\n                FROM forms f JOIN found w ON w.form = f.form\n                GROUP BY f.release_id, w.n\n            )\n            SELECT release_id AS \"release_id!\", (3.1 + 0.8 * avg(score))::real AS \"score!\"\n            FROM best\n            GROUP BY release_id\n            HAVING count(*) = cardinality($1::text[]) AND max(words) < cardinality($1::text[])\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "score!",
+        "type_info": "Float4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "TextArray",
+        "Text",
+        "Text",
+        "Int4",
+        "Float4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e1dd85d985e031c2a405e36cf10c969480db8ab9a12b13dc6381e5fb3d62fb35"
+}

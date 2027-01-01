@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE discogs_accounts\n        SET import_formats = $2, import_folder_ids = $3,\n            import_filter_revision = import_filter_revision + 1\n        WHERE collection_id = $1\n        RETURNING import_filter_revision\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "import_filter_revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_filter_revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "000a590350fba638285e6c8d09c1ced77a7dfd01910da472e5d477bb10f0ca38"
+}

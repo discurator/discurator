@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET removed_at = now(), updated_at = now(),\n                     state = CASE WHEN state = 'ripping' THEN 'failed' ELSE state END,\n                     message = CASE WHEN state = 'ripping'\n                         THEN 'The disc came out, or the Agent stopped ripping it.'\n                         ELSE message END,\n                     progress = NULL\n                 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a3befcacbc268fb93841a4dbad6cf23beb8da0e6f87734e73c27d95edc022bb1"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT p.media_library_id FROM transfer_parts p\n             JOIN media_libraries l ON l.id = p.media_library_id WHERE l.agent_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_parts",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "15fb13fe199d1108a5040adfa31d0a77d4bf1989c1bbe16cd0c49c9265d5e167"
+}

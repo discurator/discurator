@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings f\n         SET source_holding_id = (SELECT n.id FROM holdings n\n                                  WHERE n.media_library_id = $2\n                                    AND n.source_holding_id = f.source_holding_id),\n             updated_at = now()\n         WHERE f.media_library_id = $1 AND f.source_holding_id IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "726dde0455a85e3ba9651eaa31573c7f0ab61a03b0a425d70aef105a69a7c8e3"
+}

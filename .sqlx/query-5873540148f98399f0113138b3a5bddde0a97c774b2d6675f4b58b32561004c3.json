@@ -1,0 +1,75 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.media_library_id, b.executed_at AS \"started_at!\",\n                  CASE WHEN b.state IN ('executed', 'cancelled') AND i.running = 0\n                       THEN coalesce(i.finished_at, b.cancelled_at, b.executed_at) END AS ended_at,\n                  i.files AS \"files!\", i.files_total AS \"files_total!\", i.intact AS \"intact!\",\n                  (SELECT count(*) FROM bulk_job_items r\n                   JOIN following_repairs f ON f.found_by = r.job_id\n                   WHERE r.bulk_job_id = b.id) AS \"repaired!\"\n           FROM unnest($1::bigint[]) l (id)\n           CROSS JOIN LATERAL (\n               SELECT * FROM bulk_jobs\n               WHERE media_library_id = l.id AND whole_library AND executed_at IS NOT NULL\n               ORDER BY executed_at DESC LIMIT 1) b\n           CROSS JOIN LATERAL (\n               SELECT coalesce(sum(i.files), 0) AS files_total,\n                      coalesce(sum(hj.verified_files), 0) AS files,\n                      coalesce(sum(hj.intact_files), 0) AS intact,\n                      count(*) FILTER (WHERE j.state IN ('planned', 'queued', 'running'))\n                          AS running,\n                      max(j.finished_at) AS finished_at\n               FROM bulk_job_items i\n               LEFT JOIN jobs j ON j.id = i.job_id\n               LEFT JOIN holding_jobs hj ON hj.job_id = i.job_id\n               WHERE i.bulk_job_id = b.id) i",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "started_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "executed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "ended_at",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "files_total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "intact!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "repaired!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "5873540148f98399f0113138b3a5bddde0a97c774b2d6675f4b58b32561004c3"
+}

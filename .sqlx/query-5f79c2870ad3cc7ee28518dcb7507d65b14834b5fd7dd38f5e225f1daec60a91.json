@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH chosen AS (\n                SELECT a.id, a.musicbrainz_id IS NOT NULL AND a.discogs_id IS NOT NULL AS both,\n                       CASE WHEN a.musicbrainz_id IS NULL AND a.discogs_id IS NOT NULL\n                                THEN 'musicbrainz'::metadata_source\n                            WHEN a.discogs_id IS NULL AND a.musicbrainz_id IS NOT NULL\n                                THEN 'discogs'::metadata_source END AS lacks\n                FROM artists a\n                WHERE $1::bigint[] IS NULL OR a.id = ANY($1)\n            )\n            SELECT c.id, c.both AS \"both!\", c.lacks AS \"lacks: Source\",\n                   s.dismissed AS \"dismissed?\"\n            FROM chosen c\n            LEFT JOIN suggested_links s ON s.artist_id = c.id AND s.source = c.lacks\n            ORDER BY c.id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "both!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "lacks: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "dismissed?",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "dismissed"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      false
+    ]
+  },
+  "hash": "5f79c2870ad3cc7ee28518dcb7507d65b14834b5fd7dd38f5e225f1daec60a91"
+}

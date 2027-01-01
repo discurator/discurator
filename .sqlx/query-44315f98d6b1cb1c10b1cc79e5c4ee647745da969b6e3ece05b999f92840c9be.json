@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE media_libraries SET taken_over_by = $2 WHERE taken_over_by = $1 AND id <> $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "44315f98d6b1cb1c10b1cc79e5c4ee647745da969b6e3ece05b999f92840c9be"
+}

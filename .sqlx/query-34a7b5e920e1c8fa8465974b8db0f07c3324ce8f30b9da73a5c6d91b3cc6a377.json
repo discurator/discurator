@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.state AS \"state: FollowDryRunState\", d.new_library, d.job_id, l.agent_id\n           FROM following_dry_runs d JOIN media_libraries l ON l.id = d.media_library_id\n           WHERE d.media_library_id = $1 FOR UPDATE OF d",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: FollowDryRunState",
+        "type_info": {
+          "Custom": {
+            "name": "follow_dry_run_state",
+            "kind": {
+              "Enum": [
+                "reading",
+                "waiting",
+                "confirming",
+                "failed",
+                "started"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "new_library",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "new_library"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "34a7b5e920e1c8fa8465974b8db0f07c3324ce8f30b9da73a5c6d91b3cc6a377"
+}

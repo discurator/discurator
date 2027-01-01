@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE tags (tag) AS (\n            SELECT min(tag) FROM text_variants\n            UNION ALL\n            SELECT (SELECT min(v.tag) FROM text_variants v WHERE v.tag > tags.tag)\n            FROM tags WHERE tags.tag IS NOT NULL\n        )\n        SELECT tag AS \"tag!\" FROM tags WHERE tag IS NOT NULL\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tag!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c1c558e30a5ca7053baf6631729a57683a07122af7d9fb45738750837c757a70"
+}

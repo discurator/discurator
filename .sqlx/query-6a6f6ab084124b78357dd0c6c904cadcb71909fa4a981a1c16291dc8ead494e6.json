@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT min(id) AS \"first?\", count(*) AS \"count!\" FROM transfers\n           WHERE source_media_library_id = $1 AND kind = 'restore'\n             AND state IN ('copying', 'failed')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "first?",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "6a6f6ab084124b78357dd0c6c904cadcb71909fa4a981a1c16291dc8ead494e6"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET display_variants = coalesce($2, display_variants), list_views = coalesce($3, list_views), accent = coalesce($4, accent), theme = $5, time_display = $6, time_zone = $7, format_locale = $8, time_locale = $9, page_size = $10, user_names = $11 WHERE id = $1 RETURNING display_variants, list_views, accent",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "display_variants",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "display_variants"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "list_views",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "list_views"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "accent",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "accent"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "Jsonb",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "50bbf808561f23d8632e5912f4b3c191589a2c94c10720f714937aae8d341deb"
+}

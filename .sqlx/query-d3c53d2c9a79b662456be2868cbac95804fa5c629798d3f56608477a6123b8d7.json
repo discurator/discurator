@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE users SET username = $2, password_hash = $3, password_set_at = clock_timestamp(),\n                         password_expires_at = now() + make_interval(secs => $4)\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d3c53d2c9a79b662456be2868cbac95804fa5c629798d3f56608477a6123b8d7"
+}

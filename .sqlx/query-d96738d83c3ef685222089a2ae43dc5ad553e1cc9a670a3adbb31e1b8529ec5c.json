@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO library_files\n                       (media_library_id, path, holding_id, kind, size, sha256)\n                   VALUES ($1, $2, $3, 'cover', $4, $5)\n                   ON CONFLICT (media_library_id, path) DO UPDATE SET\n                       size = EXCLUDED.size, sha256 = EXCLUDED.sha256, audio_sha256 = NULL,\n                       audio_format = NULL, tags_sha256 = NULL, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d96738d83c3ef685222089a2ae43dc5ad553e1cc9a670a3adbb31e1b8529ec5c"
+}

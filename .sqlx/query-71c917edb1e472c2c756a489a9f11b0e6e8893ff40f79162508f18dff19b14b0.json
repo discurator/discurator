@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE bulk_jobs SET state = 'executed', updated_at = now()\n         WHERE id = $1 AND state = 'executing'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "71c917edb1e472c2c756a489a9f11b0e6e8893ff40f79162508f18dff19b14b0"
+}

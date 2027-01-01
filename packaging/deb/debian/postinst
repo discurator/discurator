@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+# First the parts debhelper writes: the user (sysusers.d), and restarting the
+# service after an upgrade if it runs.
+#DEBHELPER#
+
+# The agent's group reads its configuration, and nobody else but root. Only
+# what still has the owner and mode the package installs it with is changed,
+# so an admin's own stay; dpkg keeps them over upgrades.
+own() {
+    if [ "$(stat -c '%U:%G %a' "$2" 2>/dev/null)" = "root:root $1" ] \
+        && ! dpkg-statoverride --list "$2" >/dev/null 2>&1; then
+        chgrp discurator-agent "$2"
+    fi
+}
+if [ "$1" = configure ]; then
+    own 750 /etc/discurator-agent
+    own 640 /etc/discurator-agent/config.toml
+    own 640 /etc/discurator-agent/token
+fi

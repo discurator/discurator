@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (c.object_id) c.object_id, c.change_set_id FROM changes c\n           WHERE c.object = 'release' AND c.action = 'deleted' AND c.object_id = ANY($1)\n             AND NOT EXISTS (SELECT 1 FROM releases r WHERE r.id = c.object_id)\n           ORDER BY c.object_id, c.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "object_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "changes",
+            "name": "object_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "change_set_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "changes",
+            "name": "change_set_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "cabd4065cdfaa5023eb21bc6533232a5780c75d536c684c1a6669c5772e2e785"
+}

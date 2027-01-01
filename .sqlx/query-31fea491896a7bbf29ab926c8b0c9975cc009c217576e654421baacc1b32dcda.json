@@ -1,0 +1,116 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE paths (id, path) AS (\n            SELECT id, ARRAY[lower(name)] FROM locations WHERE parent_id IS NULL\n            UNION ALL\n            SELECT l.id, p.path || lower(l.name)\n            FROM locations l JOIN paths p ON l.parent_id = p.id\n        )\n        SELECT s.id, s.discogs_release_id, s.listing, s.discogs_folder_id,\n               f.name AS \"folder_name?\", s.date_added,\n               CASE WHEN f.name IS NOT NULL\n                    THEN dense_rank() OVER (ORDER BY lower(f.name)) END AS folder,\n               CASE WHEN p.path IS NOT NULL\n                    THEN dense_rank() OVER (ORDER BY p.path) END AS location,\n               CASE WHEN s.media_condition IS NOT NULL\n                    THEN dense_rank() OVER (ORDER BY s.media_condition) END AS media_condition,\n               CASE WHEN s.sleeve_condition IS NOT NULL\n                    THEN dense_rank() OVER (ORDER BY s.sleeve_condition) END AS sleeve_condition\n        FROM suggested_copies s\n        LEFT JOIN discogs_folders f\n            ON f.collection_id = s.collection_id AND f.id = s.discogs_folder_id\n        LEFT JOIN paths p ON p.id = s.location_id\n        WHERE s.collection_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "discogs_release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "listing",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "listing"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "discogs_folder_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "discogs_folder_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "folder_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_folders",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "date_added",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "date_added"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "folder",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "location",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "media_condition",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "sleeve_condition",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "31fea491896a7bbf29ab926c8b0c9975cc009c217576e654421baacc1b32dcda"
+}

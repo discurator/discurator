@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH own AS (\n            SELECT DISTINCT e.artist_id, r.id AS release_id\n            FROM artist_credit_entries e JOIN releases r ON r.artist_credit_id = e.credit_id\n            WHERE e.artist_id = ANY ($1)\n        ), tracked AS (\n            SELECT DISTINCT e.artist_id, m.release_id\n            FROM artist_credit_entries e JOIN tracks tr ON tr.artist_credit_id = e.credit_id\n            JOIN media m ON m.id = tr.medium_id\n            WHERE e.artist_id = ANY ($1)\n        ), in_scope AS (\n            SELECT DISTINCT c.release_id FROM copies c WHERE c.collection_id = ANY ($2)\n        )\n        SELECT a.id AS \"id!\",\n               (SELECT count(*) FROM own o WHERE o.artist_id = a.id\n                AND (NOT $3 OR o.release_id IN (SELECT release_id FROM in_scope))) AS \"releases!\",\n               (SELECT count(*) FROM tracked t WHERE t.artist_id = a.id\n                AND NOT EXISTS (SELECT 1 FROM own o\n                                WHERE o.artist_id = a.id AND o.release_id = t.release_id)\n                AND (NOT $3 OR t.release_id IN (SELECT release_id FROM in_scope))) AS \"appears_on!\",\n               (SELECT count(*) FROM own o JOIN copies c ON c.release_id = o.release_id\n                WHERE o.artist_id = a.id AND c.collection_id = ANY ($2)) AS \"copies!\",\n               (SELECT count(*) FROM own o JOIN copies c ON c.release_id = o.release_id\n                WHERE o.artist_id = a.id AND c.collection_id = ANY ($2)\n                  AND EXISTS (SELECT 1 FROM discs d\n                              JOIN media dm ON dm.id = d.medium_id AND dm.format = 'cd'\n                              WHERE d.copy_id = c.id AND NOT d.missing)\n                  AND NOT EXISTS (\n                      SELECT 1 FROM discs d\n                      JOIN media dm ON dm.id = d.medium_id AND dm.format = 'cd'\n                      WHERE d.copy_id = c.id AND NOT d.missing AND NOT EXISTS (\n                          SELECT 1 FROM rips x WHERE x.disc_id = d.id\n                          AND x.verdict IN ('accurate', 'secure')))) AS \"ripped!\"\n        FROM artists a WHERE a.id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "releases!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "appears_on!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "copies!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "ripped!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "164d06f93917c744e3fc0bf313d00cb40c40b325b8907ab7191c4bcc4bb433c8"
+}

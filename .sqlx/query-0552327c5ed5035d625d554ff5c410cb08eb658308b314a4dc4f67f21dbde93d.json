@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_checks SET note = $3 WHERE job_id = $1 AND operation = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0552327c5ed5035d625d554ff5c410cb08eb658308b314a4dc4f67f21dbde93d"
+}

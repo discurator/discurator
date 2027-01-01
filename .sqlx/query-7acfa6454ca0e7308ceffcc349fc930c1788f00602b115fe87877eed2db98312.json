@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_job_files (job_id, operation, path, sha256, kind, track_id, rip_id,\n                                          embedded_cover, tags_sha256)\n         SELECT $1, $2 + w.position::integer - 1, f.to_path, f.sha256, f.kind, f.track_id,\n                f.rip_id, f.embedded_cover, f.tags_sha256\n         FROM unnest($3::bigint[]) WITH ORDINALITY w (id, position)\n         JOIN transfer_files f ON f.id = w.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7acfa6454ca0e7308ceffcc349fc930c1788f00602b115fe87877eed2db98312"
+}

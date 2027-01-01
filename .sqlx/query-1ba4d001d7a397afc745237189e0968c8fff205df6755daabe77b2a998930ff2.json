@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.object AS \"object: Kind\", c.object_id,\n               (s.via <> 'system' OR s.run IS NOT NULL) AS \"attributed!\"\n        FROM changes c JOIN change_sets s ON s.id = c.change_set_id\n        WHERE c.id > $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "object: Kind",
+        "type_info": {
+          "Custom": {
+            "name": "history_object",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist",
+                "copy",
+                "collection",
+                "location",
+                "media_library"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "changes",
+            "name": "object"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "object_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "changes",
+            "name": "object_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "attributed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "1ba4d001d7a397afc745237189e0968c8fff205df6755daabe77b2a998930ff2"
+}

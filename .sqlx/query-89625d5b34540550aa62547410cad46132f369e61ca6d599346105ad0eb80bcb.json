@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH RECURSIVE paths (id, path) AS (\n            SELECT id, ARRAY[name] FROM locations WHERE parent_id IS NULL\n            UNION ALL\n            SELECT l.id, p.path || l.name FROM locations l JOIN paths p ON p.id = l.parent_id\n        ), gone AS (\n            DELETE FROM discogs_folder_mappings m\n            WHERE m.collection_id = $1\n              AND NOT EXISTS (SELECT 1 FROM discogs_folders f\n                              WHERE f.collection_id = m.collection_id AND f.id = m.folder_id)\n            RETURNING m.location_id, m.folder_name\n        )\n        INSERT INTO discogs_folder_mappings_dropped (collection_id, location_path, folder_name)\n        SELECT $1, coalesce(p.path, '{}'), gone.folder_name\n        FROM gone LEFT JOIN paths p ON p.id = gone.location_id\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "89625d5b34540550aa62547410cad46132f369e61ca6d599346105ad0eb80bcb"
+}

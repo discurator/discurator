@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM linked_suggested_links WHERE change_set_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cd0b2f7599c324a6423ca486c3507472f17fae071eb6f3a5e91fdbc36b3cc513"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files SET writable = NULL WHERE id = ANY($1) AND writable IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e571aeb5714641cab9952350a6e871e415c6effc0e57ef3500df65ea0abc5f1e"
+}

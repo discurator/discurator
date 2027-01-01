@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE artists\n        SET musicbrainz_id = coalesce(musicbrainz_id, $2), discogs_id = coalesce(discogs_id, $3),\n            updated_at = now(), revision = revision + 1\n        WHERE id = $1 AND (($2::uuid IS NOT NULL AND musicbrainz_id IS NULL)\n                           OR ($3::bigint IS NOT NULL AND discogs_id IS NULL))\n        RETURNING revision\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "38129565e207526974a6abacb2f4bd52a9b226dc9cebb53dfdf48838b6c5f58c"
+}

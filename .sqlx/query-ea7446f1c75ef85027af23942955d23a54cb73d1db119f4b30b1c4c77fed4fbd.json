@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH top AS (\n            SELECT coalesce(max(position), 0) AS position FROM release_images\n            WHERE release_id = $1 AND medium_id IS NULL\n        ), moving AS (\n            SELECT i.id, row_number() OVER (ORDER BY m.position, i.position) AS n\n            FROM release_images i JOIN media m ON m.id = i.medium_id\n            WHERE i.release_id = $1 AND i.medium_id = ANY ($2)\n        )\n        UPDATE release_images i\n        SET medium_id = NULL, position = top.position + moving.n::integer, updated_at = now()\n        FROM moving, top\n        WHERE i.id = moving.id\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ea7446f1c75ef85027af23942955d23a54cb73d1db119f4b30b1c4c77fed4fbd"
+}

@@ -1,0 +1,165 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT k.id, k.copy_id, c.location_id, c.release_id, k.field AS \"field: SyncField\",\n               k.instance_id, k.local, k.discogs, b.synced_at AS \"synced_at?\", k.found_at,\n               k.updated_at\n        FROM discogs_conflicts k\n        JOIN copies c ON c.id = k.copy_id\n        LEFT JOIN discogs_sync_bases b ON b.copy_id = k.copy_id AND b.field = k.field\n        WHERE k.collection_id = $1 AND ($2::bigint IS NULL OR k.copy_id = $2)\n        ORDER BY k.copy_id, k.field\n        LIMIT $3 OFFSET $4\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "field: SyncField",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "field"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "local",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "local"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "discogs",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "discogs"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "synced_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_sync_bases",
+            "name": "synced_at"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "found_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "found_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "cc6972a59f428da57b9a742c17bd022e6d8603ab6210ee1aa0d51cc7a169dc06"
+}

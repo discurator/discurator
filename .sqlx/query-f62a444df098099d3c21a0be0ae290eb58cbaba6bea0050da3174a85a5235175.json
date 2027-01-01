@@ -1,0 +1,75 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT holding_id, rip_id, release_id,\n                  outcome AS \"outcome: finish::FinishOutcome\"\n           FROM holding_jobs WHERE job_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "outcome: finish::FinishOutcome",
+        "type_info": {
+          "Custom": {
+            "name": "finish_outcome",
+            "kind": {
+              "Enum": [
+                "new",
+                "replace",
+                "alongside"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "outcome"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "f62a444df098099d3c21a0be0ae290eb58cbaba6bea0050da3174a85a5235175"
+}

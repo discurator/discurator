@@ -1,0 +1,96 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.path, f.sha256, f.audio_format, t.medium_id, m.position AS \"medium\",\n                  coalesce((a.audio ->> 'lossless')::boolean, false) AS \"lossless!\"\n           FROM library_files f\n           JOIN tracks t ON t.id = f.track_id\n           JOIN media m ON m.id = t.medium_id\n           LEFT JOIN found_album_files a ON a.found_album_id = $2 AND a.path = f.path\n           WHERE f.holding_id = $1 AND f.kind = 'track'\n           ORDER BY m.position, t.position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "medium",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "lossless!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "119faea35e4d20a4907bfb9125540b80f2d2b014f92213670bd5e063707e9858"
+}

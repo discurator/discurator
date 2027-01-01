@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.folder\n         FROM jobs j CROSS JOIN LATERAL jsonb_array_elements(j.operations) o\n         JOIN trashed_files t ON t.media_library_id = j.media_library_id\n              AND rtrim(j.root_path, '/') || '/' || t.folder = o ->> 'path'\n         WHERE j.id = $1 AND t.trashed_at > j.created_at\n         ORDER BY t.folder LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "folder"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f04d7931a311a8090db57df3210845c96085e2f21d349d1a20870a4284b237e3"
+}

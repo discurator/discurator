@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_foreign_files (library_file_id, sha256)\n         SELECT f.id, f.sha256 FROM unnest($2::text[]) AS o (path)\n         JOIN library_files f ON f.media_library_id = $1 AND f.path = o.path",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8ddf973ef3ef58995ab824944d67c562847d5c25bce47acf6efdaf3be8f6b903"
+}

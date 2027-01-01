@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT state AS \"state: push::PushState\" FROM discogs_pushes\n                WHERE copy_id = $1 AND kind = 'update'\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: push::PushState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "running",
+                "done",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "99b3e3c1cef1a07c63e5b93a49f2803fd918f711207bc4dd229eb069aed273d9"
+}

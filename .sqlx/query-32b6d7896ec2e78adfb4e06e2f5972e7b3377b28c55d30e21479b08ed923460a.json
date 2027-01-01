@@ -1,0 +1,322 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.media_library_id, f.folder, f.own_folder,\n                  f.state AS \"state: FoundAlbumState\", f.title, f.album_artist, f.track_count,\n                  f.disc_count, f.duration_ms, f.size, f.formats, f.matched_at, f.lookup_failed,\n                  f.logs AS \"logs: Json<Vec<FoundLog>>\",\n                  f.suggestions AS \"suggestions: Json<Vec<Suggestion>>\",\n                  f.release_choice AS \"release_choice: Json<ReleaseChoice>\",\n                  f.copy_choice AS \"copy_choice: Json<CopyChoice>\",\n                  f.holding_id, f.copy_id, f.confirmed_at, f.scan_id,\n                  (SELECT s.collection_id FROM scans s WHERE s.id = f.scan_id) AS collection_id,\n                  f.created_at, f.updated_at\n           FROM found_albums f WHERE f.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "own_folder",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "own_folder"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "state: FoundAlbumState",
+        "type_info": {
+          "Custom": {
+            "name": "found_album_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "ignored"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "album_artist",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "album_artist"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "track_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "track_count"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "disc_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "disc_count"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "duration_ms",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "duration_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "formats",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "formats"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "matched_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "matched_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "lookup_failed",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "lookup_failed"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "logs: Json<Vec<FoundLog>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "logs"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "suggestions: Json<Vec<Suggestion>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "suggestions"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "release_choice: Json<ReleaseChoice>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "release_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "copy_choice: Json<CopyChoice>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "copy_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "confirmed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "confirmed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "scan_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "scan_id"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 23,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "32b6d7896ec2e78adfb4e06e2f5972e7b3377b28c55d30e21479b08ed923460a"
+}

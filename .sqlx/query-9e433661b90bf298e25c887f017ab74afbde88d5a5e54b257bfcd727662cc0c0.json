@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings h SET source_holding_id = t.target_holding_id, removal = NULL,\n                               updated_at = now()\n         FROM transfers t, following_libraries f, holdings s\n         WHERE h.media_library_id = $1 AND f.media_library_id = $1\n           AND t.holding_id = h.id AND t.kind = 'restore' AND t.state = 'succeeded'\n           AND NOT t.repairs AND s.id = t.target_holding_id\n           AND s.media_library_id = f.source_media_library_id\n           AND NOT EXISTS (SELECT 1 FROM holdings o WHERE o.id = h.source_holding_id\n                                                      AND o.media_library_id = s.media_library_id)\n           AND NOT EXISTS (SELECT 1 FROM holdings o\n                           WHERE o.source_holding_id = s.id AND o.media_library_id = $1)\n           AND NOT EXISTS (SELECT 1 FROM transfers later\n                           WHERE later.holding_id = h.id AND later.kind = 'restore'\n                             AND later.state = 'succeeded' AND NOT later.repairs\n                             AND later.id > t.id)\n         RETURNING h.release_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "release_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9e433661b90bf298e25c887f017ab74afbde88d5a5e54b257bfcd727662cc0c0"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE fill_in_pulls\n        SET state = 'cancelled', stopped_by = 'user', finished_at = now(),\n            error = 'stopped by User: carry it on, or start another'\n        WHERE state = 'running' RETURNING 1 AS \"one!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "one!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9ed17543256fa6aaad091117d14be844e3bef1a0e30e30ef51ecfc713b8f4fcd"
+}

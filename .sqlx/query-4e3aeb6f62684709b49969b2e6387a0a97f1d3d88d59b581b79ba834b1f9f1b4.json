@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE artists\n        SET musicbrainz_id = $2, discogs_id = $3, updated_at = now(), revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4e3aeb6f62684709b49969b2e6387a0a97f1d3d88d59b581b79ba834b1f9f1b4"
+}

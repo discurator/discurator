@@ -1,0 +1,172 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT to_path, kind AS \"kind: LibraryFileKind\", track_id, rip_id, size, sha256,\n                  audio_sha256, audio_format, embedded_cover, tags_sha256,\n                  state AS \"state: FileState\"\n           FROM transfer_files WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "to_path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "track_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "track_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "embedded_cover",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "embedded_cover"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "tags_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "tags_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "state: FileState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_file_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "sending",
+                "sent",
+                "fetching",
+                "placed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "d2e77a7d8a547212a558fa08cfc82c634fa49bab4f10d2024ce854382daff40c"
+}

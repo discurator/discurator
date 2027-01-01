@@ -1,0 +1,143 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, kind AS \"kind: ChangeKind\", holding_id, release_id, found_album_id, path,\n                  from_path, message\n           FROM scan_changes\n           WHERE scan_id = $1 AND id > $2 AND ($3::scan_change_kind IS NULL OR kind = $3)\n           ORDER BY id LIMIT $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: ChangeKind",
+        "type_info": {
+          "Custom": {
+            "name": "scan_change_kind",
+            "kind": {
+              "Enum": [
+                "forgotten",
+                "moved",
+                "changed",
+                "missing",
+                "found",
+                "gone"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "found_album_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "found_album_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "from_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "from_path"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "message"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "scan_change_kind",
+            "kind": {
+              "Enum": [
+                "forgotten",
+                "moved",
+                "changed",
+                "missing",
+                "found",
+                "gone"
+              ]
+            }
+          }
+        },
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "2b2dd18f03a5866aebeb4e971d075c090eee7aa7b3bd8e056d9b8bfd34394858"
+}

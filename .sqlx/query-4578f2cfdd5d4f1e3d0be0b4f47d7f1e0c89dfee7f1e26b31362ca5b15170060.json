@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE releases SET discogs_id = $2, updated_at = now(), revision = revision + 1 WHERE id = $1 AND discogs_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4578f2cfdd5d4f1e3d0be0b4f47d7f1e0c89dfee7f1e26b31362ca5b15170060"
+}

@@ -1,0 +1,93 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT c.id, c.owner_id, c.household_access AS \"household: Access\",\n                   coalesce(array_agg(g.user_id) FILTER (WHERE g.user_id IS NOT NULL), '{}') AS \"users!\",\n                   coalesce(array_agg(g.access) FILTER (WHERE g.user_id IS NOT NULL), '{}')\n                       AS \"grants!: Vec<Access>\"\n            FROM collections c LEFT JOIN collection_grants g ON g.collection_id = c.id\n            GROUP BY c.id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "owner_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "household: Access",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access",
+            "kind": {
+              "Enum": [
+                "hidden",
+                "view",
+                "edit"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "household_access"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "users!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "grants!: Vec<Access>",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "collection_access",
+                  "kind": {
+                    "Enum": [
+                      "hidden",
+                      "view",
+                      "edit"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "1b355d71fbd1f8d7c04c5b21b78d0d1a02663993157f43b0280e82b434bd9865"
+}

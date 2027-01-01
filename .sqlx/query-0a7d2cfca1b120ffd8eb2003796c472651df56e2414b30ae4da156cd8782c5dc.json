@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n               SELECT 1 FROM following_failures w\n               WHERE w.media_library_id = $1 AND w.path <> ALL($3)\n                 AND (w.holding_id = $2\n                      OR EXISTS (SELECT 1 FROM unnest($4::text[]) d (folder)\n                                 WHERE starts_with(w.path, d.folder || '/')))) AS \"already!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "already!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0a7d2cfca1b120ffd8eb2003796c472651df56e2414b30ae4da156cd8782c5dc"
+}

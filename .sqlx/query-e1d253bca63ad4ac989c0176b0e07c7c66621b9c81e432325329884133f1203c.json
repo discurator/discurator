@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO removed_holdings (media_library_id, release_id, release_title, folder, number,\n                                       removal)\n         SELECT h.media_library_id, h.release_id, t.original, h.folder, h.number, h.removal\n         FROM holdings h JOIN releases r ON r.id = h.release_id JOIN texts t ON t.id = r.title_id\n         WHERE h.id = $1\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holdings",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e1d253bca63ad4ac989c0176b0e07c7c66621b9c81e432325329884133f1203c"
+}

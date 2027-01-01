@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_pushes WHERE id = $1 AND NOT again",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ecff6d0a635f3267661f3632cc6c89ce3bec55e8edaa40d45084770606eca7b3"
+}

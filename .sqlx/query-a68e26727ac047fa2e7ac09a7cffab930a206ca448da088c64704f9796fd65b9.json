@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO link_searches (state, user_id, source, search_again, include_dismissed)\n        VALUES ('running', $1, $2, $3, $4)\n        ON CONFLICT (one) DO UPDATE\n        SET state = 'running', user_id = $1, source = $2, search_again = $3,\n            include_dismissed = $4, started_at = now(), finished_at = NULL, total = 0,\n            searched = 0, failed = 0, strong = 0, good = 0, weak = 0, nothing = 0, error = NULL,\n            stopped_by = NULL,\n            previous = coalesce($5, link_searches.previous)\n        WHERE link_searches.state <> 'running'\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Bool",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a68e26727ac047fa2e7ac09a7cffab930a206ca448da088c64704f9796fd65b9"
+}

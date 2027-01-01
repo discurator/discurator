@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT hj.job_id FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n         WHERE hj.holding_id = $1 AND j.state IN ('planned', 'queued', 'running')\n         ORDER BY hj.job_id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "job_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "42cea93a4681683b235000529589c96a4574500eba1846f61ed74f518493b561"
+}

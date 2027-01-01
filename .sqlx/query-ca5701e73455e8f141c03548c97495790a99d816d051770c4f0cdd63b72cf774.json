@@ -1,0 +1,205 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT kind AS \"kind: CopyKind\", collection_id, location_id, discogs_instance_id,\n               sleeve_condition AS \"sleeve_condition: SleeveCondition\", sleeve_type, notes,\n               discogs_folder_id, revision, missing_parts AS \"missing_parts: Vec<Part>\",\n               (SELECT comes_with FROM releases r WHERE r.id = copies.release_id)\n                   AS \"comes_with!: Vec<Part>\"\n        FROM copies WHERE id = $1\n        FOR NO KEY UPDATE\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: CopyKind",
+        "type_info": {
+          "Custom": {
+            "name": "copy_kind",
+            "kind": {
+              "Enum": [
+                "physical",
+                "digital"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "discogs_instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "discogs_instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "sleeve_condition: SleeveCondition",
+        "type_info": {
+          "Custom": {
+            "name": "sleeve_condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M",
+                "Generic",
+                "No Cover"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "sleeve_condition"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sleeve_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "sleeve_type"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "notes",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "notes"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "discogs_folder_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "discogs_folder_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "revision"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "missing_parts: Vec<Part>",
+        "type_info": {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "missing_parts"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "comes_with!: Vec<Part>",
+        "type_info": {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "ca5701e73455e8f141c03548c97495790a99d816d051770c4f0cdd63b72cf774"
+}

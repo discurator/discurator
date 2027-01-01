@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT run AS \"run: Run\" FROM change_sets WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "run: Run",
+        "type_info": {
+          "Custom": {
+            "name": "system_run",
+            "kind": {
+              "Enum": [
+                "pull",
+                "discogs_pull",
+                "discogs_push",
+                "confirm",
+                "merge",
+                "suggested_copies",
+                "rip",
+                "suggested_link",
+                "fill_in"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "run"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "f8fd0236d8153ee648bd5207b2a7fd7d3bd5ddd3afdf2372908b5344921e3e1a"
+}

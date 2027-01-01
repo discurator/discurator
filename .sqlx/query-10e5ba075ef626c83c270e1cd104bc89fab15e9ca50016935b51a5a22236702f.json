@@ -1,0 +1,67 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT kind AS \"kind: SuggestedLinkKind\",\n               coalesce(release_id, artist_id) AS \"object_id!\", source AS \"source: Source\"\n        FROM suggested_links WHERE id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: SuggestedLinkKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "object_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "source"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "10e5ba075ef626c83c270e1cd104bc89fab15e9ca50016935b51a5a22236702f"
+}

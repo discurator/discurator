@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.copy_id,\n                  (SELECT c.kind = 'physical' FROM copies c WHERE c.id = f.copy_id) AS physical\n           FROM found_albums f WHERE f.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "physical",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "ff52aae4033eff1b025d66d4f43829014e41ef239d13825d8fc01fac0b556c91"
+}

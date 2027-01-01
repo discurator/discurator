@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(found_size, size) AS \"size!\" FROM library_files\n               WHERE media_library_id = $1 AND path = $2\n               UNION ALL\n               SELECT f.size FROM removed_holding_files f\n               JOIN removed_holdings r ON r.id = f.removed_holding_id\n               WHERE r.media_library_id = $1 AND f.path = $2 AND f.trashed_file_id IS NULL\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "245fd9ba09f46f1c25d0de5a109e9dfb67feb6bd2cad260162f08e30b759d25f"
+}

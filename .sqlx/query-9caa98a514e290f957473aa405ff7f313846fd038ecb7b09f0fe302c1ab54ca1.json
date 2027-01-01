@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE discogs_pushes SET after_id = NULL WHERE after_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9caa98a514e290f957473aa405ff7f313846fd038ecb7b09f0fe302c1ab54ca1"
+}

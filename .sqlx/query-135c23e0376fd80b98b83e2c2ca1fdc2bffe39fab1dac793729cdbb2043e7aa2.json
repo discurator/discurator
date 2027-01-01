@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH old AS (\n                SELECT collection_id FROM discogs_accounts\n                WHERE collection_id = $1 AND discogs_user_id <> $2\n                FOR UPDATE\n            ), suggestions AS (\n                DELETE FROM suggested_copies\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), mappings AS (\n                DELETE FROM discogs_condition_mappings\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), pushes AS (\n                DELETE FROM discogs_condition_pushes\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), accepts AS (\n                DELETE FROM suggested_copy_accepts\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), conflicts AS (\n                DELETE FROM discogs_conflicts\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), folder_mappings AS (\n                DELETE FROM discogs_folder_mappings\n                WHERE collection_id = (SELECT collection_id FROM old)\n            ), dropped_mappings AS (\n                DELETE FROM discogs_folder_mappings_dropped\n                WHERE collection_id = (SELECT collection_id FROM old)\n            )\n            DELETE FROM discogs_imports WHERE collection_id = (SELECT collection_id FROM old)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "135c23e0376fd80b98b83e2c2ca1fdc2bffe39fab1dac793729cdbb2043e7aa2"
+}

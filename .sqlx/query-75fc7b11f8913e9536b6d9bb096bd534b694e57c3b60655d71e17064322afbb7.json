@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET switched = true, target_holding_id = $2, old_holding_id = $3,\n             updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "75fc7b11f8913e9536b6d9bb096bd534b694e57c3b60655d71e17064322afbb7"
+}

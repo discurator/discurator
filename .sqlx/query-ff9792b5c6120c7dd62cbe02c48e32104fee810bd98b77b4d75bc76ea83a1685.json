@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO library_files (media_library_id, path, holding_id, kind, track_id, rip_id,\n                                        size, sha256, audio_sha256, audio_format, embedded_cover,\n                                        tags_sha256, writable, verification, verified_at,\n                                        verified_by)\n             SELECT $1, d.path, o.holding, coalesce(s.kind, 'extra'), s.track_id, s.rip_id,\n                    d.size, d.sha256,\n                    d.audio_sha256, d.audio_format,\n                    CASE WHEN s.sha256 = d.sha256 THEN s.embedded_cover END,\n                    CASE WHEN s.sha256 = d.sha256 THEN s.tags_sha256 END,\n                    d.writable, 'intact', now(), $5\n             FROM unnest($2::text[], $3::bigint[], $4::bigint[]) AS o (path, holding, file)\n             JOIN following_dry_run_files d ON d.media_library_id = $1 AND d.path = o.path\n             LEFT JOIN library_files s ON s.id = o.file",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "Int8Array",
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ff9792b5c6120c7dd62cbe02c48e32104fee810bd98b77b4d75bc76ea83a1685"
+}

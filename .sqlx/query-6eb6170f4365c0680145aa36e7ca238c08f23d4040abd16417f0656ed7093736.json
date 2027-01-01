@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO rip_checks (job_id, operation, holding_id, medium_id, disc_id, log_path,\n                                     log, log_claim, file_ids)\n             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6eb6170f4365c0680145aa36e7ca238c08f23d4040abd16417f0656ed7093736"
+}

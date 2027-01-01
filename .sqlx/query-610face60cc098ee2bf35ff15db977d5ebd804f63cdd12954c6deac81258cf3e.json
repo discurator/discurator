@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO removed_holding_files\n                     (removed_holding_id, path, kind, track_id, rip_id, size, sha256, audio_sha256,\n                      audio_format, embedded_cover, tags_sha256)\n                 SELECT j.removed_holding_id, $3, f.kind, f.track_id, f.rip_id, $4, $5, $6, $7,\n                        f.embedded_cover, f.tags_sha256\n                 FROM following_jobs j JOIN following_job_files f ON f.job_id = j.job_id\n                 WHERE j.job_id = $1 AND f.operation = $2 AND f.kind IS NOT NULL\n                   AND j.removed_holding_id IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "610face60cc098ee2bf35ff15db977d5ebd804f63cdd12954c6deac81258cf3e"
+}

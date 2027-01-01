@@ -1,0 +1,111 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT a.state AS \"state: AcceptState\", a.started_at, a.finished_at, a.error,\n               count(i.suggested_copy_id) AS \"total!\",\n               count(*) FILTER (WHERE i.outcome = 'accepted') AS \"accepted!\",\n               count(*) FILTER (WHERE i.outcome = 'skipped') AS \"skipped!\",\n               count(*) FILTER (WHERE i.outcome = 'accepted' AND i.release_created)\n                   AS \"releases_created!\",\n               count(*) FILTER (WHERE i.outcome = 'accepted' AND i.copy_linked)\n                   AS \"copies_linked!\"\n        FROM suggested_copy_accepts a\n        LEFT JOIN suggested_copy_accept_items i ON i.collection_id = a.collection_id\n        WHERE a.collection_id = $1\n        GROUP BY a.collection_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: AcceptState",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_copy_accept_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accepts",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accepts",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accepts",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accepts",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "accepted!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "skipped!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "releases_created!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "copies_linked!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "59cbab627a245fabd00831147b6f8c153607d99b4e9c15b889a5be393f77f275"
+}

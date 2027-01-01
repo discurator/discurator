@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings SET newer_rip_id = NULL, updated_at = now()\n             WHERE id = $1 AND newer_rip_id IN (\n                 SELECT r.id FROM rips r JOIN discs d ON d.id = r.disc_id WHERE d.medium_id = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a112afbc2b8765699e5e89d47556958bc6f42f086d39652fecaf91a3eac998f4"
+}

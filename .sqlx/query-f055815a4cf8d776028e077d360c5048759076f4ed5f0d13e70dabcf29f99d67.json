@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT a.collection_id\n        FROM discogs_accounts a JOIN collections c ON c.id = a.collection_id\n        WHERE access_to_collection(c.id, $1, $2) >= 'view'\n        ORDER BY c.owner_id = $1 DESC, a.linked_at, a.collection_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "collection_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f055815a4cf8d776028e077d360c5048759076f4ed5f0d13e70dabcf29f99d67"
+}

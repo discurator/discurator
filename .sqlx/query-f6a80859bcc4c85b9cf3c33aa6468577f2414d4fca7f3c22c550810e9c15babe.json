@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM found_album_files WHERE found_album_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f6a80859bcc4c85b9cf3c33aa6468577f2414d4fca7f3c22c550810e9c15babe"
+}

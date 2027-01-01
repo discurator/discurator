@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE suggested_copy_accepts SET state = 'running', finished_at = NULL WHERE collection_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b0fb611e6c000b0fd331608822e9479a2b7db256139d044e4d535446892176a1"
+}

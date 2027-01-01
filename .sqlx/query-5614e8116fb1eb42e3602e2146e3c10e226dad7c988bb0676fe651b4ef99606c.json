@@ -1,0 +1,69 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO suggested_copies\n                    (collection_id, discogs_instance_id, discogs_release_id, discogs_folder_id,\n                     date_added, listing, media_condition, sleeve_condition, sleeve_type, notes,\n                     problems, location_id, listed_at)\n                SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13\n                WHERE NOT EXISTS (SELECT 1 FROM copies WHERE discogs_instance_id = $2)\n                ON CONFLICT (discogs_instance_id) DO UPDATE SET\n                    discogs_release_id = excluded.discogs_release_id,\n                    discogs_folder_id = excluded.discogs_folder_id,\n                    date_added = excluded.date_added,\n                    listing = excluded.listing,\n                    media_condition = excluded.media_condition,\n                    sleeve_condition = excluded.sleeve_condition,\n                    sleeve_type = excluded.sleeve_type,\n                    notes = excluded.notes,\n                    problems = excluded.problems,\n                    listed_at = excluded.listed_at,\n                    -- What was fetched is of the release the item named.\n                    release_document = CASE\n                        WHEN suggested_copies.discogs_release_id = excluded.discogs_release_id\n                        THEN suggested_copies.release_document END,\n                    release_warnings = CASE\n                        WHEN suggested_copies.discogs_release_id = excluded.discogs_release_id\n                        THEN suggested_copies.release_warnings ELSE '{}' END,\n                    release_error = CASE\n                        WHEN suggested_copies.discogs_release_id = excluded.discogs_release_id\n                        THEN suggested_copies.release_error END,\n                    barcodes = CASE\n                        WHEN suggested_copies.discogs_release_id = excluded.discogs_release_id\n                        THEN suggested_copies.barcodes ELSE '{}' END,\n                    updated_at = now()\n                WHERE suggested_copies.collection_id = excluded.collection_id\n                RETURNING (xmax = 0) AS \"inserted!\"\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "inserted!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Timestamptz",
+        "Jsonb",
+        {
+          "Custom": {
+            "name": "condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "sleeve_condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M",
+                "Generic",
+                "No Cover"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Jsonb",
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5614e8116fb1eb42e3602e2146e3c10e226dad7c988bb0676fe651b4ef99606c"
+}

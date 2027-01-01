@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs\n         SET state = 'confirming', confirmed_by = $2, changed = NULL, error = NULL,\n             job_id = NULL, cut_off = 0\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "22a76799d374b0e8934fbb6f450a2ee25f6b15b58e43c4dafe148bcbf568a5d9"
+}

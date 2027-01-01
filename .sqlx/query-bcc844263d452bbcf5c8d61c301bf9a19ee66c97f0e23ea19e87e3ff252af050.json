@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO discs (copy_id, release_id, medium_id, media_condition, missing)\n            SELECT $1, $2, medium_id, media_condition, missing\n            FROM unnest($3::bigint[], $4::condition[], $5::bool[])\n                AS d (medium_id, media_condition, missing)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "condition[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "condition",
+                  "kind": {
+                    "Enum": [
+                      "P",
+                      "F",
+                      "G",
+                      "G+",
+                      "VG",
+                      "VG+",
+                      "NM",
+                      "M"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "BoolArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bcc844263d452bbcf5c8d61c301bf9a19ee66c97f0e23ea19e87e3ff252af050"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id FROM removed_holdings r\n             WHERE r.media_library_id = $1 AND r.removal = 'keep'\n               AND EXISTS (SELECT 1 FROM removed_holding_files f\n                           WHERE f.removed_holding_id = r.id AND f.trashed_file_id IS NULL)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holdings",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8656289632ff629f29c2b3e0512e102d0d7e6d17948cbc34948db3af0c731342"
+}

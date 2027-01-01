@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT found_album_id AS \"id!\" FROM scan_changes\n               WHERE scan_id = $1 AND found_album_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_changes",
+            "name": "found_album_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "79039bb4fa05104f37a310c37f2f1a4312bf41f5dc459d067388c85b082e39cd"
+}

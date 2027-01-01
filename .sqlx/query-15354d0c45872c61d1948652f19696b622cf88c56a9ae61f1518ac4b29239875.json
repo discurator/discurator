@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT copy_id, field AS \"field: SyncField\" FROM discogs_conflicts\n        WHERE id = $1 AND collection_id = $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "field: SyncField",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_conflicts",
+            "name": "field"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "15354d0c45872c61d1948652f19696b622cf88c56a9ae61f1518ac4b29239875"
+}

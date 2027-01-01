@@ -1,0 +1,89 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.size, f.sha256, f.whole_size, f.state AS \"state: FileState\", f.transfer_id\n           FROM transfer_files f WHERE f.id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "whole_size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "whole_size"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: FileState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_file_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "sending",
+                "sent",
+                "fetching",
+                "placed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "transfer_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "transfer_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "6fd1cb24d3f55858e891838debd0d79e291c1971e19acea7862a49f505a55222"
+}

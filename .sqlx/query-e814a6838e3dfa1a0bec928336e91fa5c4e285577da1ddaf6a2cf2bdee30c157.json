@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mcp_enabled, mcp_raw_api FROM server_settings WHERE one",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mcp_enabled",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "server_settings",
+            "name": "mcp_enabled"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "mcp_raw_api",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "server_settings",
+            "name": "mcp_raw_api"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "e814a6838e3dfa1a0bec928336e91fa5c4e285577da1ddaf6a2cf2bdee30c157"
+}

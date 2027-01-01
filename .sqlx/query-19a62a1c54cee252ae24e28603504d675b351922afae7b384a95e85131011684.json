@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.position, i.holding_id, i.plan AS \"plan: Json<ItemPlan>\"\n                   FROM bulk_job_items i JOIN bulk_jobs b ON b.id = i.bulk_job_id\n                   WHERE i.bulk_job_id = $1 AND i.state = 'planned' AND b.state = 'executing'\n                     AND i.position > $2\n                   ORDER BY i.position LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "position",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "plan: Json<ItemPlan>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "plan"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "19a62a1c54cee252ae24e28603504d675b351922afae7b384a95e85131011684"
+}

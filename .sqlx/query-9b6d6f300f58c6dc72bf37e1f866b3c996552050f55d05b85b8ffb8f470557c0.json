@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums SET state = $2, updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "found_album_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "ignored"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9b6d6f300f58c6dc72bf37e1f866b3c996552050f55d05b85b8ffb8f470557c0"
+}

@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n               (b.state IN ('executed', 'cancelled')\n                AND NOT EXISTS (SELECT 1 FROM bulk_job_items i JOIN jobs j ON j.id = i.job_id\n                                WHERE i.bulk_job_id = b.id\n                                  AND j.state IN ('planned', 'queued', 'running')))\n                   AS \"ended!\",\n               (SELECT count(DISTINCT f.holding_id) FROM bulk_job_items i\n                JOIN library_files f ON f.verified_by = i.job_id\n                WHERE i.bulk_job_id = b.id AND f.verification = 'audio_changed') AS \"damaged!\",\n               (SELECT count(DISTINCT f.holding_id) FROM bulk_job_items i\n                JOIN library_files f ON f.verified_by = i.job_id\n                WHERE i.bulk_job_id = b.id AND f.verification = 'missing') AS \"missing!\",\n               (SELECT count(*) FROM bulk_job_items i\n                JOIN following_repairs r ON r.found_by = i.job_id\n                WHERE i.bulk_job_id = b.id) AS \"repaired!\",\n               (SELECT count(*) FROM bulk_job_items i\n                JOIN library_files f ON f.verified_by = i.job_id\n                JOIN following_libraries l ON l.media_library_id = f.media_library_id\n                WHERE i.bulk_job_id = b.id AND f.verification <> 'intact') AS \"unrepaired!\",\n               (SELECT count(*) FROM bulk_job_items i JOIN jobs j ON j.id = i.job_id\n                WHERE i.bulk_job_id = b.id AND j.state IN ('failed', 'cancelled')) AS \"failed!\"\n           FROM bulk_jobs b WHERE b.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ended!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "damaged!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "missing!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "repaired!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "unrepaired!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "failed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "827bacffc102f6715e69a6a1c1399c8f8d18bb4d0b4b8aec9845b6813476acf0"
+}

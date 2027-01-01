@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs SET cut_off = cut_off + 1 WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d9277abb3dab903cf4d640108a96efe24245d0c3dbde93a4ace73acad2f2750a"
+}

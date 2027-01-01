@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE link_search_items SET done = true WHERE position = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "641ac694f46eb1e4a676a61e6a7cb8335a44238f762c4875d0d409c9cb13b2af"
+}

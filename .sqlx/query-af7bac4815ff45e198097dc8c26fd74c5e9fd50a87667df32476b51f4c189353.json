@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_media_library_id AS \"id!\", true AS \"follows!\"\n           FROM following_libraries WHERE media_library_id = $1\n           UNION ALL\n           SELECT id, false FROM media_libraries WHERE taken_over_by = $1\n           ORDER BY 2 DESC, 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "follows!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "af7bac4815ff45e198097dc8c26fd74c5e9fd50a87667df32476b51f4c189353"
+}

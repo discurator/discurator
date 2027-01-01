@@ -1,0 +1,191 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.path, s.kind AS \"kind: LibraryFileKind\", s.track_id, s.rip_id, s.size,\n                  s.sha256, s.audio_sha256, s.audio_format, s.embedded_cover,\n                  coalesce(m.tags_sha256, s.tags_sha256) AS tags_sha256, s.found_sha256,\n                  s.verification AS \"verification!: FileVerification\", m.path AS \"from?\"\n           FROM library_files s\n           LEFT JOIN LATERAL (\n               SELECT path, tags_sha256 FROM library_files m\n               WHERE m.holding_id = $2 AND m.sha256 = s.sha256\n                 AND coalesce(m.verification = 'intact', true)\n               ORDER BY m.path = s.path DESC, m.path LIMIT 1) m ON true\n           WHERE s.holding_id = $1 AND s.verification <> 'intact' ORDER BY s.path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "track_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "track_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "embedded_cover",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "embedded_cover"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "tags_sha256",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "found_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "found_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "verification!: FileVerification",
+        "type_info": {
+          "Custom": {
+            "name": "file_verification",
+            "kind": {
+              "Enum": [
+                "intact",
+                "changed",
+                "audio_changed",
+                "missing"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verification"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "from?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "9f62cfe225bf998e35fb80b62a5a4128e3430cc0e70a76bef2b67ee71af6e1d2"
+}

@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source AS \"source: Source\" FROM link_searches WHERE started_at = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "source"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "40dc3fa9a64ee40462b267716b7b00bac79d18d920db335b6849ca384a2a6994"
+}

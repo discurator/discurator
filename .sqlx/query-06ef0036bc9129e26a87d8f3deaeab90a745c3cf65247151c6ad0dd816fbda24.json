@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id,\n               ARRAY(SELECT DISTINCT CASE WHEN c ~ '^[0-9]+$' THEN ltrim(c, '0') ELSE c END\n                     FROM source_snapshots s,\n                          jsonb_array_elements(CASE WHEN jsonb_typeof(s.payload->'identifiers') = 'array'\n                                                    THEN s.payload->'identifiers' ELSE '[]' END) AS i,\n                          search_code(i->>'value') AS c\n                     WHERE s.release_id = r.id AND s.source = 'discogs'\n                         AND s.external_id = r.discogs_id::text AND i->>'type' = 'Barcode'\n                         AND c IS NOT NULL)\n                   AS \"discogs_barcodes!\",\n               ARRAY(SELECT m.position::bigint FROM media m WHERE m.release_id = r.id\n                     ORDER BY m.position) AS \"positions!\",\n               ARRAY(SELECT (SELECT count(*) FROM tracks t WHERE t.medium_id = m.id)\n                     FROM media m WHERE m.release_id = r.id ORDER BY m.position)\n                   AS \"track_counts!\"\n        FROM releases r\n        WHERE (r.musicbrainz_id IS NULL OR r.musicbrainz_id <> ALL($3))\n            AND EXISTS (SELECT 1 FROM copies c\n                        WHERE c.release_id = r.id AND c.kind = 'physical'\n                            AND access_to_collection(c.collection_id, $1, $2) >= 'edit')\n            AND (CASE WHEN r.barcode_code ~ '^[0-9]+$' THEN ltrim(r.barcode_code, '0')\n                      ELSE r.barcode_code END = ANY($4)\n                 -- Any of its Labels' catalogue numbers, or its linked\n                 -- Snapshots' (#863).\n                 OR r.id IN (SELECT f.id FROM unnest($5::text[]) AS code,\n                                 LATERAL releases_with_catalogue_code(code) AS f (id))\n                 OR EXISTS (SELECT 1 FROM texts t\n                            WHERE t.id = r.title_id AND search_code(t.original) = ANY($6))\n                 OR EXISTS (SELECT 1 FROM text_variants v\n                            WHERE v.text_id = r.title_id AND search_code(v.value) = ANY($6))\n                 OR (r.discogs_id IS NOT NULL AND EXISTS (\n                        SELECT 1\n                        FROM source_snapshots s,\n                             jsonb_array_elements(CASE WHEN jsonb_typeof(s.payload->'identifiers') = 'array'\n                                                       THEN s.payload->'identifiers' ELSE '[]' END) AS i,\n                             search_code(i->>'value') AS c\n                        WHERE s.release_id = r.id AND s.source = 'discogs'\n                            AND s.external_id = r.discogs_id::text AND i->>'type' = 'Barcode'\n                            AND CASE WHEN c ~ '^[0-9]+$' THEN ltrim(c, '0') ELSE c END = ANY($4))))\n        ORDER BY r.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_barcodes!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "positions!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "track_counts!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool",
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "06ef0036bc9129e26a87d8f3deaeab90a745c3cf65247151c6ad0dd816fbda24"
+}

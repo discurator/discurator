@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT min(g) AS \"genre!\", count(*) AS \"count!\"\n        FROM copies c JOIN releases r ON r.id = c.release_id, unnest(r.genres) AS g\n        WHERE c.collection_id = ANY ($1)\n          AND ($2::bigint[] IS NULL OR c.location_id = ANY ($2))\n        GROUP BY lower(g)\n        ORDER BY count(*) DESC, lower(g)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "genre!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "38a23f61f93ae57176e615a03e5d6f123719615f71d8a206517dbaf20fb4e3e0"
+}

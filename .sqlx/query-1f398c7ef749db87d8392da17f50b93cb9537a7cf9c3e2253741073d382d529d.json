@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.source_media_library_id, t.target_media_library_id, t.bulk_job_id,\n                b.media_library_id AS \"bulk_library_id?\"\n         FROM transfers t LEFT JOIN bulk_jobs b ON b.id = t.bulk_job_id WHERE t.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "bulk_job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "bulk_job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "bulk_library_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "1f398c7ef749db87d8392da17f50b93cb9537a7cf9c3e2253741073d382d529d"
+}

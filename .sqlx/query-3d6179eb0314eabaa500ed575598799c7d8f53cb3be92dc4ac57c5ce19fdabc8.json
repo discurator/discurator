@@ -1,0 +1,72 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT h.id,\n                  s.id IS NOT NULL AND s.id <> ALL ($3) AS \"in_step!\",\n                  s.id IS NULL AND h.removal IS NOT DISTINCT FROM 'keep' AS \"kept!\",\n                  EXISTS (SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                          WHERE hj.holding_id = h.id AND j.kind = 'mirror_holding'\n                            AND j.state IN ('planned', 'queued', 'running'))\n                  OR EXISTS (SELECT 1 FROM transfers t\n                             WHERE t.target_holding_id = h.id AND t.kind = 'follow'\n                               AND t.state = 'copying' AND NOT t.held) AS \"job!\",\n                  EXISTS (SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                          WHERE hj.holding_id = s.id AND j.kind <> 'holding_verify'\n                            AND j.state IN ('planned', 'queued', 'running'))\n                  OR EXISTS (SELECT 1 FROM transfers t\n                             WHERE (t.holding_id = s.id OR t.target_holding_id = s.id\n                                    OR t.old_holding_id = s.id)\n                               AND t.state IN ('copying', 'removing')) AS \"source!\",\n                  f.message AS \"error?\", f.next_try_at AS \"next_try_at?\"\n           FROM holdings h\n           LEFT JOIN holdings s ON s.id = h.source_holding_id AND s.media_library_id = $2\n           LEFT JOIN (SELECT holding_id, (array_agg(message ORDER BY failed_at DESC))[1] AS message,\n                             min(next_try_at) AS next_try_at\n                      FROM following_failures WHERE media_library_id = $1\n                      GROUP BY holding_id) f ON f.holding_id = h.id\n           WHERE h.media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "in_step!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "job!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "source!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "error?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "next_try_at?",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null,
+      true,
+      true
+    ]
+  },
+  "hash": "3d6179eb0314eabaa500ed575598799c7d8f53cb3be92dc4ac57c5ce19fdabc8"
+}

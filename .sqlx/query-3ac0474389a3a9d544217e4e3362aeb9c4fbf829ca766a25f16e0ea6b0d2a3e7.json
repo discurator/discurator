@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rips r SET staged_extras = '[]'\n         WHERE r.staged_extras <> '[]'\n           AND EXISTS (SELECT 1 FROM library_files f\n                       WHERE f.rip_id = r.id AND f.media_library_id = $1\n                         AND f.holding_id IS NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3ac0474389a3a9d544217e4e3362aeb9c4fbf829ca766a25f16e0ea6b0d2a3e7"
+}

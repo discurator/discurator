@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"releases!\",\n               count(*) FILTER (WHERE r.musicbrainz_id IS NULL) AS \"without_musicbrainz!\",\n               count(*) FILTER (WHERE NOT EXISTS (\n                   SELECT 1 FROM copies c\n                   WHERE c.release_id = r.id AND c.collection_id = ANY ($1)\n                     AND EXISTS (SELECT 1 FROM discs d\n                                 JOIN media dm ON dm.id = d.medium_id AND dm.format = 'cd'\n                                 WHERE d.copy_id = c.id AND NOT d.missing)\n                     AND NOT EXISTS (SELECT 1 FROM discs d\n                         JOIN media dm ON dm.id = d.medium_id AND dm.format = 'cd'\n                         WHERE d.copy_id = c.id AND NOT d.missing\n                         AND NOT EXISTS (SELECT 1 FROM rips x WHERE x.disc_id = d.id))\n               )) AS \"without_ripped_copy!\",\n               count(*) FILTER (WHERE EXISTS (\n                   SELECT 1 FROM suggested_links s\n                   WHERE s.release_id = r.id AND NOT s.dismissed\n                     AND CASE s.source WHEN 'musicbrainz' THEN r.musicbrainz_id IS NULL\n                                       ELSE r.discogs_id IS NULL END\n               )) AS \"suggested_links!\",\n               (SELECT count(*) FROM copies c WHERE c.collection_id = ANY ($1)) AS \"copies!\",\n               min(substr(r.date, 1, 4)::int) AS year_min,\n               max(substr(r.date, 1, 4)::int) AS year_max\n        FROM releases r\n        WHERE NOT $2 OR EXISTS (\n            SELECT 1 FROM copies c WHERE c.release_id = r.id AND c.collection_id = ANY ($1))\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "releases!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "without_musicbrainz!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "without_ripped_copy!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "suggested_links!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "copies!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "year_min",
+        "type_info": "Int4",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "year_max",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0ccd814ff5240a7a9865bbc15d995dd8c2df45abca8b9c2e67d8174e16647bca"
+}

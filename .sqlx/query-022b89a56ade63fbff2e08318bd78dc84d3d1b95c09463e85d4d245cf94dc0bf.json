@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT agent_id, device, present FROM drives WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "device",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "device"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "present",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "present"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "022b89a56ade63fbff2e08318bd78dc84d3d1b95c09463e85d4d245cf94dc0bf"
+}

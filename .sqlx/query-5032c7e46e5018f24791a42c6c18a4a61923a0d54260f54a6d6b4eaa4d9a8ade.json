@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE releases SET image_order_revision = image_order_revision + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5032c7e46e5018f24791a42c6c18a4a61923a0d54260f54a6d6b4eaa4d9a8ade"
+}

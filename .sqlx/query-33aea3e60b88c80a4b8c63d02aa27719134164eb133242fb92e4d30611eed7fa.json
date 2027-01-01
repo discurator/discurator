@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO discogs_imports (collection_id, discogs_user_id, state, location_id)\n        SELECT collection_id, discogs_user_id, 'running', $2\n        FROM discogs_accounts WHERE collection_id = $1\n        ON CONFLICT (collection_id) DO UPDATE SET\n            discogs_user_id = excluded.discogs_user_id,\n            state = 'running',\n            location_id = excluded.location_id,\n            started_at = now(),\n            finished_at = NULL,\n            items_total = NULL,\n            items_listed = 0,\n            releases_total = 0,\n            releases_fetched = 0,\n            error = NULL,\n            copies_updated = 0,\n            conflicts_found = 0,\n            items_suggested = 0,\n            items_skipped = 0\n        WHERE discogs_imports.state <> 'running'\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "33aea3e60b88c80a4b8c63d02aa27719134164eb133242fb92e4d30611eed7fa"
+}

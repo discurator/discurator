@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO collection_user_group_grants (collection_id, user_group_id, access)\n               SELECT $1, * FROM unnest($2::bigint[], $3::collection_access[])",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "collection_access[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "collection_access",
+                  "kind": {
+                    "Enum": [
+                      "hidden",
+                      "view",
+                      "edit"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "430d617f918068e21c7928b093ff094c5d95fe647aec58e57938366efb747a41"
+}

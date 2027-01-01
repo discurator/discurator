@@ -1,0 +1,255 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT copies.id, copies.kind AS \"kind: CopyKind\", copies.collection_id,\n               copies.location_id, copies.release_id,\n               copies.sleeve_condition AS \"sleeve_condition: SleeveCondition\",\n               copies.sleeve_type, copies.missing_parts AS \"missing_parts: Vec<Part>\",\n               copies.notes, copies.discogs_folder_id,\n               copies.discogs_instance_id,\n               (SELECT count(*) FROM copy_images i WHERE i.copy_id = copies.id) AS \"photo_count!\",\n               f.location_id AS \"folder_location_id?\", l.name AS \"folder_location_name?\",\n               copies.created_at, copies.updated_at, copies.revision\n        FROM copies\n        LEFT JOIN LATERAL discogs_mapped_folder(copies.collection_id, copies.location_id) f\n            ON f.folder_id = copies.discogs_folder_id\n        LEFT JOIN locations l ON l.id = f.location_id\n        WHERE copies.id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: CopyKind",
+        "type_info": {
+          "Custom": {
+            "name": "copy_kind",
+            "kind": {
+              "Enum": [
+                "physical",
+                "digital"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "location_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "location_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sleeve_condition: SleeveCondition",
+        "type_info": {
+          "Custom": {
+            "name": "sleeve_condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M",
+                "Generic",
+                "No Cover"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "sleeve_condition"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "sleeve_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "sleeve_type"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "missing_parts: Vec<Part>",
+        "type_info": {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "missing_parts"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "notes",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "notes"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "discogs_folder_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "discogs_folder_id"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "discogs_instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "discogs_instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "photo_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 12,
+        "name": "folder_location_id?",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 13,
+        "name": "folder_location_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "locations",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      null,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "702739fa93cd15249ae713258b555475f3735ab65d2ff1a7055a830942fb5035"
+}

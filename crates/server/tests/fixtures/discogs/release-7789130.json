@@ -1,0 +1,1143 @@
+{
+  "id": 7789130,
+  "status": "Accepted",
+  "year": 2000,
+  "resource_url": "https://api.discogs.com/releases/7789130",
+  "uri": "https://www.discogs.com/release/7789130-Pink-Floyd-ピンクフロイド-The-Wall-ザウォール",
+  "artists": [
+    {
+      "name": "Pink Floyd",
+      "anv": "",
+      "join": "=",
+      "role": "",
+      "tracks": "",
+      "id": 45467,
+      "resource_url": "https://api.discogs.com/artists/45467",
+      "thumbnail_url": "https://i.discogs.com/L3xODvccXCrOv8yQ717EIfcw52brkl4GlTv6rkGVAXo/rs:fit/g:sm/q:90/h:397/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTQ1NDY3/LTE0MDU1OTMzMDIt/ODYzMy5qcGVn.jpeg"
+    },
+    {
+      "name": "Pink Floyd",
+      "anv": "ピンク・フロイド",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 45467,
+      "resource_url": "https://api.discogs.com/artists/45467",
+      "thumbnail_url": "https://i.discogs.com/L3xODvccXCrOv8yQ717EIfcw52brkl4GlTv6rkGVAXo/rs:fit/g:sm/q:90/h:397/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTQ1NDY3/LTE0MDU1OTMzMDIt/ODYzMy5qcGVn.jpeg"
+    }
+  ],
+  "artists_sort": "Pink Floyd = Pink Floyd",
+  "labels": [
+    {
+      "name": "EMI",
+      "catno": "TOCP-65562•63",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 26126,
+      "resource_url": "https://api.discogs.com/labels/26126",
+      "thumbnail_url": "https://i.discogs.com/kyUkdCkRdB9c0UbyACsewybDBqUqAVAU6ndQAp2VII4/rs:fit/g:sm/q:90/h:331/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI2MTI2/LTEyMDY0Njg0NTEu/anBlZw.jpeg"
+    },
+    {
+      "name": "EMI",
+      "catno": "TOCP-65562•3",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 26126,
+      "resource_url": "https://api.discogs.com/labels/26126",
+      "thumbnail_url": "https://i.discogs.com/kyUkdCkRdB9c0UbyACsewybDBqUqAVAU6ndQAp2VII4/rs:fit/g:sm/q:90/h:331/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI2MTI2/LTEyMDY0Njg0NTEu/anBlZw.jpeg"
+    }
+  ],
+  "series": [],
+  "companies": [
+    {
+      "name": "Toshiba EMI Ltd",
+      "catno": "",
+      "entity_type": "4",
+      "entity_type_name": "Record Company",
+      "id": 8185,
+      "resource_url": "https://api.discogs.com/labels/8185",
+      "thumbnail_url": "https://i.discogs.com/oPHthUvBeyisW2tOCxj-xyCJZpJMDz8kLE6HtV32r_M/rs:fit/g:sm/q:90/h:290/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTgxODUt/MTU3NTEyMDE2Mi02/MzI4LmpwZWc.jpeg"
+    },
+    {
+      "name": "EMI Records Ltd.",
+      "catno": "",
+      "entity_type": "5",
+      "entity_type_name": "Licensed To",
+      "id": 63404,
+      "resource_url": "https://api.discogs.com/labels/63404",
+      "thumbnail_url": "https://i.discogs.com/j7eyUKOPLq2XGa0eivsfFHGTqKWym8ph7yn0NR19rVA/rs:fit/g:sm/q:90/h:195/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTYzNDA0/LTE2MTQ1MzQ5Mzgt/OTgyMi5qcGVn.jpeg"
+    },
+    {
+      "name": "Toshiba EMI Ltd",
+      "catno": "",
+      "entity_type": "10",
+      "entity_type_name": "Manufactured By",
+      "id": 8185,
+      "resource_url": "https://api.discogs.com/labels/8185",
+      "thumbnail_url": "https://i.discogs.com/oPHthUvBeyisW2tOCxj-xyCJZpJMDz8kLE6HtV32r_M/rs:fit/g:sm/q:90/h:290/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTgxODUt/MTU3NTEyMDE2Mi02/MzI4LmpwZWc.jpeg"
+    },
+    {
+      "name": "Pink Floyd Music Ltd.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 272650,
+      "resource_url": "https://api.discogs.com/labels/272650"
+    },
+    {
+      "name": "Pink Floyd Music Publishers Ltd.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 276178,
+      "resource_url": "https://api.discogs.com/labels/276178"
+    },
+    {
+      "name": "Pink Floyd Music Ltd.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 272650,
+      "resource_url": "https://api.discogs.com/labels/272650"
+    },
+    {
+      "name": "Super Bear Studios",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 284670,
+      "resource_url": "https://api.discogs.com/labels/284670",
+      "thumbnail_url": "https://i.discogs.com/MqkGDKwpPT4mLdMSTrY9yjCsd6LjGfd7S3pSFNI_k2I/rs:fit/g:sm/q:90/h:430/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI4NDY3/MC0xMzQ3OTI1ODI4/LTU5MTkuanBlZw.jpeg"
+    },
+    {
+      "name": "Producers Workshop",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 275068,
+      "resource_url": "https://api.discogs.com/labels/275068",
+      "thumbnail_url": "https://i.discogs.com/GKAvBQ-Sycqg5suC7J_LQYrzlN51acKPOBmzjXMdoE8/rs:fit/g:sm/q:90/h:600/w:585/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI3NTA2/OC0xNDE5NDYzMTA1/LTY4MDEuanBlZw.jpeg"
+    },
+    {
+      "name": "CBS Studios, New York",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 270550,
+      "resource_url": "https://api.discogs.com/labels/270550",
+      "thumbnail_url": "https://i.discogs.com/7P-QV5bNN-c8c25Lb3TS83-HWjrJs9pEpVXZyDtPjJ8/rs:fit/g:sm/q:90/h:319/w:472/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI3MDU1/MC0xNjMyNzYzNTU3/LTU2ODYuanBlZw.jpeg"
+    },
+    {
+      "name": "The Mastering Lab",
+      "catno": "",
+      "entity_type": "29",
+      "entity_type_name": "Mastered At",
+      "id": 186075,
+      "resource_url": "https://api.discogs.com/labels/186075",
+      "thumbnail_url": "https://i.discogs.com/30WifI0ttd4y3IdHe_PioUXwm95y-6aQ96WO4y8F200/rs:fit/g:sm/q:90/h:280/w:274/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE4NjA3/NS0xMzk3NjgzNjI4/LTQzODkuanBlZw.jpeg"
+    },
+    {
+      "name": "EMI Uden",
+      "catno": "",
+      "entity_type": "31",
+      "entity_type_name": "Glass Mastered At",
+      "id": 266256,
+      "resource_url": "https://api.discogs.com/labels/266256",
+      "thumbnail_url": "https://i.discogs.com/JBT73GHwPDnPJltiwdenba9YhZAZLwvOEhzp5Fu4onY/rs:fit/g:sm/q:90/h:543/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI2NjI1/Ni0xNjAwNjk1MjEy/LTI4MDguanBlZw.jpeg"
+    }
+  ],
+  "formats": [
+    {
+      "name": "CD",
+      "qty": "2",
+      "descriptions": [
+        "Album",
+        "Reissue",
+        "Remastered",
+        "Stereo"
+      ]
+    }
+  ],
+  "data_quality": "Needs Vote",
+  "community": {
+    "have": 64,
+    "want": 809,
+    "rating": {
+      "count": 7,
+      "average": 4.57
+    },
+    "data_quality": "Needs Vote",
+    "status": "Accepted"
+  },
+  "format_quantity": 2,
+  "date_added": "2015-11-29T06:18:29-08:00",
+  "date_changed": "2026-10-30T05:12:15-07:00",
+  "num_for_sale": 10,
+  "lowest_price": 26.39,
+  "master_id": 11329,
+  "master_url": "https://api.discogs.com/masters/11329",
+  "title": "The Wall = ザ・ウォール",
+  "country": "Japan",
+  "released": "2000-06-28",
+  "notes": "Digital Remasters 1994. \nComes with obi strip, 24-page booklet with lyrics in English & multi-foldout insert with lyrics in Japanese, etc.\n\nJapan 6th Release (PFA)\n\nRecorded at Superbear, Miravel France, Producers Workshop, Los Angeles and C.B.S. New York between April and November, 1979.\n\nCatalog number variations:\nTOCP-65562•3 (on tray card spines, booklet and Japanese insert)\nTOCP 65562•63 (on obi spine)\nTOCP-65562•63 (on obi front)\n\n[Booklet]\nPink Floyd Music Pubs. Ltd © 1979.\nDigital Remasters (P) 1994 The Copyright in this sound recording is owned by Pink Floyd Music Ltd, under exclusive license to EMI Records Ltd.\n© 1994 Pink Floyd Music Ltd.",
+  "released_formatted": "28 Jun 2000",
+  "identifiers": [
+    {
+      "type": "Barcode",
+      "value": "4988006782730",
+      "description": "Scanned"
+    },
+    {
+      "type": "Barcode",
+      "value": "4 988006 782730",
+      "description": "Text"
+    },
+    {
+      "type": "Other",
+      "value": "2000•6•28 (94•10•24)",
+      "description": "Release date information, Boxed"
+    },
+    {
+      "type": "Other",
+      "value": "Ⓨ (再) 01•6•27まで",
+      "description": "Western music symbol, Price valid until date"
+    },
+    {
+      "type": "Price Code",
+      "value": "定価3,670円",
+      "description": "List price including tax, Obi-strip"
+    },
+    {
+      "type": "Price Code",
+      "value": "本体3,495円",
+      "description": "Price excluding tax, Obi-strip"
+    },
+    {
+      "type": "Other",
+      "value": "7243 8 31243 2 9",
+      "description": "Original catalog number, Bold for \"8 31243 2\""
+    },
+    {
+      "type": "Other",
+      "value": "TOCP-65562",
+      "description": "CD1 component catalog number"
+    },
+    {
+      "type": "Other",
+      "value": "TOCP-65563",
+      "description": "CD2 component catalog number"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "EMI UDEN 8312442 @2 2A2",
+      "description": "Variant 1, CD1"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "EMI UDEN 8312452 @2 9A3",
+      "description": "Variant 1, CD2"
+    },
+    {
+      "type": "Mastering SID Code",
+      "value": "IFPI L047",
+      "description": "Variant 1, CD1 and CD2"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "ifpi 28U5",
+      "description": "Variant 1, CD1"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "ifpi 28A6",
+      "description": "Variant 1, CD2"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "EMI UDEN 8312442 @ 2 2A5",
+      "description": "Variant 2, CD1"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "EMI UDEN 8312452 @ 2 9A5",
+      "description": "Variant 2, CD2"
+    },
+    {
+      "type": "Mastering SID Code",
+      "value": "IFPI L047",
+      "description": "Variant 2, CD1 and CD2"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "IFPI 28U7",
+      "description": "Variant 2, CD1"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "IFPI 28U7",
+      "description": "Variant 2, CD2"
+    }
+  ],
+  "videos": [],
+  "genres": [
+    "Rock"
+  ],
+  "styles": [
+    "Classic Rock",
+    "Prog Rock"
+  ],
+  "tracklist": [
+    {
+      "position": "1-1",
+      "type_": "track",
+      "title": "In The Flesh? = イン・ザ・フレッシュ?",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:19"
+    },
+    {
+      "position": "1-2",
+      "type_": "track",
+      "title": "The Thin Ice = ザ・シン・アイス",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "2:29"
+    },
+    {
+      "position": "1-3",
+      "type_": "track",
+      "title": "Another Brick In The Wall Part 1 = アナザー・ブリック・イン・ザ・ウォール (パート1)",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:09"
+    },
+    {
+      "position": "1-4",
+      "type_": "track",
+      "title": "The Happiest Days Of Our Lives = ザ・ハピエスト・デイズ・オブ・アワ・ライヴズ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:51"
+    },
+    {
+      "position": "1-5",
+      "type_": "track",
+      "title": "Another Brick In The Wall Part 2 = アナザー・ブリック・イン・ザ・ウォール (パート2)",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:59"
+    },
+    {
+      "position": "1-6",
+      "type_": "track",
+      "title": "Mother = マザー",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "5:36"
+    },
+    {
+      "position": "1-7",
+      "type_": "track",
+      "title": "Goodbye Blue Sky = グッバイ・ブルー・スカイ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "2:48"
+    },
+    {
+      "position": "1-8",
+      "type_": "track",
+      "title": "Empty Spaces = エンプティ・スペーシズ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "2:08"
+    },
+    {
+      "position": "1-9",
+      "type_": "track",
+      "title": "Young Lust = ヤング・ラスト",
+      "extraartists": [
+        {
+          "name": "David Gilmour",
+          "anv": "Gilmour",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110863,
+          "resource_url": "https://api.discogs.com/artists/110863"
+        },
+        {
+          "name": "Roger Waters",
+          "anv": "Waters",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:30"
+    },
+    {
+      "position": "1-10",
+      "type_": "track",
+      "title": "One Of My Turns = ワン・オブ・マイ・ターンズ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:37"
+    },
+    {
+      "position": "1-11",
+      "type_": "track",
+      "title": "Don't Leave Me Now = ドント・リーヴ・ミー・ナウ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "4:17"
+    },
+    {
+      "position": "1-12",
+      "type_": "track",
+      "title": "Another Brick In The Wall Part 3 = アナザー・ブリック・イン・ザ・ウォール (パート3)",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:14"
+    },
+    {
+      "position": "1-13",
+      "type_": "track",
+      "title": "Goodbye Cruel World = グッバイ・クルエル・ワールド",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:17"
+    },
+    {
+      "position": "2-1",
+      "type_": "track",
+      "title": "Hey You = ヘイ・ユウ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "4:42"
+    },
+    {
+      "position": "2-2",
+      "type_": "track",
+      "title": "Is There Anybody Out There? = イズ・ゼア・エニバディ・アウト・ゼア",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "2:40"
+    },
+    {
+      "position": "2-3",
+      "type_": "track",
+      "title": "Nobody Home = ノウバディ・ホーム",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:24"
+    },
+    {
+      "position": "2-4",
+      "type_": "track",
+      "title": "Vera = ヴィーラ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:33"
+    },
+    {
+      "position": "2-5",
+      "type_": "track",
+      "title": "Bring The Boys Back Home = ブリング・ザ・ボーイズ・バック・ホーム",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:27"
+    },
+    {
+      "position": "2-6",
+      "type_": "track",
+      "title": "Comfortably Numb = コンフォタブリー・ナム",
+      "extraartists": [
+        {
+          "name": "David Gilmour",
+          "anv": "Gilmour",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110863,
+          "resource_url": "https://api.discogs.com/artists/110863"
+        },
+        {
+          "name": "Roger Waters",
+          "anv": "Waters",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "6:23"
+    },
+    {
+      "position": "2-7",
+      "type_": "track",
+      "title": "The Show Must Go On = ザ・ショウ・マスト・ゴー・オン",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:35"
+    },
+    {
+      "position": "2-8",
+      "type_": "track",
+      "title": "In The Flesh = イン・ザ・フレッシュ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "4:17"
+    },
+    {
+      "position": "2-9",
+      "type_": "track",
+      "title": "Run Like Hell = ラン・ライク・ヘル",
+      "extraartists": [
+        {
+          "name": "David Gilmour",
+          "anv": "Gilmour",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110863,
+          "resource_url": "https://api.discogs.com/artists/110863"
+        },
+        {
+          "name": "Roger Waters",
+          "anv": "Waters",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "4:24"
+    },
+    {
+      "position": "2-10",
+      "type_": "track",
+      "title": "Waiting For The Worms = ウェイティング・フォア・ザ・ワームズ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "3:58"
+    },
+    {
+      "position": "2-11",
+      "type_": "track",
+      "title": "Stop = ストップ",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "0:30"
+    },
+    {
+      "position": "2-12",
+      "type_": "track",
+      "title": "The Trial = ザ・トライアル",
+      "extraartists": [
+        {
+          "name": "Bob Ezrin",
+          "anv": "Ezrin",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 125350,
+          "resource_url": "https://api.discogs.com/artists/125350"
+        },
+        {
+          "name": "Roger Waters",
+          "anv": "Waters",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "5:20"
+    },
+    {
+      "position": "2-13",
+      "type_": "track",
+      "title": "Outside The Wall = アウトサイド・ザ・ウォール",
+      "extraartists": [
+        {
+          "name": "Roger Waters",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 110862,
+          "resource_url": "https://api.discogs.com/artists/110862"
+        }
+      ],
+      "duration": "1:44"
+    }
+  ],
+  "extraartists": [
+    {
+      "name": "Bob Ezrin",
+      "anv": "",
+      "join": "",
+      "role": "Arranged By [Orchestra Arranged]",
+      "tracks": "",
+      "id": 125350,
+      "resource_url": "https://api.discogs.com/artists/125350"
+    },
+    {
+      "name": "Michael Kamen",
+      "anv": "",
+      "join": "",
+      "role": "Arranged By [Orchestra Arranged]",
+      "tracks": "",
+      "id": 106802,
+      "resource_url": "https://api.discogs.com/artists/106802"
+    },
+    {
+      "name": "Bruce Johnston",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 100702,
+      "resource_url": "https://api.discogs.com/artists/100702"
+    },
+    {
+      "name": "Islington Green School",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 386604,
+      "resource_url": "https://api.discogs.com/artists/386604"
+    },
+    {
+      "name": "Jim Haas",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277535,
+      "resource_url": "https://api.discogs.com/artists/277535"
+    },
+    {
+      "name": "Joe Chemay",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277531,
+      "resource_url": "https://api.discogs.com/artists/277531"
+    },
+    {
+      "name": "Jon Joyce",
+      "anv": "John Joyce",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 318148,
+      "resource_url": "https://api.discogs.com/artists/318148"
+    },
+    {
+      "name": "Stan Farber",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277530,
+      "resource_url": "https://api.discogs.com/artists/277530"
+    },
+    {
+      "name": "Toni Tennille",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 386605,
+      "resource_url": "https://api.discogs.com/artists/386605"
+    },
+    {
+      "name": "James Guthrie",
+      "anv": "",
+      "join": "",
+      "role": "Co-producer, Engineer",
+      "tracks": "",
+      "id": 171450,
+      "resource_url": "https://api.discogs.com/artists/171450"
+    },
+    {
+      "name": "Gerald Scarfe",
+      "anv": "",
+      "join": "",
+      "role": "Design [Sleeve]",
+      "tracks": "",
+      "id": 1831200,
+      "resource_url": "https://api.discogs.com/artists/1831200"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Design [Sleeve]",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "Brian Christian",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 329354,
+      "resource_url": "https://api.discogs.com/artists/329354"
+    },
+    {
+      "name": "John McClure",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 381298,
+      "resource_url": "https://api.discogs.com/artists/381298"
+    },
+    {
+      "name": "Nick Griffiths",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 259621,
+      "resource_url": "https://api.discogs.com/artists/259621"
+    },
+    {
+      "name": "Patrice Quef",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 386606,
+      "resource_url": "https://api.discogs.com/artists/386606"
+    },
+    {
+      "name": "Rick Hart",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 376979,
+      "resource_url": "https://api.discogs.com/artists/376979"
+    },
+    {
+      "name": "Phil Taylor (5)",
+      "anv": "",
+      "join": "",
+      "role": "Equipment [Sound Equipment]",
+      "tracks": "",
+      "id": 563958,
+      "resource_url": "https://api.discogs.com/artists/563958"
+    },
+    {
+      "name": "Naoki Tachikawa",
+      "anv": "立川直樹",
+      "join": "",
+      "role": "Liner Notes",
+      "tracks": "",
+      "id": 386060,
+      "resource_url": "https://api.discogs.com/artists/386060"
+    },
+    {
+      "name": "Hideyo Itoh",
+      "anv": "",
+      "join": "",
+      "role": "Liner Notes [Compiled By]",
+      "tracks": "",
+      "id": 1408137,
+      "resource_url": "https://api.discogs.com/artists/1408137"
+    },
+    {
+      "name": "Yasumi Yamamoto",
+      "anv": "山本安見",
+      "join": "",
+      "role": "Liner Notes [Lyrics Translation: 対訳]",
+      "tracks": "",
+      "id": 2465891,
+      "resource_url": "https://api.discogs.com/artists/2465891"
+    },
+    {
+      "name": "Doug Sax",
+      "anv": "",
+      "join": "",
+      "role": "Mastered By",
+      "tracks": "",
+      "id": 365860,
+      "resource_url": "https://api.discogs.com/artists/365860"
+    },
+    {
+      "name": "David Gilmour",
+      "anv": "",
+      "join": "",
+      "role": "Performer [Pink Floyd]",
+      "tracks": "",
+      "id": 110863,
+      "resource_url": "https://api.discogs.com/artists/110863"
+    },
+    {
+      "name": "Nick Mason",
+      "anv": "",
+      "join": "",
+      "role": "Performer [Pink Floyd]",
+      "tracks": "",
+      "id": 246097,
+      "resource_url": "https://api.discogs.com/artists/246097"
+    },
+    {
+      "name": "Richard Wright",
+      "anv": "",
+      "join": "",
+      "role": "Performer [Pink Floyd]",
+      "tracks": "",
+      "id": 110861,
+      "resource_url": "https://api.discogs.com/artists/110861"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Performer [Pink Floyd]",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "Bob Ezrin",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 125350,
+      "resource_url": "https://api.discogs.com/artists/125350"
+    },
+    {
+      "name": "David Gilmour",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 110863,
+      "resource_url": "https://api.discogs.com/artists/110863"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "James Guthrie",
+      "anv": "",
+      "join": "",
+      "role": "Remastered By, Supervised By",
+      "tracks": "",
+      "id": 171450,
+      "resource_url": "https://api.discogs.com/artists/171450"
+    }
+  ],
+  "images": [
+    {
+      "type": "primary",
+      "uri": "https://i.discogs.com/FhdY5CbZPcvWTmIu-DFjMHKPNImDNUHXK05PGYCQolM/rs:fit/g:sm/q:90/h:519/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS02OTE4LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/FhdY5CbZPcvWTmIu-DFjMHKPNImDNUHXK05PGYCQolM/rs:fit/g:sm/q:90/h:519/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS02OTE4LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/UthyFzOPHh-1ucClUvR3qR6ZaD-RuG1BvSclHnZqnA8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS02OTE4LmpwZWc.jpeg",
+      "width": 600,
+      "height": 519
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/-GE186vwnUJyW1gc51nEtdd1ploqf0izqPWyU9YSGUA/rs:fit/g:sm/q:90/h:517/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTM0/MC0yMTE2LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/-GE186vwnUJyW1gc51nEtdd1ploqf0izqPWyU9YSGUA/rs:fit/g:sm/q:90/h:517/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTM0/MC0yMTE2LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/LxxF_1lYyYlQzA__K_2XOOAn9FwpCHU8zjQPJJ8MR4o/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTM0/MC0yMTE2LmpwZWc.jpeg",
+      "width": 600,
+      "height": 517
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/s16FJYlrvX3q2B0OnZFv62dWEZlv7MiNqT07zWeezuY/rs:fit/g:sm/q:90/h:466/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ1/My02ODMwLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/s16FJYlrvX3q2B0OnZFv62dWEZlv7MiNqT07zWeezuY/rs:fit/g:sm/q:90/h:466/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ1/My02ODMwLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/JRBruUWa6e7cdaYebT-_qZZeAUhaq8JWmceC0PxhWck/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ1/My02ODMwLmpwZWc.jpeg",
+      "width": 600,
+      "height": 466
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/skAO-6ax5u8Nq7it2PnUkJARjNuqGGSrVmUi_rDxeI0/rs:fit/g:sm/q:90/h:463/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xMjkyLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/skAO-6ax5u8Nq7it2PnUkJARjNuqGGSrVmUi_rDxeI0/rs:fit/g:sm/q:90/h:463/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xMjkyLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/2GwO5IfZAvR_avvvA8mmyjhEdpNFA_BzvMeePAFUmAc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xMjkyLmpwZWc.jpeg",
+      "width": 600,
+      "height": 463
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/LvAOaFo4nCekPfGRZyg68Qu7lBR_7xqiARv9aIYvA84/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ4/Ny02MDU0LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/LvAOaFo4nCekPfGRZyg68Qu7lBR_7xqiARv9aIYvA84/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ4/Ny02MDU0LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/XbQTmpTKSSuXDQVhZKOQF0dwirCv5jY51oOEnn0odko/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTQ4/Ny02MDU0LmpwZWc.jpeg",
+      "width": 600,
+      "height": 595
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/XVq5N4m_PZuX5XiJX-guVUs8nfPxCcXRQtRdTJpQSsQ/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xNzA1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/XVq5N4m_PZuX5XiJX-guVUs8nfPxCcXRQtRdTJpQSsQ/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xNzA1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/x1Nxj3YNkeR8hOxX4nFtd3RjcDFrRSsWGb7ZTLXHDhQ/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MC0xNzA1LmpwZWc.jpeg",
+      "width": 593,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/JzGaNcnzeaRVoTaD3G2xVYSO9k_Dvh3OKILSVP9kTic/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTUx/Ni03NzU5LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/JzGaNcnzeaRVoTaD3G2xVYSO9k_Dvh3OKILSVP9kTic/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTUx/Ni03NzU5LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/k18R7a7xamiUOpR_ERN6YcYx9_MKG2F7-ctdoN9_tNM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTUx/Ni03NzU5LmpwZWc.jpeg",
+      "width": 600,
+      "height": 599
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Xn4Bo0mxrk3d2f-MTeKx8kMAoZDIp-GwB_sXTxy75ic/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIw/OS0zNzg4LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Xn4Bo0mxrk3d2f-MTeKx8kMAoZDIp-GwB_sXTxy75ic/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIw/OS0zNzg4LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/A-iW3QVl26cTVd-cDdJ-8lh11RBbqJyQeLt2llnx6BY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIw/OS0zNzg4LmpwZWc.jpeg",
+      "width": 599,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/sQWkuNLvJeoBKdVvG7QurQ_b4MAU6Jnqobk1wslxDMI/rs:fit/g:sm/q:90/h:600/w:420/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTUyMzc3MzQ4/My03MzU5LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/sQWkuNLvJeoBKdVvG7QurQ_b4MAU6Jnqobk1wslxDMI/rs:fit/g:sm/q:90/h:600/w:420/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTUyMzc3MzQ4/My03MzU5LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/gV-uj2MG6blAFcbFjG7jSosATdVQ1et78iwBQXSQIMs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTUyMzc3MzQ4/My03MzU5LmpwZWc.jpeg",
+      "width": 420,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/RDBwGDaqOwJuvVTCMoTy3A_bJ93Z85wEr5fPKfVSGbs/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTU4/NS02MDE1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/RDBwGDaqOwJuvVTCMoTy3A_bJ93Z85wEr5fPKfVSGbs/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTU4/NS02MDE1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/aKnwCHRbWMeGN7Q71t20_atLi_t8Jfx6P62otCgRQy4/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTU4/NS02MDE1LmpwZWc.jpeg",
+      "width": 600,
+      "height": 596
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/iaPq-zH8WkVs1BB9pU6dJk_Gti5_GoOO9Ch3donKds4/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTYx/My03MDExLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/iaPq-zH8WkVs1BB9pU6dJk_Gti5_GoOO9Ch3donKds4/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTYx/My03MDExLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/vbThGoRPlSR6fGC0899syv88x_4UwWxpT1bh9NirW_o/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTc5MjgzMTYx/My03MDExLmpwZWc.jpeg",
+      "width": 600,
+      "height": 598
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/jDxw3IH0C87lR3CzE069-Cbh_bwguUcm-YEpHBgwMyU/rs:fit/g:sm/q:90/h:577/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS0yNjE1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/jDxw3IH0C87lR3CzE069-Cbh_bwguUcm-YEpHBgwMyU/rs:fit/g:sm/q:90/h:577/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS0yNjE1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/C5LmcOtOoQGkAGu4HiAnTh51mlvgMlU7qOt_-ATPZzE/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS0yNjE1LmpwZWc.jpeg",
+      "width": 600,
+      "height": 577
+    }
+  ],
+  "thumb": "https://i.discogs.com/UthyFzOPHh-1ucClUvR3qR6ZaD-RuG1BvSclHnZqnA8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3ODkx/MzAtMTcxMzU5MDIx/MS02OTE4LmpwZWc.jpeg",
+  "estimated_weight": 170,
+  "blocked_from_sale": false,
+  "is_offensive": false
+}

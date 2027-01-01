@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT operation, outcome AS \"outcome: Json<OperationOutcome>\", finished_at\n           FROM job_results\n           WHERE job_id = $1 AND ($2::integer IS NULL OR operation > $2)\n           ORDER BY operation\n           LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "operation",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "operation"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "outcome: Json<OperationOutcome>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "outcome"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "finished_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a28f8b27f200fbcf47ad439f83e9587661474d1e642fb926d571c0b926cb56d7"
+}

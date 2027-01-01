@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    UPDATE discogs_pushes\n                    SET state = 'pending', attempts = 0, again = false, next_attempt_at = now(),\n                        updated_at = now()\n                    WHERE id = $1\n                    RETURNING state AS \"state: PushState\"\n                    ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: PushState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "running",
+                "done",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d54b5a734ace5d4c75e9d673ec9abd361aa8a0513c611cd856969784e8ee882a"
+}

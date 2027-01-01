@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE removed_holding_files SET path = $2, trashed_file_id = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3fd4850fad7be38cd9e795457d4e091963980cf2de48ee6592b92e3e89232070"
+}

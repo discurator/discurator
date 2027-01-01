@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums\n             SET release_choice = CASE WHEN $4 THEN release_choice ELSE $2 END,\n                 copy_choice = CASE WHEN $5 THEN copy_choice ELSE $3 END, updated_at = now()\n             WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb",
+        "Jsonb",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "df7286023c9b92dd1124fa08cf60586368fa367773d3208ce7692062d4072721"
+}

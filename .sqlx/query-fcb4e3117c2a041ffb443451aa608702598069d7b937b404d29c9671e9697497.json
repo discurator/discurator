@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_dry_runs (media_library_id, kind, source_media_library_id,\n                                             new_library, follows, created_by)\n             VALUES ($1, $2, $3, false, $4, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "following_kind",
+            "kind": {
+              "Enum": [
+                "mirror",
+                "transcoded"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fcb4e3117c2a041ffb443451aa608702598069d7b937b404d29c9671e9697497"
+}

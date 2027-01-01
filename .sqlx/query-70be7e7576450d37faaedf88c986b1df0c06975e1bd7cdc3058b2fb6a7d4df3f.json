@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE discogs_folder_mappings m SET folder_name = f.name\n         FROM discogs_folders f\n         WHERE m.collection_id = $1 AND f.collection_id = m.collection_id AND f.id = m.folder_id\n           AND m.folder_name <> f.name",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "70be7e7576450d37faaedf88c986b1df0c06975e1bd7cdc3058b2fb6a7d4df3f"
+}

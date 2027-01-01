@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT r.musicbrainz_id IS NOT NULL AS \"mb!\", r.discogs_id IS NOT NULL AS \"dg!\",\n                   EXISTS (SELECT 1 FROM source_snapshots s\n                           WHERE s.release_id = r.id AND s.source = 'musicbrainz'\n                             AND s.external_id = r.musicbrainz_id::text) AS \"mb_kept!\",\n                   EXISTS (SELECT 1 FROM source_snapshots s\n                           WHERE s.release_id = r.id AND s.source = 'discogs'\n                             AND s.external_id = r.discogs_id::text) AS \"dg_kept!\",\n                   ARRAY[\n                       r.date IS NULL,\n                       NOT EXISTS (SELECT 1 FROM release_labels l WHERE l.release_id = r.id),\n                       r.barcode IS NULL,\n                       r.country IS NULL,\n                       cardinality(r.genres) = 0,\n                       r.release_type IS NULL,\n                       r.packaging IS NULL,\n                       cardinality(r.comes_with) = 0,\n                       r.status IS NULL,\n                       r.original_date IS NULL,\n                       NOT EXISTS (SELECT 1 FROM media m JOIN tracks t ON t.medium_id = m.id\n                                   WHERE m.release_id = r.id AND cardinality(t.isrcs) > 0)\n                   ] AS \"empty!\"\n            FROM releases r WHERE r.id = ANY($1)\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mb!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "dg!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "mb_kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "dg_kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "empty!",
+        "type_info": "BoolArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "960c0484cb2e4909d1953acd9f58385539c7b2ae91e0c549e1f8d6af055036f7"
+}

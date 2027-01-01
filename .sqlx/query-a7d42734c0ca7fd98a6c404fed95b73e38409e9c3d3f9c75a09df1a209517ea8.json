@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO discogs_pushes (kind, collection_id, copy_id, discogs_user_id, username,\n                                    instance_id, discogs_release_id, reason)\n        SELECT 'remove', $2, c.id, $3, $4, $5, r.discogs_id, 'moved'\n        FROM copies c JOIN releases r ON r.id = c.release_id\n        WHERE c.id = $1\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a7d42734c0ca7fd98a6c404fed95b73e38409e9c3d3f9c75a09df1a209517ea8"
+}

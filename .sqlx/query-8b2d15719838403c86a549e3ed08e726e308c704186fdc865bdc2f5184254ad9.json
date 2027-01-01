@@ -1,0 +1,83 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.source_media_library_id, l.agent_id, s.agent_id AS source_agent_id,\n                f.copy_from, f.copy_to,\n                f.paused IS NOT NULL AS \"paused!\"\n         FROM following_libraries f JOIN media_libraries l ON l.id = f.media_library_id\n         JOIN media_libraries s ON s.id = f.source_media_library_id\n         WHERE f.media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "copy_from",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_from"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "copy_to",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_to"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "paused!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "8b2d15719838403c86a549e3ed08e726e308c704186fdc865bdc2f5184254ad9"
+}

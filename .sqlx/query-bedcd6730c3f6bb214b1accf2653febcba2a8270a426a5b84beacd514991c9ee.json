@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT FROM users WHERE id = $1 AND two_factor_secret IS NOT NULL)\n               AS \"is!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "is!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bedcd6730c3f6bb214b1accf2653febcba2a8270a426a5b84beacd514991c9ee"
+}

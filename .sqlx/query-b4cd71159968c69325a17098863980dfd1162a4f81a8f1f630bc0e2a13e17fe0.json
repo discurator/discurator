@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO link_search_items (position, kind, object_id)\n        SELECT n::integer, kind, id\n        FROM unnest($1::suggested_link_kind[], $2::bigint[]) WITH ORDINALITY AS t (kind, id, n)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "suggested_link_kind[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "suggested_link_kind",
+                  "kind": {
+                    "Enum": [
+                      "release",
+                      "artist"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b4cd71159968c69325a17098863980dfd1162a4f81a8f1f630bc0e2a13e17fe0"
+}

@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            t.id AS \"id!: TextId\",\n            t.original,\n            coalesce(array_agg(v.tag ORDER BY v.tag) FILTER (WHERE v.tag IS NOT NULL), '{}')\n                AS \"tags!: Vec<String>\",\n            coalesce(array_agg(v.value ORDER BY v.tag) FILTER (WHERE v.tag IS NOT NULL), '{}')\n                AS \"values!: Vec<String>\"\n        FROM texts t\n        LEFT JOIN text_variants v ON v.text_id = t.id\n        WHERE t.id = ANY ($1)\n        GROUP BY t.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "original",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "original"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "tags!: Vec<String>",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "values!: Vec<String>",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "e4dde99a977a60e8fa972a467165cc8ed6677255cb30917834bef01b9565f926"
+}

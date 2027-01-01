@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings\n         SET source_holding_id = NULL, removal = 'remove', newer_rip_id = NULL,\n             tags_stale = false, updated_at = now()\n         WHERE id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eba1f7b1a225e5ac48a624cd213e9816dc3b7d19676a250f8fff15d3326a4723"
+}

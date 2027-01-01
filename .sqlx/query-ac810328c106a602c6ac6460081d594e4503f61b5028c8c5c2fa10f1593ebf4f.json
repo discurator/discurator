@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.status AS \"status: ReleaseStatus\", count(*) AS \"count!\"\n        FROM releases r\n        WHERE (NOT $2 OR EXISTS (\n            SELECT 1 FROM copies c WHERE c.release_id = r.id AND c.collection_id = ANY ($1)))\n        GROUP BY r.status\n        ORDER BY count(*) DESC, r.status\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status: ReleaseStatus",
+        "type_info": {
+          "Custom": {
+            "name": "release_status",
+            "kind": {
+              "Enum": [
+                "official",
+                "promotion",
+                "bootleg",
+                "pseudo_release",
+                "withdrawn",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "ac810328c106a602c6ac6460081d594e4503f61b5028c8c5c2fa10f1593ebf4f"
+}

@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH later AS (\n                   UPDATE following_libraries\n                   SET look_at = least(look_at, now() + $2 * interval '1 millisecond')\n                   WHERE source_media_library_id = $1\n                   RETURNING media_library_id)\n               SELECT media_library_id AS \"media_library_id!\", false AS \"itself!\" FROM later\n               UNION ALL\n               SELECT media_library_id, true FROM following_libraries\n               WHERE media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "itself!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "cb6d5f6d25bac550bbecc885a4a4598a89b335eb5fc20ac852ff2499cdd9e145"
+}

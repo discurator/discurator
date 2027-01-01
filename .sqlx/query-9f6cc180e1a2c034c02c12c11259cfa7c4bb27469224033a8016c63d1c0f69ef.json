@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT hj.job_id FROM holding_jobs hj\n                 JOIN jobs j ON j.id = hj.job_id\n                 JOIN rips r ON r.id = hj.rip_id\n                 JOIN discs d ON d.id = r.disc_id\n                 WHERE hj.holding_id = $1 AND d.medium_id = $2\n                   AND j.state IN ('planned', 'queued', 'running')\n                 LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "job_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9f6cc180e1a2c034c02c12c11259cfa7c4bb27469224033a8016c63d1c0f69ef"
+}

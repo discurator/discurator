@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT state = 'cancelled' AS \"stopped!\" FROM bulk_jobs WHERE id = $1\n                       FOR SHARE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "stopped!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "4acb5559a0fad693d7d44cca4c1cd93d4fb8f8af885964c4faeae21f372080f6"
+}

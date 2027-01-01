@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs\n         SET state = 'started', error = NULL, changed = NULL, finished_at = now()\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f5280ae86db657c059b06aef1a3ef8d64237aba5a1b6b5bc4fcb474cc4f46d49"
+}

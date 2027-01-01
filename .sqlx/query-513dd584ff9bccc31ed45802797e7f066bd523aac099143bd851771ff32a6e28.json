@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.agent_id = s.agent_id AS \"together!\"\n               FROM media_libraries l JOIN media_libraries s ON s.id = $2 WHERE l.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "together!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "513dd584ff9bccc31ed45802797e7f066bd523aac099143bd851771ff32a6e28"
+}

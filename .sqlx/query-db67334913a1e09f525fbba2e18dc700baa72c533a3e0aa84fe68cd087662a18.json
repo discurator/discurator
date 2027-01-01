@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT target_media_library_id FROM transfers WHERE id = $1 AND kind IN ('follow', 'restore')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "db67334913a1e09f525fbba2e18dc700baa72c533a3e0aa84fe68cd087662a18"
+}

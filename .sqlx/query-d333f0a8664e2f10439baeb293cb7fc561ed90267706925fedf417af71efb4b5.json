@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT a.musicbrainz_id IS NOT NULL AS \"mb!\", a.discogs_id IS NOT NULL AS \"dg!\",\n                   EXISTS (SELECT 1 FROM artist_snapshots s\n                           WHERE s.artist_id = a.id AND s.source = 'musicbrainz'\n                             AND s.external_id = a.musicbrainz_id::text) AS \"mb_kept!\",\n                   EXISTS (SELECT 1 FROM artist_snapshots s\n                           WHERE s.artist_id = a.id AND s.source = 'discogs'\n                             AND s.external_id = a.discogs_id::text) AS \"dg_kept!\",\n                   ARRAY[a.artist_type IS NULL, a.area IS NULL, a.country IS NULL,\n                         a.begin_date IS NULL, a.end_date IS NULL,\n                         a.disambiguation IS NULL] AS \"empty!\"\n            FROM artists a WHERE a.id = ANY($1)\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mb!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "dg!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "mb_kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "dg_kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "empty!",
+        "type_info": "BoolArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "d333f0a8664e2f10439baeb293cb7fc561ed90267706925fedf417af71efb4b5"
+}

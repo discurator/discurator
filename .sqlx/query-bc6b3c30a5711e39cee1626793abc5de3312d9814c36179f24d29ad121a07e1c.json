@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET\n                 paused = CASE WHEN $2 THEN 'large_removal'::following_pause END,\n                 paused_at = CASE WHEN $2 THEN now() END,\n                 rests_until = NULL\n             WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc6b3c30a5711e39cee1626793abc5de3312d9814c36179f24d29ad121a07e1c"
+}

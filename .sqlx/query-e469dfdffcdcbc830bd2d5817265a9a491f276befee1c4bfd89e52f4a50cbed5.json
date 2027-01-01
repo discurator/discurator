@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.collection_id, c.discogs_instance_id, c.release_id, r.discogs_id,\n               c.kind = 'digital' AS \"digital!\",\n               EXISTS (SELECT 1 FROM discogs_pushes p\n                       WHERE p.copy_id = c.id AND p.kind = 'update'\n                           AND p.state IN ('pending', 'running')) AS \"pushing!\"\n        FROM copies c JOIN releases r ON r.id = c.release_id\n        WHERE c.id = $1\n        FOR KEY SHARE OF c\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "discogs_instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "discogs_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "digital!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "pushing!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "e469dfdffcdcbc830bd2d5817265a9a491f276befee1c4bfd89e52f4a50cbed5"
+}

@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id,\n               coalesce(r.barcode_code, '') AS \"barcode!\",\n               ARRAY(SELECT c.label || chr(9) || c.catalogue_number\n                     FROM release_label_codes(r.id) AS c) AS \"labels!\",\n               ARRAY(SELECT search_code(t.original) FROM texts t WHERE t.id = r.title_id\n                     UNION\n                     SELECT search_code(v.value) FROM text_variants v WHERE v.text_id = r.title_id)\n                   AS \"titles!\",\n               ARRAY(SELECT coalesce(string_agg(search_code(n.original), '' ORDER BY e.position), '')\n                     FROM artist_credit_entries e\n                     JOIN artists a ON a.id = e.artist_id\n                     JOIN texts n ON n.id = a.name_id\n                     WHERE e.credit_id = r.artist_credit_id\n                     UNION\n                     SELECT coalesce(string_agg(search_code(coalesce(cn.original, n.original)), ''\n                                                ORDER BY e.position), '')\n                     FROM artist_credit_entries e\n                     JOIN artists a ON a.id = e.artist_id\n                     JOIN texts n ON n.id = a.name_id\n                     LEFT JOIN texts cn ON cn.id = e.credited_name_id\n                     WHERE e.credit_id = r.artist_credit_id\n                     UNION\n                     -- A single Artist's other names (a romanised one, say).\n                     SELECT search_code(v.value)\n                     FROM artist_credit_entries e\n                     JOIN artists a ON a.id = e.artist_id\n                     JOIN text_variants v ON v.text_id = a.name_id\n                     WHERE e.credit_id = r.artist_credit_id\n                         AND NOT EXISTS (SELECT 1 FROM artist_credit_entries o\n                                         WHERE o.credit_id = e.credit_id AND o.position <> e.position))\n                   AS \"artists!\"\n        FROM releases r\n        WHERE r.id = ANY($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "barcode!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "labels!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "titles!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "artists!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "cd7fdbe88e77c1aa54f77568255de269cb939c93ed66e78fda9c6bfb09e28495"
+}

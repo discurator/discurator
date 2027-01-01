@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT h.media_library_id\n         FROM holdings h JOIN following_libraries f ON f.media_library_id = h.media_library_id\n         WHERE h.release_id = $1 ORDER BY h.media_library_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5bce9545f533fd2ab9b62f9dd9333a652df264e3a5b01e5b671d50323a44aacd"
+}

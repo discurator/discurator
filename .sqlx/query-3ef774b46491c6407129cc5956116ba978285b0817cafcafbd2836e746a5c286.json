@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT w.library_id AS \"library_id!\", w.holding_id AS \"holding_id!\", s.path, s.size,\n                  s.verification AS \"found!: FileVerification\", s.verified_at AS \"found_at!\",\n                  s.found_sha256 IS NOT NULL AS \"known!\", s.audio_sha256 IS NOT NULL AS \"audio!\",\n                  EXISTS (SELECT 1 FROM holdings o JOIN library_files m ON m.holding_id = o.id\n                          WHERE o.source_holding_id = s.holding_id\n                            AND o.media_library_id = w.library_id AND m.sha256 = s.sha256\n                            AND coalesce(m.verification = 'intact', true)) AS \"copied!\"\n           FROM unnest($1::bigint[], $2::bigint[]) w (library_id, holding_id)\n           JOIN library_files s ON s.holding_id = w.holding_id AND s.verification <> 'intact'\n           ORDER BY s.path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "library_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "found!: FileVerification",
+        "type_info": {
+          "Custom": {
+            "name": "file_verification",
+            "kind": {
+              "Enum": [
+                "intact",
+                "changed",
+                "audio_changed",
+                "missing"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verification"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "found_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verified_at"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "known!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "audio!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "copied!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      false,
+      false,
+      true,
+      true,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "3ef774b46491c6407129cc5956116ba978285b0817cafcafbd2836e746a5c286"
+}

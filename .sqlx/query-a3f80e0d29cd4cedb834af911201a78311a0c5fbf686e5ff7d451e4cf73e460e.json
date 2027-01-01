@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO drives (agent_id, identity, device, vendor, model)\n         VALUES ($1, 'drive-1', '/dev/sr0', 'PLEXTOR', 'PX-716A') RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a3f80e0d29cd4cedb834af911201a78311a0c5fbf686e5ff7d451e4cf73e460e"
+}

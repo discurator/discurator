@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.kept_path AS \"kept_path!\", coalesce(l.found_size, l.size, 0) AS \"size!\"\n               FROM transfer_files f\n               LEFT JOIN library_files l ON l.media_library_id = $2 AND l.path = f.to_path\n               WHERE f.id = $1 AND f.kept_path IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kept_path!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "kept_path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "size!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "187f13814071d4d3e826f20a75b1c3e6b5a5172da285a7a48098e840eb7c1d7c"
+}

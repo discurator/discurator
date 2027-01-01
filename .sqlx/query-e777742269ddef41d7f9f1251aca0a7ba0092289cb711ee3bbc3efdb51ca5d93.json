@@ -1,0 +1,73 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT j.state AS \"state: JobState\", j.error,\n                  -- Or its Agent was stopped, and ended it: nobody asked it to.\n                  (j.cut_off OR (j.state = 'cancelled' AND j.started_at IS NOT NULL\n                                 AND NOT j.cancel_requested)) AS \"cut_off!\",\n                  r.outcome AS \"outcome?: Json<OperationOutcome>\"\n           FROM jobs j LEFT JOIN job_results r ON r.job_id = j.id AND r.operation = 0\n           WHERE j.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: JobState",
+        "type_info": {
+          "Custom": {
+            "name": "job_state",
+            "kind": {
+              "Enum": [
+                "planned",
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "cut_off!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "outcome?: Json<OperationOutcome>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "outcome"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      null,
+      true
+    ]
+  },
+  "hash": "e777742269ddef41d7f9f1251aca0a7ba0092289cb711ee3bbc3efdb51ca5d93"
+}

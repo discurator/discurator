@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT hj.job_id FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n         WHERE hj.holding_id = $1 AND j.kind <> 'holding_verify'\n           AND (j.cut_off OR j.state IN ('planned', 'queued', 'running'))\n         ORDER BY hj.job_id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "job_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "924c673113291532ea00f4b57ee832c4c2e22376acf422627b85341274bc1928"
+}

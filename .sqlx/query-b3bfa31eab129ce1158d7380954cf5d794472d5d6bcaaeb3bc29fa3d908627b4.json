@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_pushes WHERE copy_id = ANY ($1) AND kind = 'update'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b3bfa31eab129ce1158d7380954cf5d794472d5d6bcaaeb3bc29fa3d908627b4"
+}

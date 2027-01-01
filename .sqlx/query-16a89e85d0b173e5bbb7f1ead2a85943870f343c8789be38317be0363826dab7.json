@@ -1,0 +1,352 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.drive_id, d.agent_id, s.state AS \"state: RipSessionState\",\n                  CASE WHEN s.state IN ('ripping', 'cancelled') THEN s.stopped_by END\n                      AS \"stopped_by: StoppedBy\",\n                  s.removed_at IS NULL AS \"in_drive!\", s.musicbrainz_id, s.toc, s.tracks,\n                  s.htoa_sectors, s.mcn, s.isrcs AS \"isrcs: Json<Vec<SessionIsrc>>\",\n                  s.cd_text AS \"cd_text: Json<discurator_protocol::CdText>\",\n                  d.last_media_library_id, s.disc_id, s.media_library_id,\n                  s.finish AS \"finish: Json<SessionFinish>\",\n                  s.progress AS \"progress: Json<SessionProgress>\",\n                  s.rip_id, r.verdict AS \"verdict?: DbVerdict\", s.message,\n                  s.started_by, u.name AS \"started_by_name?\",\n                  u.username AS started_by_username,\n                  s.inserted_at, s.updated_at\n           FROM rip_sessions s\n           JOIN drives d ON d.id = s.drive_id\n           LEFT JOIN rips r ON r.id = s.rip_id\n           LEFT JOIN users u ON u.id = s.started_by\n           WHERE s.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "drive_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "drive_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: RipSessionState",
+        "type_info": {
+          "Custom": {
+            "name": "rip_session_state",
+            "kind": {
+              "Enum": [
+                "inserted",
+                "ripping",
+                "ripped",
+                "cancelled",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "in_drive!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "musicbrainz_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "musicbrainz_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "toc",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "toc"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "tracks",
+        "type_info": "Int2Array",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "tracks"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "htoa_sectors",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "htoa_sectors"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "mcn",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "mcn"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "isrcs: Json<Vec<SessionIsrc>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "isrcs"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "cd_text: Json<discurator_protocol::CdText>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "cd_text"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "last_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "last_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "disc_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "disc_id"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "finish: Json<SessionFinish>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "finish"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "progress: Json<SessionProgress>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "progress"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "verdict?: DbVerdict",
+        "type_info": {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "verdict"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "message"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "started_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "started_by"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "started_by_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 23,
+        "name": "started_by_username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "inserted_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "inserted_at"
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      null,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "16a89e85d0b173e5bbb7f1ead2a85943870f343c8789be38317be0363826dab7"
+}

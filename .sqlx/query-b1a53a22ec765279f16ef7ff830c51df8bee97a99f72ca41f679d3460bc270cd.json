@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO bulk_jobs (media_library_id, action, created_by, target_media_library_id)\n         VALUES ($1, $2, $3, $4) RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "bulk_job_action",
+            "kind": {
+              "Enum": [
+                "rename",
+                "copy",
+                "move",
+                "fix_tags",
+                "replay_gain",
+                "verify",
+                "restore"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b1a53a22ec765279f16ef7ff830c51df8bee97a99f72ca41f679d3460bc270cd"
+}

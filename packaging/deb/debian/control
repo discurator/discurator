@@ -1,0 +1,18 @@
+Source: discurator-agent
+Section: sound
+Priority: optional
+Maintainer: The Discurator contributors <contributors@discurator.invalid>
+Build-Depends: debhelper-compat (= 13)
+Rules-Requires-Root: no
+Standards-Version: 4.6.0
+Homepage: https://discurator.org
+
+Package: discurator-agent
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, systemd
+Pre-Depends: ${misc:Pre-Depends}
+Description: Agent for Discurator, the CD ripping tracker and media library
+ The Discurator agent runs on the machines that rip CDs and hold Media
+ libraries. It keeps a connection to the Discurator server, reports the
+ machine's optical drives, rips discs with its own ripping engine, and
+ carries out what the server plans.

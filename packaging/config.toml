@@ -1,0 +1,88 @@
+# Discurator agent configuration.
+#
+# The package installs this as /etc/discurator-agent/config.toml, which the agent
+# reads unless --config (or DISCURATOR_AGENT_CONFIG) names another file. The
+# DISCURATOR_AGENT_* environment variables and command-line flags override
+# what is here; `discurator-agent --help` lists them.
+#
+# The docs site (docs/guide/agent/ in the repository) covers installing it, and
+# docs/agents/agent.md the rest.
+
+# The Discurator server, as http(s)://host[:port], with its path prefix if it
+# has one. Required.
+#server = "https://discurator.example.org"
+
+# The Agent's token (dsa_...), from registering the Agent on the server: in
+# the web app, or POST /api/agents. It is shown once.
+#
+# Keep it in a file of its own, readable only by root and the agent. The package
+# installs an empty one with those permissions; fill it with
+#
+#   sudoedit /etc/discurator-agent/token
+token_file = "/etc/discurator-agent/token"
+# Or inline, which makes this file a secret too:
+#token = "dsa_..."
+
+# The only directories the agent may touch files in, as Media libraries:
+# absolute paths, each covering everything beneath it. The server can't
+# widen this list.
+#
+# The systemd unit keeps the agent from writing anywhere but its own state
+# directory, so give each root a ReadWritePaths= line as well:
+#
+#   sudo systemctl edit discurator-agent
+#
+#   [Service]
+#   ReadWritePaths=/srv/music
+#
+# The unit also hides /home, so a root under it needs ProtectHome=tmpfs and
+# BindPaths=/home/<user>/<root> instead (see docs/agents/agent.md).
+#
+# The discurator-agent user needs permission to write there too, usually
+# through the directory's group: `usermod -aG <group> discurator-agent` for a
+# local group, or SupplementaryGroups=<group> in the drop-in for a group from
+# FreeIPA, LDAP or AD.
+#
+# The agent warns at startup about a root it can't write to.
+#allowed_library_roots = ["/srv/music"]
+
+# Where Rips for Media libraries on other Agents are staged until they are
+# transferred: an absolute path. The default is inside the systemd unit's
+# state directory, which the agent may write to.
+#spool = "/var/lib/discurator-agent/spool"
+
+# How many files a Scan reads at once, and how many of a disc's tracks
+# checking an Imported Rip decodes at once (--scan-threads,
+# DISCURATOR_AGENT_SCAN_THREADS). Unset or 0 is the default: as many as the
+# CPUs the agent may use, hyperthreads counted (8 on a 4-core CPU with
+# hyperthreading). 1 reads one file at a time, which suits a
+# library on a single spinning disk, where reading several files at once
+# makes it seek.
+#scan_threads = 0
+
+[drives]
+# Drives not to report to the server, each by its device path (/dev/sr1),
+# serial number or udev port (ID_PATH, as `udevadm info /dev/sr0` shows it).
+# A serial number or port is steadier than a device path, which Linux hands
+# out in the order it finds the drives.
+#ignore = ["/dev/sr1"]
+
+# For development only, on a machine without drives or discs. Report the
+# Drives listed in this JSON file instead of the machine's own, read again
+# at every look (--drives, DISCURATOR_AGENT_DRIVES):
+#fake = "/path/to/drives.json"
+#
+# And read this made-up disc, a WAV and a cue sheet, instead of the drives'
+# own (--fake-disc, DISCURATOR_AGENT_FAKE_DISC, sets its cue). Its other keys
+# (read_offset, errors, jitter, speed) are in docs/agents/agent.md, under Disc
+# reading.
+#[drives.fake_disc]
+#cue = "/path/to/disc.cue"
+#device = "/dev/sr0"         # the fake Drive it is in
+#read_offset = 0
+
+[log]
+# What to log: error, warn, info, debug or trace, or a filter such as
+# "info,discurator_agent=debug". RUST_LOG overrides it. Logs go to stderr,
+# which systemd sends to the journal: journalctl -u discurator-agent
+#level = "info"

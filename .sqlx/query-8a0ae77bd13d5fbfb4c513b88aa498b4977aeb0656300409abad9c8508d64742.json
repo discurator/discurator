@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.release_id, c.kind = 'digital' AS \"digital!\",\n               (SELECT CASE WHEN count(*) > 0 AND count(*) = count(b.best)\n                       THEN max(b.best)::text ELSE 'not_ripped' END\n                FROM discs d JOIN media m ON m.id = d.medium_id AND m.format = 'cd'\n                LEFT JOIN LATERAL (SELECT min(x.verdict) AS best FROM rips x\n                                   WHERE x.disc_id = d.id) b ON true\n                WHERE d.copy_id = c.id AND NOT d.missing) AS \"state!\"\n        FROM copies c\n        WHERE c.release_id = ANY ($1) AND c.collection_id = ANY ($2)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "digital!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "state!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "8a0ae77bd13d5fbfb4c513b88aa498b4977aeb0656300409abad9c8508d64742"
+}

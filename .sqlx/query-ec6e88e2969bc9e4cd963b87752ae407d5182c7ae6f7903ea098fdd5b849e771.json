@@ -1,0 +1,121 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT p.field AS \"field: Field\", p.snapshot_id, p.pulled_at,\n               s.source AS \"source: Source\", s.external_id,\n               array(\n                   SELECT r.snapshot_id FROM release_pull_related r\n                   WHERE r.release_id = p.release_id AND r.field = p.field\n                   ORDER BY r.snapshot_id\n               ) AS \"related_snapshot_ids!\"\n        FROM release_pulls p JOIN source_snapshots s ON s.id = p.snapshot_id\n        WHERE p.release_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "field: Field",
+        "type_info": {
+          "Custom": {
+            "name": "release_field",
+            "kind": {
+              "Enum": [
+                "title",
+                "title_variants",
+                "artist_credit",
+                "date",
+                "label",
+                "catalogue_number",
+                "labels",
+                "barcode",
+                "country",
+                "genre",
+                "genres",
+                "release_type",
+                "packaging",
+                "comes_with",
+                "status",
+                "original_date",
+                "tracklist",
+                "formats",
+                "tracklist_variants",
+                "isrcs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "release_pulls",
+            "name": "field"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "snapshot_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_pulls",
+            "name": "snapshot_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "pulled_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "release_pulls",
+            "name": "pulled_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "source_snapshots",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "external_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "source_snapshots",
+            "name": "external_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "related_snapshot_ids!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "ec6e88e2969bc9e4cd963b87752ae407d5182c7ae6f7903ea098fdd5b849e771"
+}

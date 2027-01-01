@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions s SET state = p.state, disc_id = p.disc_id,\n                 media_library_id = p.media_library_id, finish = p.finish,\n                 command_id = p.command_id, started_by = p.started_by, progress = p.progress,\n                 rip_id = p.rip_id, message = p.message, log = p.log,\n                 stopped_by = p.stopped_by, updated_at = p.updated_at\n             FROM jsonb_populate_record(NULL::rip_sessions, $2) p\n             WHERE s.id = $1 AND s.command_id = $3 AND s.state = 'ripping'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fe0baf2aefbe9b06dfcb35ef6a47341e3b09dd6e39fbc903cb57f470f6a4ec42"
+}

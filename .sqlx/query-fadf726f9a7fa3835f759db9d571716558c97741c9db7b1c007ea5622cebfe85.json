@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE discogs_accounts SET condition_mapping_revision = condition_mapping_revision + 1\n         WHERE collection_id = $1 RETURNING condition_mapping_revision",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "condition_mapping_revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "condition_mapping_revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fadf726f9a7fa3835f759db9d571716558c97741c9db7b1c007ea5622cebfe85"
+}

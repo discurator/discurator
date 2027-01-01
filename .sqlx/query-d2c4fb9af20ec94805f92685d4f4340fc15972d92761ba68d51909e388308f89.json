@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT DISTINCT s.discogs_release_id\n            FROM suggested_copies s\n            WHERE s.collection_id = $1 AND NOT s.dismissed AND s.release_document IS NULL\n                AND NOT EXISTS (SELECT 1 FROM releases r WHERE r.discogs_id = s.discogs_release_id)\n            ORDER BY s.discogs_release_id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discogs_release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "discogs_release_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d2c4fb9af20ec94805f92685d4f4340fc15972d92761ba68d51909e388308f89"
+}

@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT removed_holding_id, holding_id, restore_files FROM bulk_job_items\n         WHERE bulk_job_id = $1 AND position = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "removed_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "removed_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "restore_files",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "restore_files"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "02a62f822074b57475156a50afe145e4c872b973690cc49b5041b4e98f5fcd41"
+}

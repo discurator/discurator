@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM suggested_merges WHERE dismissed_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "07104380f9cd43553d76571c6f1f9fe17cdb89cabcfc368b5076d46b08478f30"
+}

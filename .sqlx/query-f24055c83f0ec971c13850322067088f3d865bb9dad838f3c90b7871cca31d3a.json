@@ -1,0 +1,124 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT a.username, a.discogs_user_id, a.linked_at, a.verified_at, a.refreshed_at,\n               a.through_connection, u.id AS \"user_id?\", u.name AS \"user_name?\",\n               u.username AS user_username\n        FROM discogs_accounts a LEFT JOIN users u ON u.id = a.connection_user_id\n        WHERE a.collection_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "discogs_user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "linked_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "linked_at"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "verified_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "verified_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "refreshed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "refreshed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "through_connection",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "through_connection"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "user_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "user_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "user_username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "f24055c83f0ec971c13850322067088f3d865bb9dad838f3c90b7871cca31d3a"
+}

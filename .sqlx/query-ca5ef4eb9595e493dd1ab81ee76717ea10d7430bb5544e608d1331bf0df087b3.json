@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT household_access AS \"household_access: Access\", revision\n           FROM collections WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "household_access: Access",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access",
+            "kind": {
+              "Enum": [
+                "hidden",
+                "view",
+                "edit"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "household_access"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "ca5ef4eb9595e493dd1ab81ee76717ea10d7430bb5544e608d1331bf0df087b3"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"total!\" FROM following_removals\n           WHERE media_library_id = $1\n             AND ($2::boolean IS NULL OR (removal IS NOT DISTINCT FROM 'keep') = $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fbc336af547103779f906c8fae89075b0c3127c27ca8d305e04e2f8b3fc763c0"
+}

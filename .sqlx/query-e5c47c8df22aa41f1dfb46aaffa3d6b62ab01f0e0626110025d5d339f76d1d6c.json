@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH set AS (\n            INSERT INTO change_sets (key, user_id, user_name, via, token_id, token_name, tool,\n                                     run, undoes)\n            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)\n            ON CONFLICT (key) DO UPDATE\n                SET run = coalesce(change_sets.run, excluded.run),\n                    undoes = coalesce(change_sets.undoes, excluded.undoes)\n            RETURNING id\n        )\n        INSERT INTO changes (change_set_id, object, object_id, action, revision, label,\n                             collection_ids, fields)\n        SELECT set.id, c.object, c.object_id, c.action, c.revision, c.label, c.collection_ids,\n               c.fields\n        FROM set, jsonb_to_recordset($10) AS c(object history_object, object_id bigint,\n                                               action change_action, revision bigint,\n                                               label text, collection_ids bigint[],\n                                               fields jsonb)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Text",
+        {
+          "Custom": {
+            "name": "change_via",
+            "kind": {
+              "Enum": [
+                "web",
+                "token",
+                "mcp",
+                "device",
+                "system"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Text",
+        "Text",
+        {
+          "Custom": {
+            "name": "system_run",
+            "kind": {
+              "Enum": [
+                "pull",
+                "discogs_pull",
+                "discogs_push",
+                "confirm",
+                "merge",
+                "suggested_copies",
+                "rip",
+                "suggested_link",
+                "fill_in"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e5c47c8df22aa41f1dfb46aaffa3d6b62ab01f0e0626110025d5d339f76d1d6c"
+}

@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"checked!\",\n                  count(*) FILTER (WHERE verification = 'intact') AS \"intact!\",\n                  count(*) FILTER (WHERE verification = 'changed') AS \"changed!\",\n                  count(*) FILTER (WHERE verification = 'audio_changed') AS \"audio_changed!\",\n                  count(*) FILTER (WHERE verification = 'missing') AS \"missing!\"\n           FROM library_files WHERE verified_by = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "checked!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "intact!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "changed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "audio_changed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "missing!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "6d732835bb2772207049c0bdfd43617b95ce7fb8e154d0e75287e9581d9d1bb4"
+}

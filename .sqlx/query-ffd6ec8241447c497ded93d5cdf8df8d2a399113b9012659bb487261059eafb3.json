@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT user_group_id AS \"user_group_id!\", user_id AS \"user_id!\"\n               FROM user_group_memberships",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_group_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "user_group_memberships",
+            "name": "user_group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "user_group_memberships",
+            "name": "user_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "ffd6ec8241447c497ded93d5cdf8df8d2a399113b9012659bb487261059eafb3"
+}

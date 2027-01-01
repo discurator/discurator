@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT media_library_id FROM following_dry_runs\n         WHERE state IN ('reading', 'confirming') AND job_id IS NULL ORDER BY media_library_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "7638bebde4680d1bd00e7e6b6a7e850de1e658332e8ffd3ca504a3598a39366e"
+}

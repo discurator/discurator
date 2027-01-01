@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_merges (artist_id, other_id, kind, artist_revision, other_revision)\n        SELECT p.artist_id, p.other_id, p.kind, p.artist_revision, p.other_revision\n        FROM UNNEST($1::bigint[], $2::bigint[], $3::suggested_merge_kind[], $4::bigint[], $5::bigint[])\n            AS p (artist_id, other_id, kind, artist_revision, other_revision)\n        -- Gone meanwhile: nothing to suggest.\n        WHERE EXISTS (SELECT 1 FROM artists WHERE id = p.artist_id)\n          AND EXISTS (SELECT 1 FROM artists WHERE id = p.other_id)\n        ON CONFLICT (artist_id, other_id) DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "suggested_merge_kind[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "suggested_merge_kind",
+                  "kind": {
+                    "Enum": [
+                      "confirmed",
+                      "possible"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9e03127644f3c16068b13cad47f0d0f649bc14011634b5e3840e95f591722bab"
+}

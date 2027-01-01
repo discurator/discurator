@@ -1,0 +1,174 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: JobKind\", agent_id, media_library_id,\n                  state AS \"state: JobState\", operation_count, cancel_requested,\n                  stopped_by AS \"stopped_by: StoppedBy\", corrupted,\n                  (SELECT count(*) FROM job_results r\n                   WHERE r.job_id = j.id AND r.outcome->>'status' = 'done') AS \"done!\"\n           FROM jobs j WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: JobKind",
+        "type_info": {
+          "Custom": {
+            "name": "job_kind",
+            "kind": {
+              "Enum": [
+                "manual",
+                "finish_rip",
+                "discard_rip",
+                "holding_cover",
+                "holding_verify",
+                "holding_loudness",
+                "holding_replay_gain",
+                "remove_holding",
+                "empty_trash",
+                "holding_retag",
+                "holding_rename",
+                "settle_cut_off",
+                "library_scan",
+                "holding_rip_check",
+                "bulk_survey",
+                "transfer_copy",
+                "transfer_upload",
+                "transfer_download",
+                "transfer_clear_spool",
+                "mirror_holding",
+                "mirror_removal",
+                "follow_dry_run",
+                "transfer_clear_parts"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: JobState",
+        "type_info": {
+          "Custom": {
+            "name": "job_state",
+            "kind": {
+              "Enum": [
+                "planned",
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "operation_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "operation_count"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "cancel_requested",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "cancel_requested"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "corrupted",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "corrupted"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "done!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "f73f0a243983cf4499a2c50c17ad7b77f9967d6b0d79a769afbc8d6437af46ec"
+}

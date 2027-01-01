@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.kind AS \"kind: FollowingKind\", l.name, s.name AS source\n           FROM following_libraries f\n           JOIN media_libraries l ON l.id = f.media_library_id\n           JOIN media_libraries s ON s.id = f.source_media_library_id\n           WHERE f.media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: FollowingKind",
+        "type_info": {
+          "Custom": {
+            "name": "following_kind",
+            "kind": {
+              "Enum": [
+                "mirror",
+                "transcoded"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6adddc9f2760feb37ee6b3970e4db4422d6976bafb0bff4b7d266186d4f9b3d3"
+}

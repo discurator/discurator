@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET state = $2::text::transfer_state, error = $3, finished_at = now(),\n             stopped_by = CASE WHEN $2::text = 'cancelled' THEN 'server'::stopped_by END,\n             updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7abd77ef6fdd03f81e54fdb0baf4024bbb3b06b193b305d6d066b5411786f1fa"
+}

@@ -1,0 +1,98 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT m.id, m.kind AS \"kind: SuggestedMergeKind\", m.artist_id, m.other_id, m.found_at,\n               m.dismissed_at\n        FROM suggested_merges m\n        JOIN artists a ON a.id = m.artist_id\n        JOIN artists o ON o.id = m.other_id\n        WHERE CASE WHEN $1 THEN m.dismissed_at IS NOT NULL\n                   ELSE m.dismissed_at IS NULL AND a.revision = m.artist_revision\n                        AND o.revision = m.other_revision END\n        ORDER BY m.dismissed_at DESC, m.kind, lower(a.sort_name), m.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: SuggestedMergeKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_merge_kind",
+            "kind": {
+              "Enum": [
+                "confirmed",
+                "possible"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "artist_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "artist_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "other_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "other_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "found_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "found_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "dismissed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_merges",
+            "name": "dismissed_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "40a87099e4742a59164e0991cb067fbd3712c6168d463e277df612934a21e904"
+}

@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.media_library_id AS \"media_library_id!\",\n                  count(*) FILTER (WHERE r.removal IS NULL) AS \"waiting!\",\n                  count(*) FILTER (WHERE r.removal = 'keep') AS \"kept!\",\n                  coalesce(sum(l.files) FILTER (WHERE r.removal IS NULL), 0)::bigint AS \"files!\",\n                  coalesce(sum(l.bytes) FILTER (WHERE r.removal IS NULL), 0)::bigint AS \"bytes!\"\n           FROM following_removals r\n           CROSS JOIN LATERAL (\n               SELECT count(*) AS files, coalesce(sum(size), 0)::bigint AS bytes FROM (\n                   SELECT size FROM library_files WHERE holding_id = r.holding_id\n                   UNION ALL\n                   SELECT size FROM removed_holding_files\n                   WHERE removed_holding_id = r.removed_holding_id AND trashed_file_id IS NULL\n               ) f) l\n           WHERE r.media_library_id = ANY($1)\n           GROUP BY r.media_library_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "waiting!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "kept!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      true,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0bfd64a4d9be9bca341b2867e317a330dd2bdb13c1bd6d6d867e93e34f16eb10"
+}

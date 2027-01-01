@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE media_libraries\n             SET verify_schedule = $2,\n                 verify_schedule_set_by = CASE WHEN verify_schedule IS NOT DISTINCT FROM $2\n                                               THEN verify_schedule_set_by ELSE $3 END,\n                 verify_schedule_set_at = CASE WHEN $2::jsonb IS NULL THEN NULL\n                                               WHEN verify_schedule IS NOT DISTINCT FROM $2\n                                               THEN verify_schedule_set_at ELSE now() END\n             WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1aa1437c3ec28adbd5c0045b26f62a834a47abebfd54dd03d1bd4bc3a0b432fe"
+}

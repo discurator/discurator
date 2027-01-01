@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_jobs f SET removed_holding_id = $2\n         FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n         WHERE hj.holding_id = $1 AND f.job_id = hj.job_id\n           AND (j.cut_off OR j.state IN ('planned', 'queued', 'running'))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9cfb14c3b95e7868770aee8eb7d9dbeb3a623c67bb11daf6302ea50db37c9176"
+}

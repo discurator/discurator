@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rips r SET holding_id = n.id\n         FROM holdings n JOIN holdings s ON s.id = n.source_holding_id\n         WHERE n.media_library_id = $1 AND s.media_library_id = $2 AND r.holding_id = s.id\n           AND EXISTS (SELECT 1 FROM library_files f\n                       WHERE f.holding_id = n.id AND f.rip_id = r.id)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b735dcf002ce456cb2d86eba0143b49ea1a67be48870307b5cd0104082da040e"
+}

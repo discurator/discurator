@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.holding_id AS \"holding_id!\", f.kind AS \"kind: LibraryFileKind\", f.path,\n                  f.size, f.audio_format, f.track_id, f.tags_sha256,\n                  f.writable IS NOT DISTINCT FROM false AS \"unwritable!\",\n                  -- Only an MP4's says anything (AAC or ALAC).\n                  CASE WHEN f.audio_format = 'mp4' THEN\n                      (SELECT (a.audio ->> 'lossless')::boolean FROM found_album_files a\n                       JOIN found_albums fa ON fa.id = a.found_album_id\n                       WHERE fa.holding_id = f.holding_id AND a.path = f.path LIMIT 1)\n                  END AS lossless\n           FROM library_files f\n           WHERE f.media_library_id = $1 AND f.holding_id IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "track_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "track_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "tags_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "tags_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "unwritable!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "lossless",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "c0dd72a80dc2afee81a1ca6e2256c60716ff436cf8e903cb6f38ba781d96de1a"
+}

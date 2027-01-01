@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT discogs_instance_id AS \"id!\" FROM copies WHERE discogs_instance_id = ANY ($1)\n            UNION\n            SELECT instance_id AS \"id!\" FROM discogs_pushes WHERE instance_id = ANY ($1)\n            UNION\n            SELECT discogs_instance_id AS \"id!\" FROM suggested_copies\n            WHERE discogs_instance_id = ANY ($1)\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "92d448d28ea9f4f95a1557dfcd00148945e3b4bbe0d7551aac66c9cc53e858d4"
+}

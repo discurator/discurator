@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM following_foreign_files o USING library_files f\n         WHERE f.id = o.library_file_id AND f.media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6d2e6fdaddc612e082e3b1f5db83a4f72b2c0ff81650a938ad8f7f3e516847c4"
+}

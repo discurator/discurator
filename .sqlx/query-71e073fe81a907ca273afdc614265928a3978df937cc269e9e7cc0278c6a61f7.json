@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM fill_in_pull_items",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "71e073fe81a907ca273afdc614265928a3978df937cc269e9e7cc0278c6a61f7"
+}

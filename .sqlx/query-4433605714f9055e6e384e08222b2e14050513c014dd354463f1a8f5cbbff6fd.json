@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT coalesce(search_code(v), '') AS \"folded!\"\n        FROM unnest($1::text[]) WITH ORDINALITY AS t (v, n)\n        ORDER BY n\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "folded!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "4433605714f9055e6e384e08222b2e14050513c014dd354463f1a8f5cbbff6fd"
+}

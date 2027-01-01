@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n               SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n               WHERE hj.holding_id = $1 AND j.kind IN ('holding_cover', 'remove_holding')\n                 AND j.state IN ('planned', 'queued', 'running')) AS \"pending!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pending!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "4f721dab06448e05b25843f41b08a243791afbf6460f34dbd8f7ea912b784ee8"
+}

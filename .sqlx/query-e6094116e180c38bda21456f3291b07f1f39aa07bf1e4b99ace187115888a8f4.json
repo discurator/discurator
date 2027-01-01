@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.media_library_id FROM following_dry_runs d JOIN jobs j ON j.id = d.job_id\n         WHERE d.job_id = $1 AND j.agent_id = $2 AND j.state = 'running' AND d.state = 'reading'\n         FOR NO KEY UPDATE OF d",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e6094116e180c38bda21456f3291b07f1f39aa07bf1e4b99ace187115888a8f4"
+}

@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    INSERT INTO discogs_conflicts\n                        (collection_id, copy_id, field, instance_id, local, discogs)\n                    VALUES ($1, $2, $3, $4, $5, $6)\n                    ON CONFLICT (copy_id, field) DO UPDATE SET\n                        collection_id = excluded.collection_id,\n                        instance_id = excluded.instance_id,\n                        local = excluded.local,\n                        discogs = excluded.discogs,\n                        updated_at = now()\n                    WHERE (discogs_conflicts.local, discogs_conflicts.discogs,\n                           discogs_conflicts.instance_id)\n                          IS DISTINCT FROM (excluded.local, excluded.discogs, excluded.instance_id)\n                    RETURNING (xmax = 0) AS \"new!\"\n                    ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "new!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ad54ddcbd42897e853a28654b906e5bfbf36e5df3724317ff47abfc0c73d804f"
+}

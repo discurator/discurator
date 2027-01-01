@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE copy_images SET caption = $3, updated_at = now() WHERE copy_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c250b7ca92f43fb0bb64fc0d9baf32c1ae46006b0aeff3626ae163caf9eb32fb"
+}

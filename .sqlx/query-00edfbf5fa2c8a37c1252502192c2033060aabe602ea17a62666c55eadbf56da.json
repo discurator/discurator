@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT h.id, h.number, h.folder,\n                  EXISTS (SELECT 1 FROM library_files f JOIN tracks t ON t.id = f.track_id\n                          WHERE f.holding_id = h.id AND t.medium_id = $3) AS \"has_medium!\",\n                  EXISTS (SELECT 1 FROM library_files f\n                          WHERE f.holding_id = h.id AND f.rip_id = $4) AS \"has_rip!\",\n                  EXISTS (SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                          WHERE hj.holding_id = h.id AND j.kind = 'remove_holding'\n                            AND j.state IN ('planned', 'queued', 'running')) AS \"removing!\"\n           FROM holdings h WHERE h.release_id = $1 AND h.media_library_id = $2\n           ORDER BY h.number, h.id\n           FOR NO KEY UPDATE OF h",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "number",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "has_medium!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "has_rip!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "removing!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "00edfbf5fa2c8a37c1252502192c2033060aabe602ea17a62666c55eadbf56da"
+}

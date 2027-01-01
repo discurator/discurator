@@ -1,0 +1,656 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT l.id, l.name, l.agent_id, l.root_path,\n               -- A Mirror's are its source's.\n               coalesce(ms.folder_pattern, l.folder_pattern) AS \"folder_pattern!\",\n               coalesce(ms.medium_pattern, l.medium_pattern) AS \"medium_pattern!\",\n               coalesce(ms.track_pattern, l.track_pattern) AS \"track_pattern!\",\n               coalesce(ms.path_variants, l.path_variants) AS \"path_variants!\",\n               coalesce(ms.tag_variants, l.tag_variants) AS \"tag_variants!\",\n               coalesce(ms.embed_front_cover, l.embed_front_cover) AS \"embed_front_cover!\",\n               coalesce(ms.write_cover_sidecar, l.write_cover_sidecar) AS \"write_cover_sidecar!\",\n               l.excluded_paths, l.created_at, l.updated_at, l.revision, l.taken_over_by,\n               l.scan_schedule, l.scan_schedule_set_by, l.scan_schedule_set_at,\n               l.verify_schedule, l.verify_schedule_set_by, l.verify_schedule_set_at,\n               a.allowed_library_roots,\n               fl.kind AS \"follows_kind?: FollowingKind\",\n               fl.source_media_library_id AS \"follows_source_id?\",\n               fs.name AS \"follows_source_name?\", fl.paused AS \"paused?: FollowingPause\",\n               fl.paused_at AS \"paused_at?\", fl.behind_holdings AS \"behind_holdings?\",\n               fl.behind_files AS \"behind_files?\", fl.behind_bytes AS \"behind_bytes?\",\n               fl.behind_since AS \"behind_since?\", fl.in_step_at AS \"in_step_at?\",\n               fl.in_step_since AS \"in_step_since?\",\n               fs.agent_id = l.agent_id AS \"same_agent?\", 'mirrors' = ANY (a.features) AS able,\n               fl.max_mbit_per_second, fl.copy_from, fl.copy_to,\n               fd.state AS \"dry_run?: FollowDryRunState\",\n               fl.copied_bytes AS \"copied_bytes?\", fl.copied_seconds AS \"copied_seconds?\",\n               ARRAY(SELECT o.media_library_id FROM following_libraries o\n                     WHERE o.source_media_library_id = l.id\n                     ORDER BY o.media_library_id) AS \"followed_by!\",\n               CASE WHEN $2 AND fl.kind = 'mirror' THEN (\n                   SELECT count(*) FROM found_albums n\n                   WHERE n.media_library_id = fl.source_media_library_id\n                     AND n.state IN ('pending', 'ignored')) END AS \"not_followed?\",\n               CASE WHEN $2 THEN (SELECT count(*) FROM holdings h WHERE h.media_library_id = l.id)\n                    ELSE 0 END AS \"holding_count!\",\n               CASE WHEN $2 THEN (SELECT coalesce(sum(f.size), 0) FROM library_files f\n                                  WHERE f.media_library_id = l.id AND f.holding_id IS NOT NULL)\n                    ELSE 0 END::bigint AS \"holdings_size!\",\n               CASE WHEN $2 THEN (SELECT count(DISTINCT f.holding_id) FROM library_files f\n                                  WHERE f.media_library_id = l.id AND f.writable = false\n                                    AND f.holding_id IS NOT NULL)\n                    ELSE 0 END AS \"unwritable_holding_count!\",\n               s.id AS \"last_scan_id?\", s.state AS \"last_scan_state?: ScanState\",\n               s.stopped_by AS \"last_scan_stopped_by?: StoppedBy\",\n               s.files AS \"last_scan_files?\", s.created_at AS \"last_scan_created_at?\",\n               s.finished_at AS \"last_scan_finished_at?\",\n               l.trash_retention_days,\n               CASE WHEN $2 THEN (SELECT coalesce(sum(t.size), 0) FROM trashed_files t\n                                  WHERE t.media_library_id = l.id)\n                    ELSE 0 END::bigint AS \"trash_size!\"\n        FROM media_libraries l JOIN agents a ON a.id = l.agent_id\n        LEFT JOIN following_libraries fl ON fl.media_library_id = l.id\n        LEFT JOIN media_libraries fs ON fs.id = fl.source_media_library_id\n        LEFT JOIN media_libraries ms ON ms.id = fs.id AND fl.kind = 'mirror'\n        LEFT JOIN following_dry_runs fd ON fd.media_library_id = l.id AND fd.state <> 'started'\n        LEFT JOIN LATERAL (\n            SELECT id, state, stopped_by, files, created_at, finished_at FROM scans\n            WHERE media_library_id = l.id ORDER BY id DESC LIMIT 1\n        ) s ON true\n        WHERE l.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "root_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "root_path"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "folder_pattern!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "medium_pattern!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "track_pattern!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "path_variants!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "tag_variants!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "embed_front_cover!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "write_cover_sidecar!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "excluded_paths",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "excluded_paths"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "revision"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "taken_over_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "taken_over_by"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "scan_schedule",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "scan_schedule_set_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule_set_by"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "scan_schedule_set_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "scan_schedule_set_at"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "verify_schedule",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "verify_schedule_set_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule_set_by"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "verify_schedule_set_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "verify_schedule_set_at"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "allowed_library_roots",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "agents",
+            "name": "allowed_library_roots"
+          }
+        }
+      },
+      {
+        "ordinal": 23,
+        "name": "follows_kind?: FollowingKind",
+        "type_info": {
+          "Custom": {
+            "name": "following_kind",
+            "kind": {
+              "Enum": [
+                "mirror",
+                "transcoded"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "follows_source_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "follows_source_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 26,
+        "name": "paused?: FollowingPause",
+        "type_info": {
+          "Custom": {
+            "name": "following_pause",
+            "kind": {
+              "Enum": [
+                "large_removal"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "paused"
+          }
+        }
+      },
+      {
+        "ordinal": 27,
+        "name": "paused_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "paused_at"
+          }
+        }
+      },
+      {
+        "ordinal": 28,
+        "name": "behind_holdings?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "behind_holdings"
+          }
+        }
+      },
+      {
+        "ordinal": 29,
+        "name": "behind_files?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "behind_files"
+          }
+        }
+      },
+      {
+        "ordinal": 30,
+        "name": "behind_bytes?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "behind_bytes"
+          }
+        }
+      },
+      {
+        "ordinal": 31,
+        "name": "behind_since?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "behind_since"
+          }
+        }
+      },
+      {
+        "ordinal": 32,
+        "name": "in_step_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "in_step_at"
+          }
+        }
+      },
+      {
+        "ordinal": 33,
+        "name": "in_step_since?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "in_step_since"
+          }
+        }
+      },
+      {
+        "ordinal": 34,
+        "name": "same_agent?",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 35,
+        "name": "able",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 36,
+        "name": "max_mbit_per_second",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "max_mbit_per_second"
+          }
+        }
+      },
+      {
+        "ordinal": 37,
+        "name": "copy_from",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_from"
+          }
+        }
+      },
+      {
+        "ordinal": 38,
+        "name": "copy_to",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_to"
+          }
+        }
+      },
+      {
+        "ordinal": 39,
+        "name": "dry_run?: FollowDryRunState",
+        "type_info": {
+          "Custom": {
+            "name": "follow_dry_run_state",
+            "kind": {
+              "Enum": [
+                "reading",
+                "waiting",
+                "confirming",
+                "failed",
+                "started"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 40,
+        "name": "copied_bytes?",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copied_bytes"
+          }
+        }
+      },
+      {
+        "ordinal": 41,
+        "name": "copied_seconds?",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copied_seconds"
+          }
+        }
+      },
+      {
+        "ordinal": 42,
+        "name": "followed_by!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 43,
+        "name": "not_followed?",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 44,
+        "name": "holding_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 45,
+        "name": "holdings_size!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 46,
+        "name": "unwritable_holding_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 47,
+        "name": "last_scan_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 48,
+        "name": "last_scan_state?: ScanState",
+        "type_info": {
+          "Custom": {
+            "name": "scan_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 49,
+        "name": "last_scan_stopped_by?: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 50,
+        "name": "last_scan_files?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "files"
+          }
+        }
+      },
+      {
+        "ordinal": 51,
+        "name": "last_scan_created_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 52,
+        "name": "last_scan_finished_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scans",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 53,
+        "name": "trash_retention_days",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "trash_retention_days"
+          }
+        }
+      },
+      {
+        "ordinal": 54,
+        "name": "trash_size!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "95aadab8d562688ee9e05bd4344f7bf33de68b77bdaf4e117b964e15d7822cc3"
+}

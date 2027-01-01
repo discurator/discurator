@@ -1,0 +1,242 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id, r.medium_id, r.disc_id, d.copy_id AS \"copy_id?\",\n               r.origin AS \"origin: RipOrigin\", r.drive_id, r.drive_vendor, r.drive_model,\n               r.read_offset, r.engine,\n               r.log_claim AS \"log_claim: Json<crate::scans::logs::RipLog>\",\n               r.files_as_ripped AS \"files_as_ripped: Json<crate::scans::imported::FilesAsRipped>\",\n               r.holding_id, r.verdict AS \"verdict: DbVerdict\",\n               r.verification AS \"verification: Json<RipVerification>\", r.ripped_at,\n               r.cd_text AS \"cd_text: Json<discurator_protocol::CdText>\"\n        FROM rips r JOIN discs d ON d.id = r.disc_id JOIN media m ON m.id = d.medium_id\n        WHERE d.copy_id = $1\n        ORDER BY m.position, r.id DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "disc_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "disc_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "copy_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "origin: RipOrigin",
+        "type_info": {
+          "Custom": {
+            "name": "rip_origin",
+            "kind": {
+              "Enum": [
+                "ripped",
+                "imported",
+                "migrated"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "origin"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "drive_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "drive_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "drive_vendor",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "drive_vendor"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "drive_model",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "drive_model"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "read_offset",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "read_offset"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "engine",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "engine"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "log_claim: Json<crate::scans::logs::RipLog>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "log_claim"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "files_as_ripped: Json<crate::scans::imported::FilesAsRipped>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "files_as_ripped"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "verdict: DbVerdict",
+        "type_info": {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "verdict"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "verification: Json<RipVerification>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "verification"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "ripped_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "ripped_at"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "cd_text: Json<discurator_protocol::CdText>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "cd_text"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "7aa00d9cea79ffe3e817810a22a9d9d492ae7353ef1d0227861679dd6ed8f0b0"
+}

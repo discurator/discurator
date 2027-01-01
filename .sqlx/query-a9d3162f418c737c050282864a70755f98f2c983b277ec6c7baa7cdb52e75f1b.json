@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM suggested_copies WHERE collection_id = $1 AND discogs_instance_id = ANY ($2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a9d3162f418c737c050282864a70755f98f2c983b277ec6c7baa7cdb52e75f1b"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO linked_suggested_links (change_set_id, suggested_link)\n             SELECT $2, to_jsonb(s) FROM suggested_links s WHERE s.id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "34cb40d315db54a8d236f913520c51c4e196d62ec313f1eee29d72584a6b4436"
+}

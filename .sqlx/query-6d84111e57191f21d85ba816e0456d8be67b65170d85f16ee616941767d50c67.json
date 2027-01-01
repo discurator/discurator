@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE discogs_pushes\n                SET state = CASE WHEN again THEN 'pending'::discogs_push_state ELSE 'done' END,\n                    attempts = CASE WHEN again THEN 0 ELSE attempts END,\n                    again = false, problems = $2, error = NULL, next_attempt_at = now(),\n                    updated_at = now(), finished_at = now()\n                WHERE id = $1\n                RETURNING state AS \"state: PushState\"\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: PushState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "running",
+                "done",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6d84111e57191f21d85ba816e0456d8be67b65170d85f16ee616941767d50c67"
+}

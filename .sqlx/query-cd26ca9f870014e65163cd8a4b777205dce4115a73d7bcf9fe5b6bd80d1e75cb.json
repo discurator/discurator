@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE discs d SET media_condition = given.media_condition,\n                           missing = coalesce(given.missing, false)\n        FROM (SELECT m.id AS medium_id, g.media_condition, g.missing\n              FROM media m\n              LEFT JOIN unnest($2::bigint[], $3::condition[], $4::bool[])\n                  AS g (medium_id, media_condition, missing)\n                ON g.medium_id = m.id\n              WHERE m.release_id = $5) AS given\n        WHERE d.copy_id = $1 AND d.medium_id = given.medium_id\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "condition[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "condition",
+                  "kind": {
+                    "Enum": [
+                      "P",
+                      "F",
+                      "G",
+                      "G+",
+                      "VG",
+                      "VG+",
+                      "NM",
+                      "M"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "BoolArray",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cd26ca9f870014e65163cd8a4b777205dce4115a73d7bcf9fe5b6bd80d1e75cb"
+}

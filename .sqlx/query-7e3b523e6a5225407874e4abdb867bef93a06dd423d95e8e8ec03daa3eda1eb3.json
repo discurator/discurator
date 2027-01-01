@@ -1,0 +1,231 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, holding_id AS \"holding_id!\", path, kind AS \"kind: LibraryFileKind\",\n                  track_id, rip_id, size, sha256, audio_sha256, embedded_cover, tags_sha256,\n                  audio_format,\n                  verification AS \"verification: FileVerification\", verified_at, verified_by,\n                  writable\n           FROM library_files WHERE holding_id = ANY($1)\n           ORDER BY path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "track_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "track_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "embedded_cover",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "embedded_cover"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "tags_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "tags_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "verification: FileVerification",
+        "type_info": {
+          "Custom": {
+            "name": "file_verification",
+            "kind": {
+              "Enum": [
+                "intact",
+                "changed",
+                "audio_changed",
+                "missing"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verification"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "verified_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verified_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "verified_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "verified_by"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "writable",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "writable"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "7e3b523e6a5225407874e4abdb867bef93a06dd423d95e8e8ec03daa3eda1eb3"
+}

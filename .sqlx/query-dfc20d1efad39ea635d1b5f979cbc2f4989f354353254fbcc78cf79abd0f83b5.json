@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(sum((r.outcome -> 'file' ->> 'size')::bigint), 0)::double precision\n                      AS \"bytes!\",\n                  coalesce(extract(epoch FROM max(j.finished_at) - max(j.started_at)), 0)\n                      ::double precision AS \"seconds!\"\n           FROM jobs j JOIN job_results r ON r.job_id = j.id\n           WHERE j.id = $1 AND r.outcome ->> 'status' = 'done'\n             AND j.operations -> r.operation ->> 'op' = 'copy'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "bytes!",
+        "type_info": "Float8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "seconds!",
+        "type_info": "Float8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "dfc20d1efad39ea635d1b5f979cbc2f4989f354353254fbcc78cf79abd0f83b5"
+}

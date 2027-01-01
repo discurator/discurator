@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE drives SET looked_up_offset = changed.looked_up\n        FROM unnest($1::bigint[], $2::int[]) AS changed (id, looked_up)\n        WHERE drives.id = changed.id\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int4Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "30578ba3ce123bf7b07b4232c77ccbb3cbeb435c1d79f8d611c9eb18baaca345"
+}

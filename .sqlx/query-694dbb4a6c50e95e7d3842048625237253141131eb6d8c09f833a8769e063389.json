@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"count!\",\n               min(id) FILTER (WHERE sha256 = $2) AS same_file,\n               min(id) FILTER (WHERE source = $3 AND source_id = $4) AS same_source\n        FROM release_images WHERE release_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "same_file",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "same_source",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        {
+          "Custom": {
+            "name": "image_source",
+            "kind": {
+              "Enum": [
+                "upload",
+                "cover_art_archive",
+                "discogs",
+                "apple_music"
+              ]
+            }
+          }
+        },
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "694dbb4a6c50e95e7d3842048625237253141131eb6d8c09f833a8769e063389"
+}

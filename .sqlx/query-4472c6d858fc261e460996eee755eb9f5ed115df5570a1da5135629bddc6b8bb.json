@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.id, c.release_id, r.discogs_id,\n               EXISTS (SELECT 1 FROM discogs_pushes p\n                       WHERE p.copy_id = c.id AND p.kind = 'update'\n                           AND p.state IN ('pending', 'running')) AS \"pushing!\"\n        FROM copies c\n        JOIN releases r ON r.id = c.release_id\n        -- A Digital Copy is never a Discogs item.\n        WHERE c.collection_id = $1 AND c.discogs_instance_id IS NULL AND c.kind = 'physical'\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "discogs_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "pushing!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "4472c6d858fc261e460996eee755eb9f5ed115df5570a1da5135629bddc6b8bb"
+}

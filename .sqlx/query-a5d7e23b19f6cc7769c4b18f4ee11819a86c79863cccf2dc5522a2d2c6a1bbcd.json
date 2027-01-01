@@ -1,0 +1,337 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id, r.title_id AS \"title_id: TextId\",\n               r.artist_credit_id AS \"artist_credit_id: ArtistCreditId\",\n               r.date AS \"date: PartialDate\", r.barcode,\n               r.country, r.genres, r.release_type AS \"release_type: ReleaseType\",\n               r.packaging AS \"packaging: Packaging\", r.comes_with AS \"comes_with: Vec<Part>\",\n               r.status AS \"status: ReleaseStatus\",\n               r.original_date AS \"original_date: PartialDate\",\n               r.musicbrainz_id, r.discogs_id,\n               (SELECT count(*) FROM media m WHERE m.release_id = r.id) AS \"medium_count!\",\n               (SELECT count(*) FROM tracks tr JOIN media m ON m.id = tr.medium_id\n                WHERE m.release_id = r.id) AS \"track_count!\",\n               fi.id AS \"front_id?\", fi.sha256 AS \"front_sha256?\",\n               ff.width AS \"front_width?\", ff.height AS \"front_height?\",\n               r.created_at, r.updated_at\n        FROM releases r\n        LEFT JOIN release_images fi ON fi.release_id = r.id AND fi.kind = 'front'\n        LEFT JOIN image_files ff ON ff.sha256 = fi.sha256\n        WHERE r.id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title_id: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "title_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "artist_credit_id: ArtistCreditId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "artist_credit_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "date: PartialDate",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "barcode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "barcode"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "country",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "country"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "genres",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "genres"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "release_type: ReleaseType",
+        "type_info": {
+          "Custom": {
+            "name": "release_type",
+            "kind": {
+              "Enum": [
+                "album",
+                "single",
+                "ep",
+                "compilation",
+                "live",
+                "soundtrack",
+                "other"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "release_type"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "packaging: Packaging",
+        "type_info": {
+          "Custom": {
+            "name": "release_packaging",
+            "kind": {
+              "Enum": [
+                "jewel_case",
+                "slim_jewel_case",
+                "super_jewel_box",
+                "digipak",
+                "digifile",
+                "digibook",
+                "book",
+                "box",
+                "cardboard_sleeve",
+                "gatefold_cover",
+                "plastic_sleeve",
+                "other",
+                "none"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "packaging"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "comes_with: Vec<Part>",
+        "type_info": {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "comes_with"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "status: ReleaseStatus",
+        "type_info": {
+          "Custom": {
+            "name": "release_status",
+            "kind": {
+              "Enum": [
+                "official",
+                "promotion",
+                "bootleg",
+                "pseudo_release",
+                "withdrawn",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "original_date: PartialDate",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "original_date"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "musicbrainz_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "musicbrainz_id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "discogs_id"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "medium_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 15,
+        "name": "track_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 16,
+        "name": "front_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "front_sha256?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "front_width?",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "width"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "front_height?",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "height"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "a5d7e23b19f6cc7769c4b18f4ee11819a86c79863cccf2dc5522a2d2c6a1bbcd"
+}

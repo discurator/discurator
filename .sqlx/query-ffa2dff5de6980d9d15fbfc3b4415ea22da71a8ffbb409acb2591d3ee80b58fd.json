@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(bool_or(j.state IN ('planned', 'queued', 'running')), false)\n                      AS \"pending!\",\n                  coalesce(bool_or(j.kind = 'remove_holding'\n                                   AND j.state IN ('failed', 'cancelled')), false)\n                      AS \"removal_failed!\"\n           FROM transfer_jobs tj JOIN jobs j ON j.id = tj.job_id WHERE tj.transfer_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pending!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "removal_failed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "ffa2dff5de6980d9d15fbfc3b4415ea22da71a8ffbb409acb2591d3ee80b58fd"
+}

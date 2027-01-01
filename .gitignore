@@ -1,0 +1,16 @@
+.claude/
+.idea/
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+# compose's environment file - machine-specific settings.
+.env
+# deploy/compose.yaml's secret files, should anyone run it from here.
+deploy/secrets/
+/target/
+# The AccurateRip drive offset list scripts/drive_offsets.py writes: "All
+# Rights Reserved", so never committed.
+drive-offsets.tsv
+# The docs site, as docs/build.sh builds it.
+/docs/book/

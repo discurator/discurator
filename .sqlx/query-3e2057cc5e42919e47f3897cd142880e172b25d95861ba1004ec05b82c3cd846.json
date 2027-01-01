@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_conflicts WHERE copy_id = $1 AND field = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3e2057cc5e42919e47f3897cd142880e172b25d95861ba1004ec05b82c3cd846"
+}

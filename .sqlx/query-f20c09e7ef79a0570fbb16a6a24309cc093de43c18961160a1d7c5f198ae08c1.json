@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs\n         SET state = 'waiting', revision = nextval('follow_dry_run_revisions'), digest = $2,\n             summary = $3, worked_out_at = now()\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f20c09e7ef79a0570fbb16a6a24309cc093de43c18961160a1d7c5f198ae08c1"
+}

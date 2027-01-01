@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.to_path FROM transfer_files f\n             LEFT JOIN library_files l ON l.media_library_id = $2 AND l.path = f.to_path\n             WHERE f.transfer_id = $1 AND (f.state = 'placed') <> (l.id IS NOT NULL)\n             ORDER BY f.position LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "to_path"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c40a56bda43a93d1635d1e6cc9219e55cf1f96950018ff04cad8d37ff5fe8162"
+}

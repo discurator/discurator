@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH recent AS (\n            SELECT r.id FROM rips r\n            WHERE r.drive_id = $1\n              AND EXISTS (SELECT FROM rip_read_rates x WHERE x.rip_id = r.id)\n            ORDER BY r.ripped_at DESC, r.id DESC\n            LIMIT $2\n        )\n        SELECT x.start_sector / $3 AS \"band!\",\n               percentile_cont(0.5) WITHIN GROUP\n                   (ORDER BY x.sectors * 1000.0::float8 / x.took_ms / 75) AS \"times!\",\n               count(DISTINCT x.rip_id) AS \"rips!\",\n               count(*) AS \"stretches!\",\n               (SELECT count(*) FROM recent) AS \"recent!\"\n        FROM rip_read_rates x JOIN recent ON recent.id = x.rip_id\n        GROUP BY 1\n        ORDER BY 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "band!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "times!",
+        "type_info": "Float8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "rips!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "stretches!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "recent!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "c12d88290842828c7fe627bf8224c9c92d1cc28a5ad87ec66eb938bf26356c9e"
+}

@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH text AS (\n            INSERT INTO texts (original) VALUES ($1) RETURNING id\n        ), variants AS (\n            INSERT INTO text_variants (text_id, tag, value)\n            SELECT text.id, v.tag, v.value\n            FROM text, UNNEST($2::text[], $3::text[]) AS v (tag, value)\n        )\n        SELECT id AS \"id!: TextId\" FROM text\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c4d1d10d72b8d74b7625bf61d3887354b0871b0b0ce5843b9d53bc9df25344ce"
+}

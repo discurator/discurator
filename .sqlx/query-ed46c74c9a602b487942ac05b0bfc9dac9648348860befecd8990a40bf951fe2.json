@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (summary ->> 'found_albums')::bigint FROM scans\n               WHERE id = $1 AND scheduled_for IS NOT NULL AND state = 'succeeded'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "int8",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ed46c74c9a602b487942ac05b0bfc9dac9648348860befecd8990a40bf951fe2"
+}

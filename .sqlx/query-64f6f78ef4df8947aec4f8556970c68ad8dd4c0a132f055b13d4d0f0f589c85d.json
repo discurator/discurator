@@ -1,0 +1,256 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.position, i.holding_id, i.removed_holding_id, i.undo_change_set_id, i.folder,\n                  i.state AS \"state: ItemState\", i.reason,\n                  i.job_id, j.state AS \"job_state?: JobState\", i.plan AS \"plan: Json<ItemPlan>\",\n                  i.transfer_id, t.state AS \"transfer_state?: TransferState\",\n                  CASE WHEN i.state = 'cancelled' THEN b.stopped_by\n                       WHEN j.state IN ('running', 'cancelled') THEN j.stopped_by\n                       WHEN t.state = 'cancelled' THEN t.stopped_by\n                  END AS \"stopped_by: StoppedBy\",\n                  count(*) OVER () AS \"total!\"\n           FROM bulk_job_items i LEFT JOIN jobs j ON j.id = i.job_id\n           LEFT JOIN transfers t ON t.id = i.transfer_id\n           JOIN bulk_jobs b ON b.id = i.bulk_job_id\n           CROSS JOIN LATERAL (\n               SELECT CASE $8::text\n                   WHEN 'files' THEN\n                       CASE WHEN b.action IN ('rename', 'copy', 'move', 'restore')\n                            THEN jsonb_array_length(i.plan->'moves') ELSE i.files END\n                   WHEN 'other_files' THEN\n                       CASE WHEN b.action IN ('rename', 'copy', 'move')\n                            THEN jsonb_array_length(i.plan->'left_behind')\n                            ELSE jsonb_array_length(i.plan->'skipped') END\n                   WHEN 'state' THEN\n                       CASE WHEN i.state = 'surveying' THEN 0\n                            WHEN i.state = 'planned' THEN 1\n                            WHEN i.state = 'skipped' THEN 5\n                            WHEN i.state = 'cancelled' THEN 6\n                            WHEN i.state = 'refused' THEN 7\n                            WHEN 'failed' IN (j.state::text, t.state::text) THEN 8\n                            WHEN 'cancelled' IN (j.state::text, t.state::text) THEN 6\n                            WHEN 'succeeded' IN (j.state::text, t.state::text) THEN 4\n                            WHEN j.state IN ('planned', 'queued') THEN 2\n                            WHEN j.state = 'running' OR t.state IN ('copying', 'removing') THEN 3\n                       END\n                   WHEN 'position' THEN i.position\n               END AS number,\n               CASE WHEN $8 = 'folder' THEN lower(coalesce(i.plan->>'new_folder', i.folder)) END\n                   AS folder\n           ) key\n           WHERE i.bulk_job_id = $1\n             AND ($7::text IS NULL\n                  OR strpos(search_fold(concat_ws(E'\\n', i.folder, i.plan->>'old_folder',\n                                                  i.plan->>'new_folder')),\n                            (SELECT search_fold($7))) > 0)\n             AND (cardinality($2::bulk_item_state[]) = 0 OR i.state = ANY($2))\n             AND (NOT $3 OR jsonb_array_length(coalesce(i.plan->'left_behind', '[]')) > 0\n                  OR EXISTS (SELECT 1 FROM job_results r\n                             WHERE r.job_id = i.job_id AND r.outcome ? 'remaining'))\n             AND (NOT $6 OR 'failed' IN (j.state::text, t.state::text)\n                  OR b.state <> 'cancelled' AND 'cancelled' IN (j.state::text, t.state::text))\n           ORDER BY key.number IS NULL,\n                    CASE WHEN $9 THEN -key.number ELSE key.number END,\n                    CASE WHEN NOT $9 THEN key.folder END,\n                    CASE WHEN $9 THEN key.folder END DESC NULLS LAST,\n                    i.position\n           LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "position",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "removed_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "removed_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "undo_change_set_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "undo_change_set_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "state: ItemState",
+        "type_info": {
+          "Custom": {
+            "name": "bulk_item_state",
+            "kind": {
+              "Enum": [
+                "surveying",
+                "planned",
+                "skipped",
+                "refused",
+                "job",
+                "cancelled",
+                "transfer"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "reason"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "job_state?: JobState",
+        "type_info": {
+          "Custom": {
+            "name": "job_state",
+            "kind": {
+              "Enum": [
+                "planned",
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "plan: Json<ItemPlan>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "plan"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "transfer_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_job_items",
+            "name": "transfer_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "transfer_state?: TransferState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_state",
+            "kind": {
+              "Enum": [
+                "copying",
+                "removing",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 13,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "bulk_item_state[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "bulk_item_state",
+                  "kind": {
+                    "Enum": [
+                      "surveying",
+                      "planned",
+                      "skipped",
+                      "refused",
+                      "job",
+                      "cancelled",
+                      "transfer"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Bool",
+        "Int8",
+        "Int8",
+        "Bool",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "64f6f78ef4df8947aec4f8556970c68ad8dd4c0a132f055b13d4d0f0f589c85d"
+}

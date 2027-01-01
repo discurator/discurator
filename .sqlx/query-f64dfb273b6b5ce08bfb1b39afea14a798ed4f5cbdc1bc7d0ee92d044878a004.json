@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE link_searches SET state = 'cancelled', stopped_by = 'user', finished_at = now(),\n                                 error = 'stopped by User: resume it, or start another'\n        WHERE state = 'running' RETURNING 1 AS \"one!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "one!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f64dfb273b6b5ce08bfb1b39afea14a798ed4f5cbdc1bc7d0ee92d044878a004"
+}

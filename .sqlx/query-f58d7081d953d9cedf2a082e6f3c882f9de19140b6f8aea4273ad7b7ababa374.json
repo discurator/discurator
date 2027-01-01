@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT bool_or(access_to_collection(k, $2, false) >= 'view') AS \"seen!\"\n           FROM unnest($1::bigint[]) AS k",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seen!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f58d7081d953d9cedf2a082e6f3c882f9de19140b6f8aea4273ad7b7ababa374"
+}

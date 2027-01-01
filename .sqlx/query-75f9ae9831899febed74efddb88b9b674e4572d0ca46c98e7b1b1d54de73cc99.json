@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET two_factor_secret = two_factor_offered, two_factor_last_step = $2,\n                          two_factor_offered = NULL, two_factor_offered_at = NULL\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "75f9ae9831899febed74efddb88b9b674e4572d0ca46c98e7b1b1d54de73cc99"
+}

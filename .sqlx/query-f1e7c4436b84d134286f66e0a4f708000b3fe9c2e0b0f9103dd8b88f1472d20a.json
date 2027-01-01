@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id FROM transfers t JOIN media_libraries l ON l.id = t.target_media_library_id\n         WHERE t.relayed AND t.id <> $1\n           AND (t.state = 'failed' OR (t.kind = 'follow' AND t.state = 'copying' AND (\n                    t.held OR NOT (t.source_agent_id = ANY($2) AND l.agent_id = ANY($2)))))\n           AND EXISTS (SELECT 1 FROM transfer_files f WHERE f.transfer_id = t.id\n                       AND f.state IN ('sending', 'sent', 'fetching'))\n         ORDER BY t.finished_at NULLS FIRST, t.id FOR UPDATE OF t SKIP LOCKED",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f1e7c4436b84d134286f66e0a4f708000b3fe9c2e0b0f9103dd8b88f1472d20a"
+}

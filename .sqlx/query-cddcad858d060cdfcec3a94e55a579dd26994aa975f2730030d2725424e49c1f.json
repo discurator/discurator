@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_copy_accepts (collection_id, state) VALUES ($1, 'running')\n        ON CONFLICT (collection_id) DO UPDATE SET\n            state = 'running', started_at = now(), finished_at = NULL, error = NULL\n        WHERE suggested_copy_accepts.state <> 'running'\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suggested_copy_accepts",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cddcad858d060cdfcec3a94e55a579dd26994aa975f2730030d2725424e49c1f"
+}

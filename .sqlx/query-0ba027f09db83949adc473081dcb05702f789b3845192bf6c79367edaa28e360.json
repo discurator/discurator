@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH before AS (\n               SELECT media_library_id, behind_holdings\n               FROM following_libraries WHERE media_library_id = $1 FOR UPDATE\n           )\n           UPDATE following_libraries f SET\n               behind_holdings = $2::bigint, behind_files = $3, behind_bytes = $4,\n               behind_since = CASE WHEN $2::bigint > 0 THEN coalesce(f.behind_since, now()) END,\n               in_step_at = CASE WHEN $2::bigint = 0 THEN now() ELSE f.in_step_at END,\n               in_step_since = CASE WHEN $2::bigint = 0 THEN coalesce(f.in_step_since, now()) END\n           FROM before b WHERE f.media_library_id = b.media_library_id\n           RETURNING b.behind_holdings AS \"holdings_before!\",\n                     f.paused AS \"paused: FollowingPause\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holdings_before!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "behind_holdings"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "paused: FollowingPause",
+        "type_info": {
+          "Custom": {
+            "name": "following_pause",
+            "kind": {
+              "Enum": [
+                "large_removal"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "paused"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "0ba027f09db83949adc473081dcb05702f789b3845192bf6c79367edaa28e360"
+}

@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e->>'path' AS \"path!\", e->>'sha256' AS \"sha256!\"\n                       FROM rips r, jsonb_array_elements(r.staged_extras) e\n                       WHERE r.id = $1\n                         AND EXISTS (SELECT 1 FROM library_files f\n                                     WHERE f.rip_id = r.id AND f.media_library_id = $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "sha256!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "1776f98b428704f1a5f98dbb58f765d43375abf558c6f9f69b2c8e3578a3c0da"
+}

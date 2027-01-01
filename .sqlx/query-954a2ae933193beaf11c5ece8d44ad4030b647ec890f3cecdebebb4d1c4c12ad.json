@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"total!\" FROM suggested_copy_accept_items\n        WHERE collection_id = $1 AND ($2::suggested_copy_accept_outcome IS NULL OR outcome = $2)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "suggested_copy_accept_outcome",
+            "kind": {
+              "Enum": [
+                "pending",
+                "accepted",
+                "skipped"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "954a2ae933193beaf11c5ece8d44ad4030b647ec890f3cecdebebb4d1c4c12ad"
+}

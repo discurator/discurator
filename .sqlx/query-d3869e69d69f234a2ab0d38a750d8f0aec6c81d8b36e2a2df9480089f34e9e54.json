@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET state = 'ripped', rip_id = $2, progress = NULL,\n               message = NULL, updated_at = now()\n           WHERE id = $1\n           RETURNING finish AS \"finish: Json<SessionFinish>\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "finish: Json<SessionFinish>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_sessions",
+            "name": "finish"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "d3869e69d69f234a2ab0d38a750d8f0aec6c81d8b36e2a2df9480089f34e9e54"
+}

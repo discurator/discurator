@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_files SET failures = failures + 1,\n                 message = 'what arrived isn''t the file sent' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ce6c57f3278c514a1885a52dcb1866cf85a15defa21a461f726d1731ec9e77e4"
+}

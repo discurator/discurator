@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(f.paused IS NOT NULL, false) AS \"paused!\",\n                  coalesce(f.rests_until > now(), false) AS \"rests!\"\n           FROM transfers t\n           LEFT JOIN following_libraries f ON f.media_library_id = t.target_media_library_id\n           WHERE t.id = $1 AND t.held",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "paused!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "rests!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "b18209cda0ab2d6391629dd448ac874fd1389fd8eb27f7d0801bdc417e62ad5c"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO scan_files (scan_id, path, size, sha256, audio_sha256, audio_format,\n                                   modified_at, tags, audio, text, writable)\n           SELECT $1, f.path, f.size, f.sha256, f.audio_sha256, f.audio_format, f.modified_at,\n                  coalesce(f.tags, '[]'), f.audio, f.text, f.writable\n           FROM jsonb_to_recordset($2) AS f(path text, size bigint, sha256 text,\n                                            audio_sha256 text, audio_format text,\n                                            modified_at timestamptz, tags jsonb, audio jsonb,\n                                            text text, writable boolean)\n           ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eb66a07f232b27ebc043a16889cb321004712b6418cf90c1d9e21649727fdbda"
+}

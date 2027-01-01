@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT paused IS NOT NULL AS \"paused!\" FROM following_libraries\n           WHERE media_library_id = $1 AND source_media_library_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "paused!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0e56791e42744a9dad0e1ce3b373b57c61c1844935e9f5f59e21ceecb9961821"
+}

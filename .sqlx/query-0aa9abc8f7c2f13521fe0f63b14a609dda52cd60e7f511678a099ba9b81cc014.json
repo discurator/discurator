@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id, f.removed_holding_id, f.trashed_file_id\n         FROM removed_holding_files f JOIN trashed_files t ON t.id = f.trashed_file_id\n         WHERE t.media_library_id = $1 AND t.path = $2 LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "removed_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "removed_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "trashed_file_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "trashed_file_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "0aa9abc8f7c2f13521fe0f63b14a609dda52cd60e7f511678a099ba9b81cc014"
+}

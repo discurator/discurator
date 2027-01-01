@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE artists SET musicbrainz_id = $2, updated_at = now(), revision = revision + 1\n                WHERE discogs_id = $1 AND musicbrainz_id IS NULL\n                  AND NOT EXISTS (SELECT 1 FROM artists WHERE musicbrainz_id = $2)\n                RETURNING id\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "959b16072037c812c5f0f359b5ed6404e0461c93cf47642f63be297e783ef860"
+}

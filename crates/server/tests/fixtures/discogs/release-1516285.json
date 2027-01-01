@@ -1,0 +1,951 @@
+{
+  "id": 1516285,
+  "status": "Accepted",
+  "year": 2001,
+  "resource_url": "https://api.discogs.com/releases/1516285",
+  "uri": "https://www.discogs.com/release/1516285-Various-Rage-2",
+  "artists": [
+    {
+      "name": "Various",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 194,
+      "resource_url": "https://api.discogs.com/artists/194"
+    }
+  ],
+  "artists_sort": "Various",
+  "labels": [
+    {
+      "name": "Rage",
+      "catno": "RAGECD0002",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 129164,
+      "resource_url": "https://api.discogs.com/labels/129164",
+      "thumbnail_url": "https://i.discogs.com/E8b8OzDR_0fHHTnYAT3GJaixfbm-wA3vWBIJSfNY2tk/rs:fit/g:sm/q:90/h:75/w:228/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTEyOTE2/NC0xNjgyNDQ5NTAz/LTkyNjIuanBlZw.jpeg"
+    }
+  ],
+  "series": [],
+  "companies": [
+    {
+      "name": "Wb Music Corp.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 131984,
+      "resource_url": "https://api.discogs.com/labels/131984",
+      "thumbnail_url": "https://i.discogs.com/eW6mLUR1nIwiKso3EmkA7ewTn_OYfDqfAqzGzZ91GSY/rs:fit/g:sm/q:90/h:82/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTEzMTk4/NC0xNDkyODM4Mzc3/LTc1MjcuanBlZw.jpeg"
+    },
+    {
+      "name": "Heka 41 Music Corp.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 1986204,
+      "resource_url": "https://api.discogs.com/labels/1986204"
+    },
+    {
+      "name": "Buttmunch Music",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 291324,
+      "resource_url": "https://api.discogs.com/labels/291324"
+    },
+    {
+      "name": "Static-X",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 305919,
+      "resource_url": "https://api.discogs.com/labels/305919"
+    },
+    {
+      "name": "Warner Bros. Records Inc.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 90718,
+      "resource_url": "https://api.discogs.com/labels/90718",
+      "thumbnail_url": "https://i.discogs.com/0p_FtS_A52grt0La9_L96khb4zeprvXbonLRFPgm9nk/rs:fit/g:sm/q:90/h:107/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTkwNzE4/LTE3NzYzNDQzMjEt/MTI2MS5qcGVn.jpeg"
+    },
+    {
+      "name": "Universal Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 796,
+      "resource_url": "https://api.discogs.com/labels/796",
+      "thumbnail_url": "https://i.discogs.com/KcHD9dM5xRSLMOD8MU5sc5tUk-z26NpkC0fF1QloeTU/rs:fit/g:sm/q:90/h:123/w:284/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTc5Ni0x/NjY0NjUzMTYxLTkw/MDcuanBlZw.jpeg"
+    },
+    {
+      "name": "Universal Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 796,
+      "resource_url": "https://api.discogs.com/labels/796",
+      "thumbnail_url": "https://i.discogs.com/KcHD9dM5xRSLMOD8MU5sc5tUk-z26NpkC0fF1QloeTU/rs:fit/g:sm/q:90/h:123/w:284/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTc5Ni0x/NjY0NjUzMTYxLTkw/MDcuanBlZw.jpeg"
+    },
+    {
+      "name": "BMG Sweden AB",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 202502,
+      "resource_url": "https://api.discogs.com/labels/202502"
+    },
+    {
+      "name": "BMG Sweden AB",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 202502,
+      "resource_url": "https://api.discogs.com/labels/202502"
+    },
+    {
+      "name": "Man's Ruin Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 34161,
+      "resource_url": "https://api.discogs.com/labels/34161",
+      "thumbnail_url": "https://i.discogs.com/H-k2uy9sdUZ83QjNLx0m097lPS8apotHbswvjz2aouE/rs:fit/g:sm/q:90/h:600/w:589/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTM0MTYx/LTE0NTg2NTkwOTYt/NTYyMy5qcGVn.jpeg"
+    },
+    {
+      "name": "Man's Ruin Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 34161,
+      "resource_url": "https://api.discogs.com/labels/34161",
+      "thumbnail_url": "https://i.discogs.com/H-k2uy9sdUZ83QjNLx0m097lPS8apotHbswvjz2aouE/rs:fit/g:sm/q:90/h:600/w:589/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTM0MTYx/LTE0NTg2NTkwOTYt/NTYyMy5qcGVn.jpeg"
+    },
+    {
+      "name": "Atmosphériques",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 57762,
+      "resource_url": "https://api.discogs.com/labels/57762",
+      "thumbnail_url": "https://i.discogs.com/bBIGbqavophpSjUtUYIzqYg3d50BML0_seEi9fwWgfY/rs:fit/g:sm/q:90/h:108/w:372/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTU3NzYy/LTEyNTU3NzMzNDIu/cG5n.jpeg"
+    },
+    {
+      "name": "Atmosphériques",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 57762,
+      "resource_url": "https://api.discogs.com/labels/57762",
+      "thumbnail_url": "https://i.discogs.com/bBIGbqavophpSjUtUYIzqYg3d50BML0_seEi9fwWgfY/rs:fit/g:sm/q:90/h:108/w:372/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTU3NzYy/LTEyNTU3NzMzNDIu/cG5n.jpeg"
+    },
+    {
+      "name": "Bella Union Ltd.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 338967,
+      "resource_url": "https://api.discogs.com/labels/338967"
+    },
+    {
+      "name": "Bella Union Ltd.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 338967,
+      "resource_url": "https://api.discogs.com/labels/338967"
+    },
+    {
+      "name": "Burning Heart Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 33284,
+      "resource_url": "https://api.discogs.com/labels/33284",
+      "thumbnail_url": "https://i.discogs.com/u5OCKr82WOWzBq8AZnwrOrVLxa7-6qQtLqDulA6FxAQ/rs:fit/g:sm/q:90/h:362/w:363/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTMzMjg0/LTEzMTk2NTM0MzAu/anBlZw.jpeg"
+    },
+    {
+      "name": "Burning Heart Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 33284,
+      "resource_url": "https://api.discogs.com/labels/33284",
+      "thumbnail_url": "https://i.discogs.com/u5OCKr82WOWzBq8AZnwrOrVLxa7-6qQtLqDulA6FxAQ/rs:fit/g:sm/q:90/h:362/w:363/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTMzMjg0/LTEzMTk2NTM0MzAu/anBlZw.jpeg"
+    },
+    {
+      "name": "Superman Music",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 727243,
+      "resource_url": "https://api.discogs.com/labels/727243"
+    },
+    {
+      "name": "Superman Music",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 727243,
+      "resource_url": "https://api.discogs.com/labels/727243"
+    },
+    {
+      "name": "Sony Music Entertainment Inc.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 19795,
+      "resource_url": "https://api.discogs.com/labels/19795",
+      "thumbnail_url": "https://i.discogs.com/B2EDpke7ohm-VDeJ_cbEc4SqoDnHHlIGRuJ08zdYMuQ/rs:fit/g:sm/q:90/h:98/w:212/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE5Nzk1/LTE1MzA0NjY5Mzgt/ODc3Ni5qcGVn.jpeg"
+    },
+    {
+      "name": "Sony Music Entertainment Inc.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 19795,
+      "resource_url": "https://api.discogs.com/labels/19795",
+      "thumbnail_url": "https://i.discogs.com/B2EDpke7ohm-VDeJ_cbEc4SqoDnHHlIGRuJ08zdYMuQ/rs:fit/g:sm/q:90/h:98/w:212/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE5Nzk1/LTE1MzA0NjY5Mzgt/ODc3Ni5qcGVn.jpeg"
+    },
+    {
+      "name": "Sriracha Sauce",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 59669,
+      "resource_url": "https://api.discogs.com/labels/59669",
+      "thumbnail_url": "https://i.discogs.com/oKCMv9BY1ubOUkN7Bpni3kYxBiNs67h1Cw9_X9z3JsU/rs:fit/g:sm/q:90/h:327/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTU5NjY5/LTE3NzgwNzcyMTQt/NTU0NS5qcGVn.jpeg"
+    },
+    {
+      "name": "Sriracha Sauce",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 59669,
+      "resource_url": "https://api.discogs.com/labels/59669",
+      "thumbnail_url": "https://i.discogs.com/oKCMv9BY1ubOUkN7Bpni3kYxBiNs67h1Cw9_X9z3JsU/rs:fit/g:sm/q:90/h:327/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTU5NjY5/LTE3NzgwNzcyMTQt/NTU0NS5qcGVn.jpeg"
+    },
+    {
+      "name": "Epitaph Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 27485,
+      "resource_url": "https://api.discogs.com/labels/27485"
+    },
+    {
+      "name": "Epitaph Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 27485,
+      "resource_url": "https://api.discogs.com/labels/27485"
+    },
+    {
+      "name": "Wind-Up Entertainment, Inc.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 308795,
+      "resource_url": "https://api.discogs.com/labels/308795"
+    },
+    {
+      "name": "Wind-Up Entertainment, Inc.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 308795,
+      "resource_url": "https://api.discogs.com/labels/308795"
+    },
+    {
+      "name": "Virgin Records, Inc.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 373790,
+      "resource_url": "https://api.discogs.com/labels/373790"
+    },
+    {
+      "name": "Virgin Records, Inc.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 373790,
+      "resource_url": "https://api.discogs.com/labels/373790"
+    },
+    {
+      "name": "The Age Of Venus Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 36859,
+      "resource_url": "https://api.discogs.com/labels/36859",
+      "thumbnail_url": "https://i.discogs.com/UgIXtTVdGmVYrrBDKjBD21WSlTJKbVUWsAt9Dne-WKA/rs:fit/g:sm/q:90/h:600/w:519/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTM2ODU5/LTE2MDkxODk2OTUt/MjM1NS5wbmc.jpeg"
+    },
+    {
+      "name": "The Age Of Venus Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 36859,
+      "resource_url": "https://api.discogs.com/labels/36859",
+      "thumbnail_url": "https://i.discogs.com/UgIXtTVdGmVYrrBDKjBD21WSlTJKbVUWsAt9Dne-WKA/rs:fit/g:sm/q:90/h:600/w:519/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTM2ODU5/LTE2MDkxODk2OTUt/MjM1NS5wbmc.jpeg"
+    },
+    {
+      "name": "2.13.61 Records",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 61934,
+      "resource_url": "https://api.discogs.com/labels/61934",
+      "thumbnail_url": "https://i.discogs.com/F40i4Hg2TS4mHr28-reJ_4hOQp9RlMcez77rdKtPYlw/rs:fit/g:sm/q:90/h:422/w:579/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTYxOTM0/LTEyNTEyOTkyMjku/anBlZw.jpeg"
+    },
+    {
+      "name": "2.13.61 Records",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 61934,
+      "resource_url": "https://api.discogs.com/labels/61934",
+      "thumbnail_url": "https://i.discogs.com/F40i4Hg2TS4mHr28-reJ_4hOQp9RlMcez77rdKtPYlw/rs:fit/g:sm/q:90/h:422/w:579/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTYxOTM0/LTEyNTEyOTkyMjku/anBlZw.jpeg"
+    },
+    {
+      "name": "Rage",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 129164,
+      "resource_url": "https://api.discogs.com/labels/129164",
+      "thumbnail_url": "https://i.discogs.com/E8b8OzDR_0fHHTnYAT3GJaixfbm-wA3vWBIJSfNY2tk/rs:fit/g:sm/q:90/h:75/w:228/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTEyOTE2/NC0xNjgyNDQ5NTAz/LTkyNjIuanBlZw.jpeg"
+    },
+    {
+      "name": "Rage",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 129164,
+      "resource_url": "https://api.discogs.com/labels/129164",
+      "thumbnail_url": "https://i.discogs.com/E8b8OzDR_0fHHTnYAT3GJaixfbm-wA3vWBIJSfNY2tk/rs:fit/g:sm/q:90/h:75/w:228/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTEyOTE2/NC0xNjgyNDQ5NTAz/LTkyNjIuanBlZw.jpeg"
+    },
+    {
+      "name": "Kerci",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 479475,
+      "resource_url": "https://api.discogs.com/labels/479475"
+    },
+    {
+      "name": "Kerci",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 479475,
+      "resource_url": "https://api.discogs.com/labels/479475"
+    },
+    {
+      "name": "SNA",
+      "catno": "",
+      "entity_type": "16",
+      "entity_type_name": "Made By",
+      "id": 266585,
+      "resource_url": "https://api.discogs.com/labels/266585",
+      "thumbnail_url": "https://i.discogs.com/gJhkf31nfO4dJbSHbmwOW0Bn8zvsCTlLChKk_7MXT_Y/rs:fit/g:sm/q:90/h:189/w:424/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI2NjU4/NS0xMzg5ODc3MzQw/LTg3MTUuanBlZw.jpeg"
+    }
+  ],
+  "formats": [
+    {
+      "name": "CD",
+      "qty": "1",
+      "descriptions": [
+        "Compilation",
+        "Promo"
+      ]
+    }
+  ],
+  "data_quality": "Needs Vote",
+  "community": {
+    "have": 19,
+    "want": 17,
+    "rating": {
+      "count": 0,
+      "average": 0.0
+    },
+    "data_quality": "Needs Vote",
+    "status": "Accepted"
+  },
+  "format_quantity": 1,
+  "date_added": "2008-10-31T11:16:48-07:00",
+  "date_changed": "2020-12-28T03:32:22-08:00",
+  "num_for_sale": 1,
+  "lowest_price": 4.49,
+  "title": "Rage #2",
+  "country": "France",
+  "released": "2001",
+  "notes": "Issued in a cardboard sleeve.\n\nCompilation (p) + (c) 2001 Rage / Kerci\nMade by SNA \nMastering Digipro \nCD Promotionnel gratuit offert avec le numero 2 de Rage. \nNe peut être vendu séparément.\n",
+  "released_formatted": "2001",
+  "identifiers": [
+    {
+      "type": "Rights Society",
+      "value": "ASCAP"
+    },
+    {
+      "type": "Rights Society",
+      "value": "BMI"
+    },
+    {
+      "type": "Rights Society",
+      "value": "S.G.A.E."
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "[SNA logo] 1 / RAGE CD 0002 05110115 [SNA logo]"
+    },
+    {
+      "type": "Mastering SID Code",
+      "value": "ifpi L598"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "IFPI 1A18"
+    }
+  ],
+  "videos": [],
+  "genres": [
+    "Rock"
+  ],
+  "styles": [
+    "Alternative Rock",
+    "Hardcore",
+    "Punk",
+    "Heavy Metal"
+  ],
+  "tracklist": [
+    {
+      "position": "1",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Static-X",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 213304,
+          "resource_url": "https://api.discogs.com/artists/213304"
+        }
+      ],
+      "title": "Performance",
+      "extraartists": [
+        {
+          "name": "Ken Jay",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 545218,
+          "resource_url": "https://api.discogs.com/artists/545218"
+        },
+        {
+          "name": "Tony Campos",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 514478,
+          "resource_url": "https://api.discogs.com/artists/514478"
+        },
+        {
+          "name": "Wayne Static",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 206291,
+          "resource_url": "https://api.discogs.com/artists/206291"
+        }
+      ],
+      "duration": "4:01"
+    },
+    {
+      "position": "2",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Godsmack",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 251883,
+          "resource_url": "https://api.discogs.com/artists/251883"
+        }
+      ],
+      "title": "Sick Of Life",
+      "extraartists": [
+        {
+          "name": "Sully Erna",
+          "anv": "Sully",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 292861,
+          "resource_url": "https://api.discogs.com/artists/292861"
+        }
+      ],
+      "duration": "5:52"
+    },
+    {
+      "position": "3",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Backyard Babies",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 253963,
+          "resource_url": "https://api.discogs.com/artists/253963"
+        }
+      ],
+      "title": "Too Tough To Make Some Friends",
+      "extraartists": [
+        {
+          "name": "Backyard Babies",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 253963,
+          "resource_url": "https://api.discogs.com/artists/253963"
+        }
+      ],
+      "duration": "2:17"
+    },
+    {
+      "position": "4",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Melvins",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 87652,
+          "resource_url": "https://api.discogs.com/artists/87652"
+        }
+      ],
+      "title": "Interstellar Overdrive",
+      "extraartists": [
+        {
+          "name": "Pink Floyd",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 45467,
+          "resource_url": "https://api.discogs.com/artists/45467"
+        }
+      ],
+      "duration": "9:47"
+    },
+    {
+      "position": "5",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Spor (2)",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 1230690,
+          "resource_url": "https://api.discogs.com/artists/1230690"
+        }
+      ],
+      "title": "NPB",
+      "extraartists": [
+        {
+          "name": "Spor (2)",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1230690,
+          "resource_url": "https://api.discogs.com/artists/1230690"
+        }
+      ],
+      "duration": "4:17"
+    },
+    {
+      "position": "6",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Lift To Experience",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 56005,
+          "resource_url": "https://api.discogs.com/artists/56005"
+        }
+      ],
+      "title": "Falling From Cloud 9",
+      "extraartists": [
+        {
+          "name": "Lift To Experience",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 56005,
+          "resource_url": "https://api.discogs.com/artists/56005"
+        }
+      ],
+      "duration": "4:33"
+    },
+    {
+      "position": "7",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "The Peepshows",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 291240,
+          "resource_url": "https://api.discogs.com/artists/291240"
+        }
+      ],
+      "title": "Surrender My Love",
+      "extraartists": [
+        {
+          "name": "The Peepshows",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 291240,
+          "resource_url": "https://api.discogs.com/artists/291240"
+        }
+      ],
+      "duration": "3:14"
+    },
+    {
+      "position": "8",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "The Union Underground",
+          "anv": "Union Underground",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 255647,
+          "resource_url": "https://api.discogs.com/artists/255647"
+        }
+      ],
+      "title": "South Texas Deathride",
+      "extraartists": [
+        {
+          "name": "Bryan Scott",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1002983,
+          "resource_url": "https://api.discogs.com/artists/1002983"
+        },
+        {
+          "name": "Patrick Kennison",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1264825,
+          "resource_url": "https://api.discogs.com/artists/1264825"
+        }
+      ],
+      "duration": "3:24"
+    },
+    {
+      "position": "9",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Black Bomb A",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 472096,
+          "resource_url": "https://api.discogs.com/artists/472096"
+        }
+      ],
+      "title": "Human Circus",
+      "extraartists": [
+        {
+          "name": "Black Bomb A",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 472096,
+          "resource_url": "https://api.discogs.com/artists/472096"
+        }
+      ],
+      "duration": "3:34"
+    },
+    {
+      "position": "10",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Hot Water Music",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 137872,
+          "resource_url": "https://api.discogs.com/artists/137872"
+        }
+      ],
+      "title": "Paper Thin",
+      "extraartists": [
+        {
+          "name": "Chris Wollard",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 660618,
+          "resource_url": "https://api.discogs.com/artists/660618"
+        },
+        {
+          "name": "Chuck Ragan",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 660620,
+          "resource_url": "https://api.discogs.com/artists/660620"
+        },
+        {
+          "name": "George Rebelo",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 660621,
+          "resource_url": "https://api.discogs.com/artists/660621"
+        },
+        {
+          "name": "Jason Black",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 660619,
+          "resource_url": "https://api.discogs.com/artists/660619"
+        }
+      ],
+      "duration": "2:24"
+    },
+    {
+      "position": "11",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Boy Hits Car",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 372115,
+          "resource_url": "https://api.discogs.com/artists/372115"
+        }
+      ],
+      "title": "The Rebirth",
+      "extraartists": [
+        {
+          "name": "Boy Hits Car",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 372115,
+          "resource_url": "https://api.discogs.com/artists/372115"
+        }
+      ],
+      "duration": "4:02"
+    },
+    {
+      "position": "12",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Cortizone",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 1067549,
+          "resource_url": "https://api.discogs.com/artists/1067549"
+        }
+      ],
+      "title": "Stay Home",
+      "extraartists": [
+        {
+          "name": "Cortizone",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1067549,
+          "resource_url": "https://api.discogs.com/artists/1067549"
+        }
+      ],
+      "duration": "4:39"
+    },
+    {
+      "position": "13",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "The Bouncing Souls",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 253283,
+          "resource_url": "https://api.discogs.com/artists/253283"
+        }
+      ],
+      "title": "That Song",
+      "extraartists": [
+        {
+          "name": "The Bouncing Souls",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 253283,
+          "resource_url": "https://api.discogs.com/artists/253283"
+        }
+      ],
+      "duration": "2:03"
+    },
+    {
+      "position": "14",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Indication",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 1264826,
+          "resource_url": "https://api.discogs.com/artists/1264826"
+        }
+      ],
+      "title": "Expectations",
+      "extraartists": [
+        {
+          "name": "Indication",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1264826,
+          "resource_url": "https://api.discogs.com/artists/1264826"
+        },
+        {
+          "name": "Nor21man",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 1264824,
+          "resource_url": "https://api.discogs.com/artists/1264824"
+        }
+      ],
+      "duration": "2:10"
+    },
+    {
+      "position": "15",
+      "type_": "track",
+      "artists": [
+        {
+          "name": "Henry Rollins",
+          "anv": "",
+          "join": "",
+          "role": "",
+          "tracks": "",
+          "id": 18844,
+          "resource_url": "https://api.discogs.com/artists/18844"
+        }
+      ],
+      "title": "Future Parents",
+      "extraartists": [
+        {
+          "name": "Henry Rollins",
+          "anv": "",
+          "join": "",
+          "role": "Written-By",
+          "tracks": "",
+          "id": 18844,
+          "resource_url": "https://api.discogs.com/artists/18844"
+        }
+      ],
+      "duration": "6:37"
+    }
+  ],
+  "extraartists": [
+    {
+      "name": "Digipro",
+      "anv": "",
+      "join": "",
+      "role": "Mastered By",
+      "tracks": "",
+      "id": 982944,
+      "resource_url": "https://api.discogs.com/artists/982944"
+    }
+  ],
+  "images": [
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/-Pm7Z19GKPKKjjKoJbv_qVSNxzLSfuLpzz8p-i32SI4/rs:fit/g:sm/q:90/h:545/w:546/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk3/NC5qcGVn.jpeg",
+      "resource_url": "https://i.discogs.com/-Pm7Z19GKPKKjjKoJbv_qVSNxzLSfuLpzz8p-i32SI4/rs:fit/g:sm/q:90/h:545/w:546/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk3/NC5qcGVn.jpeg",
+      "uri150": "https://i.discogs.com/r8EJI44ZDepx9pk3KNvQUN3zY7yNtJJmmoQMWEdPp2I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk3/NC5qcGVn.jpeg",
+      "width": 546,
+      "height": 545
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/jNbQgPFtVdPEhrU_RvcblA0Z9-AX9EY04bcS7FOSRwo/rs:fit/g:sm/q:90/h:542/w:546/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/MS5qcGVn.jpeg",
+      "resource_url": "https://i.discogs.com/jNbQgPFtVdPEhrU_RvcblA0Z9-AX9EY04bcS7FOSRwo/rs:fit/g:sm/q:90/h:542/w:546/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/MS5qcGVn.jpeg",
+      "uri150": "https://i.discogs.com/27_1tHJpQvr9ID2dDupvLEm-goasb0E2ZSkFUK4Tj24/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/MS5qcGVn.jpeg",
+      "width": 546,
+      "height": 542
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/s2kwujnvx0o6WOO3tK6qz1Wd265kLbI-ZmhHfvnV6M4/rs:fit/g:sm/q:90/h:547/w:547/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/Ni5qcGVn.jpeg",
+      "resource_url": "https://i.discogs.com/s2kwujnvx0o6WOO3tK6qz1Wd265kLbI-ZmhHfvnV6M4/rs:fit/g:sm/q:90/h:547/w:547/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/Ni5qcGVn.jpeg",
+      "uri150": "https://i.discogs.com/Da6X7g3W5R7T-6PtOwp1U4QDmzTyoR1sdD7-tRHpCaw/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk4/Ni5qcGVn.jpeg",
+      "width": 547,
+      "height": 547
+    }
+  ],
+  "thumb": "https://i.discogs.com/r8EJI44ZDepx9pk3KNvQUN3zY7yNtJJmmoQMWEdPp2I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTYy/ODUtMTIyNTQ3Njk3/NC5qcGVn.jpeg",
+  "estimated_weight": 85,
+  "blocked_from_sale": false,
+  "is_offensive": false
+}

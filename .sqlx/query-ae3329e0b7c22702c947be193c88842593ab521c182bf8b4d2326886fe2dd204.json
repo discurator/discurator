@@ -1,0 +1,49 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO rips (medium_id, disc_id, origin, drive_vendor, read_offset, verdict,\n                             verification, log, engine, log_claim, files_as_ripped, holding_id)\n           VALUES ($1, $2, 'imported', $3, $4, $5, $6, $7, $8, $9, $10, $11)\n           RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Int4",
+        {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "Jsonb",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ae3329e0b7c22702c947be193c88842593ab521c182bf8b4d2326886fe2dd204"
+}

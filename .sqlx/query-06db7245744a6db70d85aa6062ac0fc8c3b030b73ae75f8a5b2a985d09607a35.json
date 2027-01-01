@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO holding_jobs (job_id, release_id, holding_id)\n         SELECT $2, h.release_id, h.id\n         FROM transfers t JOIN holdings h ON h.id = t.target_holding_id WHERE t.id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "06db7245744a6db70d85aa6062ac0fc8c3b030b73ae75f8a5b2a985d09607a35"
+}

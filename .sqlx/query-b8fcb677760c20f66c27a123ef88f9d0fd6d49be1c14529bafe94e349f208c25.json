@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries f\n             SET look_at = least(\n                 f.look_at,\n                 (SELECT min(w.next_try_at) FROM following_failures w\n                  WHERE w.media_library_id = f.media_library_id AND w.next_try_at > now()),\n                 CASE WHEN f.rests_until > now() THEN f.rests_until END,\n                 now() + $2::double precision * interval '1 second')\n             WHERE f.media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b8fcb677760c20f66c27a123ef88f9d0fd6d49be1c14529bafe94e349f208c25"
+}

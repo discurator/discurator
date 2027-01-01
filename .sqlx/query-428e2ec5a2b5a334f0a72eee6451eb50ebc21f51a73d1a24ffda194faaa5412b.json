@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.path, f.sha256 FROM library_files f\n         LEFT JOIN tracks t ON t.id = f.track_id\n         LEFT JOIN media m ON m.id = t.medium_id\n         WHERE f.holding_id = $1 AND f.kind = 'track' AND f.audio_format IS NOT NULL\n         ORDER BY m.position NULLS LAST, t.position NULLS LAST, f.path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "sha256"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "428e2ec5a2b5a334f0a72eee6451eb50ebc21f51a73d1a24ffda194faaa5412b"
+}

@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT f.removed_holding_id, t.media_library_id, t.folder,\n                  l.trash_retention_days AS \"days!\"\n           FROM removed_holding_files f JOIN trashed_files t ON t.id = f.trashed_file_id\n           JOIN media_libraries l ON l.id = t.media_library_id\n           WHERE f.removed_holding_id = ANY($1) AND l.trash_retention_days IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "removed_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "removed_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "days!",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "trash_retention_days"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "5a47e1b4d342eb5e41e3e5a28ad75af981805d3af7cf2cada4b619ff1e6c6fad"
+}

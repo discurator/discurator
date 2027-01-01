@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.id FROM transfer_files f JOIN transfers t ON t.id = f.transfer_id\n         WHERE f.id = ANY($1) AND f.state <> 'placed' AND t.state IN ('copying', 'failed')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "be6b81f11a67038bff18b54da32c3cff96278dd0297471df27f5914ad4280207"
+}

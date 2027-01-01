@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM library_files WHERE media_library_id = $1 AND holding_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "493202059aa96f1820d5ed80b2aba25a2667a28e6b5e4875655cc23908202b5d"
+}

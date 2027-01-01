@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id AS \"id!\" FROM releases r JOIN texts t ON t.id = r.title_id\n               WHERE t.original_folded % search_fold($1) OR t.original_folded = search_fold($1)\n               UNION\n               SELECT r.id FROM releases r JOIN text_variants v ON v.text_id = r.title_id\n               WHERE v.value_folded % search_fold($1) OR v.value_folded = search_fold($1)\n               LIMIT 50",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0d09eebfbb4e7f8640aa30d53f7a64ffc2af43f79ddf7a806847ccaa12931dfd"
+}

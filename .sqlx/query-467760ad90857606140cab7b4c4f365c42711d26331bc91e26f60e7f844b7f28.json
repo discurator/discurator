@@ -1,0 +1,97 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT media_library_id, state AS \"state: JobState\", kind AS \"kind: JobKind\"\n           FROM jobs WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "state: JobState",
+        "type_info": {
+          "Custom": {
+            "name": "job_state",
+            "kind": {
+              "Enum": [
+                "planned",
+                "queued",
+                "running",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind: JobKind",
+        "type_info": {
+          "Custom": {
+            "name": "job_kind",
+            "kind": {
+              "Enum": [
+                "manual",
+                "finish_rip",
+                "discard_rip",
+                "holding_cover",
+                "holding_verify",
+                "holding_loudness",
+                "holding_replay_gain",
+                "remove_holding",
+                "empty_trash",
+                "holding_retag",
+                "holding_rename",
+                "settle_cut_off",
+                "library_scan",
+                "holding_rip_check",
+                "bulk_survey",
+                "transfer_copy",
+                "transfer_upload",
+                "transfer_download",
+                "transfer_clear_spool",
+                "mirror_holding",
+                "mirror_removal",
+                "follow_dry_run",
+                "transfer_clear_parts"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "kind"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "467760ad90857606140cab7b4c4f365c42711d26331bc91e26f60e7f844b7f28"
+}

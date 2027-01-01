@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT disc_id FROM medium_disc_ids WHERE medium_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "disc_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "medium_disc_ids",
+            "name": "disc_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4d4d0af967b675d2292546640cd2ec438d42f8054d000e6a1b8b89a6c979c508"
+}

@@ -1,0 +1,278 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH found AS (\n            SELECT id, user_id, kind, name, last_used_at, api, mcp, read_only\n            FROM personal_tokens\n            WHERE token_hash = $1\n              -- A disabled User's are refused, and work again once they are enabled.\n              AND EXISTS (SELECT FROM users WHERE id = user_id AND disabled_at IS NULL)\n        ), used AS (\n            UPDATE personal_tokens SET last_used_at = now()\n            FROM found\n            WHERE personal_tokens.id = found.id\n              AND (found.last_used_at IS NULL\n                   OR found.last_used_at < now() - interval '1 minute')\n        )\n        SELECT found.id AS \"token_id!\", found.kind AS \"kind!: TokenKind\",\n               found.name AS \"token_name!\", found.api AS \"api!\", found.mcp AS \"mcp!\",\n               found.read_only AS \"read_only!\", users.id, users.name, users.username, users.email,\n               users.display_variants, users.list_views, users.accent, users.theme,\n               users.time_display, users.user_names, users.time_zone, users.format_locale,\n               users.time_locale,\n               users.page_size, users.is_admin\n        FROM found JOIN users ON users.id = found.user_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "token_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind!: TokenKind",
+        "type_info": {
+          "Custom": {
+            "name": "token_kind",
+            "kind": {
+              "Enum": [
+                "personal",
+                "device"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "token_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "api!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "api"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "mcp!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "mcp"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "read_only!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "read_only"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "display_variants",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "display_variants"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "list_views",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "list_views"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "accent",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "accent"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "theme",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "theme"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "time_display",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_display"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "user_names",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "user_names"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "time_zone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_zone"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "format_locale",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "format_locale"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "time_locale",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_locale"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "page_size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "page_size"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "is_admin",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "is_admin"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "9fe85f9ebbeb3aeaadf703343cce312ab6314c24813a0193249bb7b6113c3996"
+}

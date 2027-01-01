@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT c.id FROM copies c\n        WHERE c.release_id = $1 AND access_to_collection(c.collection_id, $2, $3) >= 'view'\n        ORDER BY c.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "38cafa0e0bcb698b0bb261afb459b5e3e19b4c53ef89372ffafac68cce4da24b"
+}

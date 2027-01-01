@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT audio_sha256 FROM library_files\n                     WHERE media_library_id = $1 AND path = $2 AND sha256 = $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "library_files",
+            "name": "audio_sha256"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "b903bfe89a813455c52d1edf464e6ed4ed438713562f7ea4f8f60be1201e232a"
+}

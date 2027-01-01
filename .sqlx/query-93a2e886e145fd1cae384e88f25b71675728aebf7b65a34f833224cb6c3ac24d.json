@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO library_files\n             (media_library_id, path, holding_id, kind, track_id, rip_id, size, sha256,\n              audio_sha256, audio_format, embedded_cover, tags_sha256)\n         SELECT $2, f.to_path, $3, f.kind, t.id, r.id, coalesce($4, f.size), f.sha256,\n                f.audio_sha256, f.audio_format, f.embedded_cover, f.tags_sha256\n         FROM transfer_files f\n         -- Either may have been deleted since.\n         LEFT JOIN tracks t ON t.id = f.track_id LEFT JOIN rips r ON r.id = f.rip_id\n         WHERE f.id = $1\n         ON CONFLICT (media_library_id, path) DO UPDATE SET\n             size = EXCLUDED.size, sha256 = EXCLUDED.sha256, audio_sha256 = EXCLUDED.audio_sha256,\n             audio_format = EXCLUDED.audio_format, embedded_cover = EXCLUDED.embedded_cover,\n             tags_sha256 = EXCLUDED.tags_sha256, writable = NULL, verification = NULL,\n             verified_at = NULL, verified_by = NULL, found_size = NULL, found_sha256 = NULL,\n             found_audio_sha256 = NULL, updated_at = now()\n         WHERE library_files.holding_id = EXCLUDED.holding_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "93a2e886e145fd1cae384e88f25b71675728aebf7b65a34f833224cb6c3ac24d"
+}

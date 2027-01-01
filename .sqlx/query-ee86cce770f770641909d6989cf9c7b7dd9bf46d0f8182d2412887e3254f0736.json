@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE link_searches SET state = 'finished', finished_at = now()\n        WHERE started_at = $1 AND state = 'running'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee86cce770f770641909d6989cf9c7b7dd9bf46d0f8182d2412887e3254f0736"
+}

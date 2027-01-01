@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT discogs_user_id, import_formats, import_folder_ids\n            FROM discogs_accounts WHERE collection_id = $1 FOR SHARE\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discogs_user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "discogs_user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "import_formats",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_formats"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "import_folder_ids",
+        "type_info": "Int8Array",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_folder_ids"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "bd3c14c96d3ef058b296e6955d7bc8e3afd4d7635bfab1ccb3d045c56cb18581"
+}

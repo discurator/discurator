@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET\n               stalled = stalled + $2,\n               rests_until = CASE WHEN $2 > 0 AND stalled + $2 >= 3\n                   THEN now() + least(interval '1 minute' * 5 ^ least(stalled + $2 - 3, 3),\n                                      interval '1 hour')\n                   ELSE rests_until END\n           WHERE media_library_id = $1\n           RETURNING coalesce(rests_until > now(), false) AS \"rests!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "rests!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b431f7f9bb246f47a739033765717c4911fd6534e74bf1cc808522e05cf3964e"
+}

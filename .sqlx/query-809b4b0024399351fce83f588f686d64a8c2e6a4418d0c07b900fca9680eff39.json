@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT candidates FROM suggested_links WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "candidates",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "candidates"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "809b4b0024399351fce83f588f686d64a8c2e6a4418d0c07b900fca9680eff39"
+}

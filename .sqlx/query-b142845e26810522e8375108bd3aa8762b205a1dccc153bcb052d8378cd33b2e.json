@@ -1,0 +1,99 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.state AS \"state: FollowDryRunState\", d.job_id, d.listing, d.files,\n                  coalesce(d.confirmed_by, d.created_by) AS user_id,\n                  $2 = ANY (a.features) AS \"able!\",\n                  (SELECT f.path FROM following_dry_run_files f WHERE f.media_library_id = $1\n                   ORDER BY f.position DESC LIMIT 1) AS after\n           FROM following_dry_runs d JOIN media_libraries l ON l.id = d.media_library_id\n           JOIN agents a ON a.id = l.agent_id\n           WHERE d.media_library_id = $1 AND d.state <> 'started' FOR UPDATE OF d",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: FollowDryRunState",
+        "type_info": {
+          "Custom": {
+            "name": "follow_dry_run_state",
+            "kind": {
+              "Enum": [
+                "reading",
+                "waiting",
+                "confirming",
+                "failed",
+                "started"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "listing",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "listing"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "files",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "files"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "able!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "after",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "b142845e26810522e8375108bd3aa8762b205a1dccc153bcb052d8378cd33b2e"
+}

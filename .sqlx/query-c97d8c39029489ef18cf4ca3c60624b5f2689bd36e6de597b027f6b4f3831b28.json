@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE suggested_merge_searches\n                SET state = 'failed', finished_at = now(), error = $2\n                WHERE started_at = $1 AND state = 'running'\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c97d8c39029489ef18cf4ca3c60624b5f2689bd36e6de597b027f6b4f3831b28"
+}

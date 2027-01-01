@@ -1,0 +1,4 @@
+# The user the Discurator agent runs as (discurator-agent.service), in the
+# cdrom group so that it can read the drives (/dev/srN) to rip them.
+u discurator-agent - "Discurator agent" /var/lib/discurator-agent -
+m discurator-agent cdrom

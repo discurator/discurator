@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holding_jobs SET verified_files = greatest(verified_files, $2),\n                                 intact_files = greatest(intact_files, $3)\n         WHERE job_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8622afc3ac2a35322ad4fd9a6631c5fb9ee07e1cf29c93c78c02c284a218c657"
+}

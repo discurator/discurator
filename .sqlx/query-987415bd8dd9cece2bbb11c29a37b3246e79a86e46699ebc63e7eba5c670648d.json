@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_copy_accept_items (collection_id, suggested_copy_id, position)\n        SELECT $1, t.id, $3 + t.n::integer\n        FROM unnest($2::bigint[]) WITH ORDINALITY AS t (id, n)\n        ON CONFLICT DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "987415bd8dd9cece2bbb11c29a37b3246e79a86e46699ebc63e7eba5c670648d"
+}

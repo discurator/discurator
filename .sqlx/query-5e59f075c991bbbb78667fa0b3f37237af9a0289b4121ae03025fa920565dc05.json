@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_media_library_id FROM following_libraries WHERE media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "source_media_library_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5e59f075c991bbbb78667fa0b3f37237af9a0289b4121ae03025fa920565dc05"
+}

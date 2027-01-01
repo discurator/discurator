@@ -1,0 +1,240 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, kind AS \"kind: PushKind\", collection_id, copy_id, username, instance_id,\n               reason AS \"reason: RemovalReason\", after_id, state AS \"state: PushState\",\n               problems AS \"problems: Json<Vec<Problem>>\", error, attempts, next_attempt_at,\n               created_at, updated_at, finished_at\n        FROM discogs_pushes WHERE id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: PushKind",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_kind",
+            "kind": {
+              "Enum": [
+                "update",
+                "remove"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "reason: RemovalReason",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_removal_reason",
+            "kind": {
+              "Enum": [
+                "deleted",
+                "moved"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "reason"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "after_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "after_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "state: PushState",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_state",
+            "kind": {
+              "Enum": [
+                "pending",
+                "running",
+                "done",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "problems: Json<Vec<Problem>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "problems"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "attempts",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "attempts"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "next_attempt_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "next_attempt_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "finished_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "fdad69a9f34fb2b3ec205390e310a2e502260dc73112e8ef4bc02b1666670ac7"
+}

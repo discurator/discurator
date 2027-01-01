@@ -1,0 +1,277 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.state AS \"state: LinkSearchState\", s.stopped_by AS \"stopped_by: StoppedBy\",\n               s.source AS \"source: Source\", s.search_again,\n               s.include_dismissed, s.user_id, u.name AS \"started_by?\",\n               u.username AS started_by_username, s.started_at,\n               s.finished_at, s.total, s.searched, s.failed, s.strong, s.good, s.weak,\n               s.nothing, s.error,\n               (SELECT count(*) FROM link_search_items i WHERE i.kind = 'release') AS \"releases!\",\n               (SELECT count(*) FROM link_search_items i WHERE i.kind = 'artist') AS \"artists!\"\n        FROM link_searches s LEFT JOIN users u ON u.id = s.user_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: LinkSearchState",
+        "type_info": {
+          "Custom": {
+            "name": "link_search_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "search_again",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "search_again"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "include_dismissed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "include_dismissed"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "started_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "started_by_username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "total",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "total"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "searched",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "searched"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "failed",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "failed"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "strong",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "strong"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "good",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "good"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "weak",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "weak"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "nothing",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "nothing"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "releases!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 19,
+        "name": "artists!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "f6f33a882b83273ccb32e7f941aa9d4efa57167eb9880ef3f00f42998b97bf0f"
+}

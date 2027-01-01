@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT min(operation) FROM job_results\n         WHERE job_id = $1 AND outcome->>'status' <> 'done'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "min",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "0c1b2f809a20f3b5973c7fcf400b9291d549f3909422ea28b05cb2efc941867d"
+}

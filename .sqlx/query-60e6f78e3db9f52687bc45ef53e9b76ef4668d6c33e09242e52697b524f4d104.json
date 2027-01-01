@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_oauth_requests",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "60e6f78e3db9f52687bc45ef53e9b76ef4668d6c33e09242e52697b524f4d104"
+}

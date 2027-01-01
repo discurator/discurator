@@ -1,0 +1,115 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.holding_id, r.release_id AS \"release_id!\", r.folder AS \"folder!\",\n                  r.number AS \"number!\", r.removal AS \"removal: RemovalAnswer\",\n                  g.release_title AS \"release_title?\",\n                  l.files AS \"files!\", l.bytes AS \"bytes!\"\n           FROM following_removals r\n           LEFT JOIN removed_holdings g ON g.id = r.removed_holding_id\n           CROSS JOIN LATERAL (\n               SELECT count(*) AS files, coalesce(sum(size), 0)::bigint AS bytes FROM (\n                   SELECT size FROM library_files WHERE holding_id = r.holding_id\n                   UNION ALL\n                   SELECT size FROM removed_holding_files\n                   WHERE removed_holding_id = r.removed_holding_id AND trashed_file_id IS NULL\n               ) f) l\n           WHERE r.media_library_id = $1\n             AND ($2::boolean IS NULL OR (r.removal IS NOT DISTINCT FROM 'keep') = $2)\n           ORDER BY lower(r.folder), r.holding_id, r.removed_holding_id\n           LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "folder!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "number!",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "removal: RemovalAnswer",
+        "type_info": {
+          "Custom": {
+            "name": "removal_answer",
+            "kind": {
+              "Enum": [
+                "remove",
+                "keep"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_removals",
+            "name": "removal"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "release_title?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holdings",
+            "name": "release_title"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "778aec82bbf2eb6994b8adf0a56584755bca380d72de901f58842e1feee59401"
+}

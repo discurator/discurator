@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO found_album_files (found_album_id, path, kind, size, sha256,\n                                              audio_sha256, audio_format, tags, audio, disc, track,\n                                              text)\n               SELECT $1, f.path, f.kind, f.size, f.sha256, f.audio_sha256, f.audio_format,\n                      coalesce(f.tags, '[]'), f.audio, f.disc, f.track, f.text\n               FROM jsonb_to_recordset($2) AS f(path text, kind library_file_kind, size bigint,\n                                                sha256 text, audio_sha256 text,\n                                                audio_format text, tags jsonb, audio jsonb,\n                                                disc integer, track integer, text text)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5544a6237c45e8d10f8d9abe5e610df0df5aafebf91561f012da4a2232a37e29"
+}

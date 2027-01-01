@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT path, size, sha256, audio_sha256, audio_format,\n                  tags AS \"tags: Json<Vec<VorbisComment>>\",\n                  audio AS \"audio: Json<AudioProperties>\", text\n           FROM scan_files WHERE scan_id = $1 ORDER BY path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "tags: Json<Vec<VorbisComment>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "tags"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "audio: Json<AudioProperties>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "audio"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "text",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scan_files",
+            "name": "text"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "a3bcfbaec123481872bf86b82ec2c209ae7e53194c973b01c930a4a8344b4bcd"
+}

@@ -1,0 +1,177 @@
+/* mdBook in the website's colours and fonts (colours.css), over its own
+   styles. It sets mdBook's variables where there is one, and names its parts
+   by class: their ids changed in 0.5. docs/agents/rewrite/docs-site.md says
+   how the look is made and checked. */
+
+/* mdBook's variables. html:root outranks its themes' own, and theme.js leaves
+   one dark and one light: Navy, its dark default, and Light. */
+html:root {
+  --content-max-width: 780px;
+  --menu-bar-height: 60px;
+  --mono-font: var(--d-mono);
+  --code-font-size: .875em;
+
+  --bg: var(--d-bg);
+  --fg: var(--d-fg);
+  --links: var(--d-ptext);
+  --icons: var(--d-mfg);
+  --icons-hover: var(--d-fg);
+  --scrollbar: var(--d-input);
+  --inline-code-color: var(--d-fg);
+  --sidebar-bg: var(--d-side);
+  --sidebar-fg: var(--d-fg);
+  --sidebar-non-existant: var(--d-mfg-tint);
+  --sidebar-active: var(--d-ptext);
+  --sidebar-spacer: var(--d-border);
+  --sidebar-header-border-color: var(--d-border);
+  --theme-popup-bg: var(--d-pop);
+  --theme-popup-border: var(--d-border);
+  --theme-hover: var(--d-secondary);
+  --quote-bg: var(--d-card);
+  --quote-border: var(--d-border);
+  --warning-border: var(--d-primary);
+  --table-border-color: var(--d-border);
+  --table-header-bg: var(--d-secondary);
+  --table-alternate-bg: transparent;
+  --searchbar-border-color: var(--d-input);
+  --searchbar-bg: var(--d-card);
+  --searchbar-fg: var(--d-fg);
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: var(--d-mfg);
+  --searchresults-border-color: var(--d-border);
+  --searchresults-li-bg: var(--d-secondary);
+  --search-mark-bg: var(--d-susbg);
+  --footnote-highlight: var(--d-primary);
+  --overlay-bg: rgba(0, 0, 0, .5);
+  --copy-button-filter: none;
+  --copy-button-filter-hover: none;
+  --blockquote-note-color: var(--d-ptext);
+  --blockquote-tip-color: var(--d-acc);
+  --blockquote-important-color: var(--d-ptext);
+  --blockquote-warning-color: var(--d-sus);
+  --blockquote-caution-color: var(--d-sus);
+}
+html.rust { --color-scheme: light; } /* the one theme that doesn't say */
+
+html { font-family: var(--d-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--d-primary); outline-offset: 2px; border-radius: 6px; }
+
+/* Text */
+.content main { line-height: 1.6; }
+.content p, .content ul, .content ol { line-height: 1.6; }
+.content li + li { margin-block-start: .3em; }
+.content h1, .content h2, .content h3, .content h4 { font-weight: 600; text-wrap: balance; }
+.content h1 { margin-block: .8em .6em; font-size: 4rem; line-height: 1.12; letter-spacing: -.02em; }
+.content h2 { margin-block: 2em .6em; font-size: 2.6rem; line-height: 1.2; letter-spacing: -.015em; }
+.content h3 { margin-block: 1.8em .5em; font-size: 2rem; line-height: 1.3; letter-spacing: -.01em; }
+.content h4 { font-size: 1.6rem; }
+.content strong { font-weight: 600; }
+.content a:hover { text-underline-offset: 3px; }
+.content img:not(.img-wrapper img) { box-sizing: border-box; height: auto; border: 1px solid var(--d-window); border-radius: 10px; }
+.content hr { border: 0; border-block-start: 1px solid var(--d-border); }
+
+/* Code: panels like the website's, dark in both themes, whichever of
+   highlight.js's own themes is on */
+:not(pre) > code.hljs, :not(pre) > code { padding: .15em .4em; border-radius: 5px; background: var(--d-secondary); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+a > code.hljs { color: var(--links); }
+pre { color-scheme: dark; margin-block: 1.4em; border: 1px solid var(--d-border); border-radius: 10px; background: var(--d-codebg); }
+html:is(.light, .rust) pre { background: #1c1a19; }
+pre > code, pre > code.hljs { padding: 1.6rem 2rem; border-radius: 10px; background: none; color: var(--d-codefg); line-height: 1.7; overflow-x: auto; }
+pre :is(.hljs-comment, .hljs-quote) { color: var(--d-codemfg); }
+pre :is(.hljs-attr, .hljs-attribute, .hljs-section, .hljs-name, .hljs-tag, .hljs-keyword, .hljs-selector-tag, .hljs-meta) { color: var(--d-ptext); }
+pre :is(.hljs-string, .hljs-symbol, .hljs-regexp, .hljs-link, .hljs-addition) { color: var(--d-acc); }
+pre :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-params, .hljs-deletion) { color: var(--d-sus); }
+pre :is(.hljs-built_in, .hljs-builtin-name, .hljs-title, .hljs-bullet, .hljs-subst) { color: inherit; }
+
+pre > .buttons { top: 7px; right: 7px; padding: 0; }
+pre > .buttons button { margin: 0 0 0 4px; border-color: var(--d-border); border-radius: 8px; color: var(--d-mfg); }
+pre > .buttons button:hover { border-color: var(--d-input); color: var(--d-fg); }
+/* mdBook's icon is a black picture, for a filter to colour */
+pre > .buttons button.clip-button::before { filter: invert(66%); }
+pre > .buttons button.clip-button:hover::before { filter: invert(95%); }
+pre:focus-within > .buttons { visibility: visible; opacity: 1; }
+.tooltiptext { font-family: var(--d-sans); color: var(--d-fg); background: var(--d-pop); border: 1px solid var(--d-border); }
+
+/* Tables */
+table { margin: 0; width: 100%; font-size: 1.5rem; }
+.table-wrapper { margin-block: 1.4em; border: 1px solid var(--d-border); border-radius: 10px; background: var(--d-card); }
+table thead th { padding: 9px 16px; font-weight: 600; text-align: start; }
+table thead tr { border: 0; }
+table td { padding: 9px 16px; border: 0; border-block-start: 1px solid var(--d-border); vertical-align: top; }
+
+blockquote { border: 1px solid var(--d-border); border-radius: 10px; }
+.blockquote-tag { border: 0; border-inline-start: 4px solid; border-radius: 0; }
+kbd { background: var(--d-card); }
+
+/* The bar at the top: the sidebar's button, the icon and the name, then the
+   rest at the end, as on the website */
+.menu-bar { align-items: center; flex-wrap: nowrap; padding-inline: 8px; }
+.menu-bar .left-buttons { display: contents; }
+.menu-bar .left-buttons > :first-child { order: -2; }
+.menu-title { order: -1; color: var(--d-fg); margin-inline-start: 6px; font-size: 1.8rem; font-weight: 600; letter-spacing: -.01em; text-align: start; }
+.menu-title::before { content: ""; display: inline-block; width: 26px; height: 26px; margin-inline-end: 10px; vertical-align: -7px; background: url("../mark.svg") center / contain no-repeat; }
+.menu-bar .right-buttons { display: flex; margin: 0; }
+.menu-bar .icon-button, .menu-bar .right-buttons a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; font-size: 1.6rem; }
+.menu-bar .icon-button, .menu-bar .fa-svg { padding: 0 !important; line-height: 1 !important; }
+.menu-bar :is(.icon-button, .right-buttons a):hover { background: var(--d-secondary); color: var(--d-fg); }
+.menu-bar :is(.icon-button, .right-buttons a):hover .fa-svg { color: inherit; }
+
+.theme-popup { left: auto; right: 12px; min-width: 130px; padding: 4px; border-radius: 10px; font-size: 1.4rem; }
+.theme-popup .theme { font-family: inherit; padding: 4px 12px 4px 26px; border-radius: 6px; }
+
+/* The sidebar */
+.sidebar { border-inline-end: 1px solid var(--d-border); font-size: 1.4rem; }
+.sidebar .sidebar-scrollbox { padding: 14px 12px 32px; }
+.chapter { margin: 0; }
+.chapter li.chapter-item { margin-block-start: 1px; line-height: 1.45; }
+.chapter-link-wrapper { border-radius: 8px; }
+.chapter li a { flex: 1; padding: 6px 10px; border-radius: 8px; }
+.chapter li a:hover { background: var(--d-secondary); color: var(--d-fg); }
+.chapter li a.active { background: var(--d-psub); color: var(--d-ptext); font-weight: 500; }
+.chapter li.part-title { margin: 20px 0 4px; padding: 0 10px; font-size: 1.2rem; font-weight: 600; line-height: 1.5; color: var(--d-mfg-tint); }
+.on-this-page { margin-inline-start: 14px; padding-inline-start: 6px; border-inline-start-width: 1px; font-size: 1.3rem; }
+.chapter li.header-item { margin-block-end: 0; line-height: 1.45; }
+.chapter li.header-item a { padding-block: 4px; color: var(--d-mfg-tint); }
+.chapter li.header-item a:is(:hover, .current-header) { color: var(--d-ptext); }
+@media (pointer: coarse) { .chapter li a, .chapter li.header-item a { padding-block: 9px; } }
+
+/* Search */
+.searchbar-outer { padding-block: 8px; }
+.searchbar-outer input[type="search"] { box-sizing: border-box; height: 44px; border-radius: 8px; font: 1.6rem var(--d-sans); }
+.searchbar-outer input[type="search"]::placeholder { color: var(--d-mfg); opacity: 1; }
+.searchbar-outer input[type="search"]:focus { border-color: var(--d-primary); outline: 1px solid var(--d-primary); outline-offset: 0; box-shadow: none; }
+.spinner-wrapper { background: transparent; }
+.searchresults-header { font-size: 1.4rem; font-weight: 500; }
+.searchresults-outer { border-block-end-style: solid; }
+.searchresults-outer ul { padding-inline-start: 0 !important; }
+.searchresults-outer ul li { padding: 8px 12px !important; border-radius: 8px !important; }
+.searchresults-outer ul li:hover { background: var(--d-card); }
+.searchresults-outer ul a { font-weight: 500; }
+.searchresults-outer ul span.teaser { margin-inline-start: 0 !important; font-size: 1.4rem !important; line-height: 1.5; color: var(--d-mfg-tint); }
+.searchresults-outer ul span.teaser em { font-weight: 600 !important; color: var(--d-fg); }
+mark { color: var(--d-sus); }
+mark.fade-out { color: inherit; }
+
+/* Previous and next */
+.nav-chapters, .mobile-nav-chapters { font-size: 1.8em; }
+.mobile-nav-chapters { padding-block: 8px; border: 1px solid var(--d-border); border-radius: 8px; background: var(--d-card); }
+.mobile-nav-chapters:hover { background: var(--d-secondary); }
+#mdbook-help-popup { border-radius: 12px; background: var(--d-pop); }
+
+@media (max-width: 620px) {
+  .content h1 { font-size: 3.2rem; }
+  .content h2 { font-size: 2.4rem; }
+  pre > code, pre > code.hljs { padding: 1.4rem 1.6rem; font-size: 1.3rem; }
+  .menu-bar { padding-inline: 2px; }
+}
+
+/* Paper: the light colours on white, whichever theme is on */
+@media print {
+  html:root { color-scheme: light; --d-bg: #fff; --d-card: #fff; --d-secondary: #f4f2ef; }
+  pre, html:is(.light, .rust) pre { color-scheme: light; background: #fff; }
+  pre > code, pre > code.hljs { color: var(--d-fg); }
+  pre :is(.hljs-comment, .hljs-quote) { color: var(--d-mfg); }
+  .content a:link, .content a:visited { color: var(--d-ptext); }
+  .content .header:link, .content .header:visited { color: var(--d-fg); }
+  .content img, tr { break-inside: avoid; }
+}

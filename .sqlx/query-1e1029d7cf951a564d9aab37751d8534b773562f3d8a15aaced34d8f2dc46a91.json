@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: TransferKind\", holding_id, target_holding_id, switched\n           FROM transfers WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: TransferKind",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_kind",
+            "kind": {
+              "Enum": [
+                "copy",
+                "move",
+                "rip",
+                "follow",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "target_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "switched",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "switched"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "1e1029d7cf951a564d9aab37751d8534b773562f3d8a15aaced34d8f2dc46a91"
+}

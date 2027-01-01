@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums SET suggestions = $2, lookup_failed = $4, matched_at = now(),\n                                     updated_at = now()\n             WHERE id = $1 AND files_digest = $3 AND matched_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2659c5585639501fa61af89fb25c4737aacf155f321f1b6dc20aef2515a83564"
+}

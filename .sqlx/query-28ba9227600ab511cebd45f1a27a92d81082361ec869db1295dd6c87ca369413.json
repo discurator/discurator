@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT collection_id, user_group_id, access AS \"access: Access\"\n               FROM collection_user_group_grants ORDER BY collection_id, user_group_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collection_user_group_grants",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "user_group_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collection_user_group_grants",
+            "name": "user_group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "access: Access",
+        "type_info": {
+          "Custom": {
+            "name": "collection_access",
+            "kind": {
+              "Enum": [
+                "hidden",
+                "view",
+                "edit"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "collection_user_group_grants",
+            "name": "access"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "28ba9227600ab511cebd45f1a27a92d81082361ec869db1295dd6c87ca369413"
+}

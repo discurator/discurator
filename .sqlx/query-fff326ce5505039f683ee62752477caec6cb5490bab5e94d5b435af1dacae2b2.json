@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET state = 'ripping', disc_id = $2, media_library_id = $3,\n             finish = $4, command_id = $5, started_by = $6, progress = NULL, rip_id = NULL,\n             message = NULL, log = NULL, stopped_by = NULL, updated_at = now()\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Jsonb",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fff326ce5505039f683ee62752477caec6cb5490bab5e94d5b435af1dacae2b2"
+}

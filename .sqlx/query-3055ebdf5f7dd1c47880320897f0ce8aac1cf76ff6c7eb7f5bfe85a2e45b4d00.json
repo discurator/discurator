@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    UPDATE suggested_copy_accept_items i\n                    SET outcome = 'accepted', copy_id = $3, release_id = $4,\n                        release_created = $5, done_at = now()\n                    FROM suggested_copy_accepts a\n                    WHERE i.collection_id = $1 AND i.suggested_copy_id = $2\n                        AND a.collection_id = i.collection_id AND a.started_at = $6\n                        AND a.state = 'running'\n                    ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Bool",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3055ebdf5f7dd1c47880320897f0ce8aac1cf76ff6c7eb7f5bfe85a2e45b4d00"
+}

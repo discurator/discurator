@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        (SELECT kind AS \"kind!: SuggestedLinkKind\", object_id AS \"id!\",\n                outcome AS \"outcome!: FillInOutcome\", reason\n         FROM fill_in_pull_items WHERE outcome = 'failed' ORDER BY position LIMIT $1)\n        UNION ALL\n        (SELECT kind, object_id, outcome, reason\n         FROM fill_in_pull_items WHERE outcome = 'skipped' ORDER BY position LIMIT $1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind!: SuggestedLinkKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "outcome!: FillInOutcome",
+        "type_info": {
+          "Custom": {
+            "name": "fill_in_outcome",
+            "kind": {
+              "Enum": [
+                "filled",
+                "unchanged",
+                "skipped",
+                "failed"
+              ]
+            }
+          }
+        },
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "reason",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "19d8981e1ef411fb5aa775c741a0902b8038185ad9b7d3d667deb31bf9a228da"
+}

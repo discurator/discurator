@@ -1,0 +1,348 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT b.id, b.media_library_id, b.action AS \"action: BulkAction\",\n                  b.target_media_library_id,\n                  b.left_behind AS \"left_behind: LeftBehindChoice\", b.state AS \"state: Stored\",\n                  b.stopped_by AS \"stopped_by: StoppedBy\",\n                  b.created_by, b.created_at, b.planned_at, b.executed_at, b.cancelled_at,\n                  count(i.position) AS \"holdings!\",\n                  count(*) FILTER (WHERE i.state = 'surveying') AS \"surveying!\",\n                  count(*) FILTER (WHERE i.state = 'planned') AS \"planned!\",\n                  count(*) FILTER (WHERE i.state = 'skipped') AS \"skipped!\",\n                  count(*) FILTER (WHERE i.state = 'refused') AS \"refused!\",\n                  count(*) FILTER (WHERE i.state = 'cancelled'\n                                   OR b.state = 'cancelled'\n                                      AND 'cancelled' IN (j.state::text, t.state::text))\n                      AS \"cancelled!\",\n                  count(*) FILTER (WHERE j.state IN ('planned', 'queued')) AS \"queued!\",\n                  count(*) FILTER (WHERE j.state = 'running'\n                                   OR t.state IN ('copying', 'removing')) AS \"running!\",\n                  count(*) FILTER (WHERE j.state = 'succeeded' OR t.state = 'succeeded')\n                      AS \"succeeded!\",\n                  count(*) FILTER (WHERE 'failed' IN (j.state::text, t.state::text)\n                                   OR b.state <> 'cancelled'\n                                      AND 'cancelled' IN (j.state::text, t.state::text))\n                      AS \"failed!\",\n                  coalesce(sum(jsonb_array_length(i.plan->'moves')), 0)::bigint AS \"moves!\",\n                  coalesce(sum((SELECT count(*) FROM jsonb_array_elements(i.plan->'left_behind') e\n                                WHERE e->>'fate' = 'left')), 0)::bigint AS \"left!\",\n                  coalesce(sum((SELECT count(*) FROM jsonb_array_elements(i.plan->'left_behind') e\n                                WHERE e->>'fate' = 'brought')), 0)::bigint AS \"brought!\",\n                  coalesce(sum((SELECT count(*) FROM jsonb_array_elements(i.plan->'left_behind') e\n                                WHERE e->>'fate' = 'trashed')), 0)::bigint AS \"trashed!\",\n                  count(*) FILTER (WHERE (i.plan->>'left_behind_truncated')::boolean)\n                      AS \"left_behind_truncated!\",\n                  coalesce(sum((i.plan->>'bytes')::bigint), 0)::bigint AS \"bytes!\",\n                  coalesce(array_agg(DISTINCT i.survey_job_id ORDER BY i.survey_job_id)\n                               FILTER (WHERE i.survey_job_id IS NOT NULL), '{}')\n                      AS \"survey_job_ids!\",\n                  count(*) OVER () AS \"total!\"\n           FROM bulk_jobs b\n           LEFT JOIN bulk_job_items i ON i.bulk_job_id = b.id\n           LEFT JOIN jobs j ON j.id = i.job_id\n           LEFT JOIN transfers t ON t.id = i.transfer_id\n           WHERE ($1::bigint IS NULL OR b.id = $1) AND ($2::bigint IS NULL OR b.media_library_id = $2)\n             AND ($7::bigint IS NULL\n                  OR EXISTS (SELECT 1 FROM media_libraries l\n                             WHERE l.id IN (b.media_library_id, b.target_media_library_id)\n                               AND l.agent_id = $7))\n             AND (cardinality($8::text[]) = 0\n                  OR CASE WHEN b.created_by IS NOT NULL THEN 'user'\n                          WHEN b.scheduled_for IS NOT NULL THEN 'schedule'\n                          ELSE 'server' END = ANY($8))\n             AND (NOT $10::boolean\n                  OR b.media_library_id = ANY($11::bigint[])\n                  OR b.target_media_library_id = ANY($11)\n                  OR b.id IN (SELECT about.bulk_job_id FROM bulk_job_items about\n                              WHERE about.holding_id = ANY($12::bigint[])\n                                 OR about.removed_holding_id = ANY($13::bigint[])\n                                 OR strpos(search_fold(about.folder), (SELECT search_fold($14))) > 0))\n           GROUP BY b.id\n           HAVING ($4::boolean IS NULL\n                   OR $4 = (b.state IN ('surveying', 'planned', 'executing')\n                            OR (b.state = 'executed'\n                                AND count(*) FILTER (WHERE j.state IN ('planned', 'queued', 'running')\n                                                     OR t.state IN ('copying', 'removing')) > 0)))\n              AND ($6::boolean IS NULL\n                   OR $6 = (b.state = 'executed'\n                            AND count(*) FILTER (WHERE j.state IN ('planned', 'queued', 'running')\n                                                 OR t.state IN ('copying', 'removing')) = 0\n                            AND count(*) FILTER (WHERE i.state = 'refused'\n                                                 OR j.state IN ('failed', 'cancelled')\n                                                 OR t.state IN ('failed', 'cancelled')) > 0))\n           ORDER BY CASE WHEN $9 THEN b.id ELSE -b.id END\n           LIMIT $3 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "action: BulkAction",
+        "type_info": {
+          "Custom": {
+            "name": "bulk_job_action",
+            "kind": {
+              "Enum": [
+                "rename",
+                "copy",
+                "move",
+                "fix_tags",
+                "replay_gain",
+                "verify",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "action"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "target_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "left_behind: LeftBehindChoice",
+        "type_info": {
+          "Custom": {
+            "name": "left_behind_choice",
+            "kind": {
+              "Enum": [
+                "leave",
+                "bring",
+                "trash"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "left_behind"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "state: Stored",
+        "type_info": {
+          "Custom": {
+            "name": "bulk_job_state",
+            "kind": {
+              "Enum": [
+                "surveying",
+                "planned",
+                "executing",
+                "executed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "created_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "created_by"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "planned_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "planned_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "executed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "executed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "cancelled_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "cancelled_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "holdings!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 13,
+        "name": "surveying!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 14,
+        "name": "planned!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 15,
+        "name": "skipped!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 16,
+        "name": "refused!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 17,
+        "name": "cancelled!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 18,
+        "name": "queued!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 19,
+        "name": "running!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 20,
+        "name": "succeeded!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 21,
+        "name": "failed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 22,
+        "name": "moves!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 23,
+        "name": "left!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 24,
+        "name": "brought!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 25,
+        "name": "trashed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 26,
+        "name": "left_behind_truncated!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 27,
+        "name": "bytes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 28,
+        "name": "survey_job_ids!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 29,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Bool",
+        "Int8",
+        "Bool",
+        "Int8",
+        "TextArray",
+        "Bool",
+        "Bool",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "ef25b2fb4f7f7cee4458d3e3c85354c94703c4b7be49ea36beb0282f1e5107a5"
+}

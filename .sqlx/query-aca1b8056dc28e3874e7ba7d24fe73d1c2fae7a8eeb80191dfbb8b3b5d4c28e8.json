@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT source_media_library_id, coalesce(total_files, 0) AS \"total_files!\"\n           FROM following_dry_runs WHERE media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "total_files!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "aca1b8056dc28e3874e7ba7d24fe73d1c2fae7a8eeb80191dfbb8b3b5d4c28e8"
+}

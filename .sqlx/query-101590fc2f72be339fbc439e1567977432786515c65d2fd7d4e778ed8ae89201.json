@@ -1,0 +1,146 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT personal_tokens.id, personal_tokens.kind AS \"kind: TokenKind\",\n               personal_tokens.name, personal_tokens.created_at,\n               personal_tokens.last_used_at, personal_tokens.api, personal_tokens.mcp,\n               personal_tokens.read_only, users.id AS user_id, users.name AS user_name\n        FROM personal_tokens JOIN users ON users.id = personal_tokens.user_id\n        WHERE $1::bigint IS NULL OR users.id = $1\n        ORDER BY users.id, personal_tokens.kind, lower(personal_tokens.name), personal_tokens.id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: TokenKind",
+        "type_info": {
+          "Custom": {
+            "name": "token_kind",
+            "kind": {
+              "Enum": [
+                "personal",
+                "device"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "last_used_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "last_used_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "api",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "api"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "mcp",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "mcp"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "read_only",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "read_only"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "user_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "101590fc2f72be339fbc439e1567977432786515c65d2fd7d4e778ed8ae89201"
+}

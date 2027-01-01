@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id FROM artists a JOIN texts t ON t.id = a.name_id\n                 WHERE t.original_folded = search_fold($1)\n                 ORDER BY a.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "bdc9246f2ad10835ac9f86379cfa7fd11d7c961f5d4b7dd48e7c662e086a4c76"
+}

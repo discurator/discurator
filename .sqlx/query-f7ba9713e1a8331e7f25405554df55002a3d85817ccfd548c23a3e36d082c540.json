@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE link_searches SET state = 'failed', finished_at = now(), error = $2\n                WHERE started_at = $1 AND state = 'running'\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f7ba9713e1a8331e7f25405554df55002a3d85817ccfd548c23a3e36d082c540"
+}

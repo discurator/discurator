@@ -1,0 +1,92 @@
+[Unit]
+Description=Discurator agent
+Documentation=https://discurator.org
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# The agent says when it is up, and keeps a status line for systemctl status.
+Type=notify
+ExecStart=/usr/bin/discurator-agent
+# The user comes from discurator-agent.sysusers, which also puts it in the
+# cdrom group, for reading /dev/srN once the agent rips.
+User=discurator-agent
+Group=discurator-agent
+SupplementaryGroups=cdrom
+Restart=on-failure
+RestartSec=10
+# A configuration error (exit status 78) stays an error until someone fixes
+# it, so don't restart after one: systemctl status shows what's wrong.
+RestartPreventExitStatus=78
+# /var/lib/discurator-agent, for the spool, and writable despite
+# ProtectSystem=strict below.
+StateDirectory=discurator-agent
+StateDirectoryMode=0750
+WorkingDirectory=%S/discurator-agent
+# What the agent writes into a Media library stays writable by the
+# directory's group, so the people who share the library can retag and edit
+# it: in a setgid directory, that is the library's group. Anywhere else it is
+# the agent's own group, which only the agent is in, so 0002 gives nobody
+# else anything.
+UMask=0002
+
+# Hardening. The whole file system is read-only to the agent except its state
+# directory, and home directories (/home, /root, /run/user) are hidden.
+# Media library roots (allowed_library_roots in
+# /etc/discurator-agent/config.toml) need write access too; add it with a
+# drop-in, `systemctl edit discurator-agent`:
+#
+#   [Service]
+#   ReadWritePaths=/srv/music
+#
+# The agent's user needs Unix permission there as well, usually through the
+# directory's group: `usermod -aG <group> discurator-agent` for a local
+# group, or SupplementaryGroups=<group> in the same drop-in for a group from
+# a directory service (FreeIPA, LDAP, AD), which can't hold a local user.
+#
+# A root under /home needs the home directories back, as an empty tmpfs with
+# only the root bound into it:
+#
+#   [Service]
+#   ProtectHome=tmpfs
+#   BindPaths=/home/alice/Music
+#
+# docs/agents/agent.md has the details.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Devices: only the pseudo-devices every service gets (/dev/null, /dev/zero,
+# /dev/urandom, ...) and the optical drives, /dev/srN (the sr driver's block
+# devices). The native engine opens them read-only (ADR 0019); `rw` stays
+# until eject and load are shown to work with `r` on a ripping machine
+# (#818). The cdrom group's permissions on
+# the nodes still apply. /dev/srN appearing later (a USB drive) works too,
+# since sr's device number is fixed, but only if sr was loaded when the agent
+# started: the package loads it at boot (modules-load.d).
+DevicePolicy=closed
+DeviceAllow=block-sr rw
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+# IP for the server; Unix sockets for sd_notify and name resolution, and
+# netlink, which name resolution uses to list the machine's addresses.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

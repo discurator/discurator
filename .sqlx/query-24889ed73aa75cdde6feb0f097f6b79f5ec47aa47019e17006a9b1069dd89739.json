@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(sum(f.size) FILTER (WHERE NOT t.idle), 0)::bigint AS \"used!\",\n                  coalesce(sum(f.size) FILTER (WHERE t.idle), 0)::bigint AS \"idle!\"\n           FROM transfer_files f\n           JOIN (SELECT t.id, t.state = 'failed' OR (t.kind = 'follow' AND (t.held OR NOT (\n                            t.source_agent_id = ANY($1) AND l.agent_id = ANY($1)))) AS idle\n                 FROM transfers t JOIN media_libraries l ON l.id = t.target_media_library_id\n                 WHERE t.relayed AND t.state IN ('copying', 'failed')) t ON t.id = f.transfer_id\n           WHERE f.state IN ('sending', 'sent', 'fetching')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "used!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "idle!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "24889ed73aa75cdde6feb0f097f6b79f5ec47aa47019e17006a9b1069dd89739"
+}

@@ -1,0 +1,68 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT field AS \"field: SyncField\", local, discogs FROM discogs_sync_bases\n        WHERE copy_id = $1 AND discogs_user_id = $2 AND instance_id = $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "field: SyncField",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_sync_bases",
+            "name": "field"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "local",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_sync_bases",
+            "name": "local"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "discogs",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "discogs_sync_bases",
+            "name": "discogs"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0c6b4cd5d25245536d52068c7af2b52bff708fa4bb8fcabdec49dcd39fca1934"
+}

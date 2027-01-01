@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT o.id AS \"id!\", o.folder AS \"folder!\" FROM (\n               SELECT id, folder FROM holdings\n               WHERE media_library_id = $1 AND lower(folder) = lower($2)\n               UNION ALL\n               SELECT id, folder FROM holdings\n               WHERE media_library_id = $1\n                 AND lower(folder) = ANY (ARRAY(SELECT lower(a) FROM unnest($3::text[]) a))\n               UNION ALL\n               SELECT id, folder FROM holdings\n               WHERE media_library_id = $1\n                 AND lower(folder) COLLATE \"C\" >= lower($2) || '/'\n                 AND lower(folder) COLLATE \"C\" < lower($2) || '0'\n           ) o\n           WHERE $4::bigint IS NULL OR o.id <> $4\n           ORDER BY o.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "folder!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "TextArray",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "4fbfa282c9e486b704a95d00b5e7d2aeff2592812347615e52479da889abbd4a"
+}

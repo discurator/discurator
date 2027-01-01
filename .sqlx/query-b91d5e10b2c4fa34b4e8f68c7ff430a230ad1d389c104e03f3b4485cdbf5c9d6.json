@@ -1,0 +1,136 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT t.id, t.medium_id, t.position, t.number, t.title_id AS \"title_id: TextId\",\n               t.artist_credit_id AS \"artist_credit_id: ArtistCreditId\", t.length_ms,\n               t.musicbrainz_recording_id, t.musicbrainz_track_id, t.isrcs\n        FROM tracks t JOIN media m ON m.id = t.medium_id\n        WHERE m.release_id = ANY ($1)\n        ORDER BY t.medium_id, t.position\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "position",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "number",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "title_id: TextId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "title_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "artist_credit_id: ArtistCreditId",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "artist_credit_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "length_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "length_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "musicbrainz_recording_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "musicbrainz_recording_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "musicbrainz_track_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "musicbrainz_track_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "isrcs",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "tracks",
+            "name": "isrcs"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "b91d5e10b2c4fa34b4e8f68c7ff430a230ad1d389c104e03f3b4485cdbf5c9d6"
+}

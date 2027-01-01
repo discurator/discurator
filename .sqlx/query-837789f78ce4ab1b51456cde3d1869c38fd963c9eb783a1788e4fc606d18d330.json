@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT d.sha256 AS \"sha256!\" FROM unnest($1::text[]) AS d (sha256)\n        WHERE NOT EXISTS (SELECT 1 FROM image_files f WHERE f.sha256 = d.sha256)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "sha256!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "837789f78ce4ab1b51456cde3d1869c38fd963c9eb783a1788e4fc606d18d330"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_dry_runs SET changed = 'source', confirmed_by = NULL\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bb67ae27ed568fbce0888d188fd28b3736a1b9ef17f23b6aac43e745d8e419da"
+}

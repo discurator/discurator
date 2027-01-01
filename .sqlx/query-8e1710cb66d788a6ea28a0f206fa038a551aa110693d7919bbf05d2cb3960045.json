@@ -1,0 +1,121 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT hj.holding_id, hj.rip_id, hj.release_id, j.media_library_id,\n                  j.kind AS \"kind: JobKind\",\n                  EXISTS (SELECT 1 FROM holdings h WHERE h.id = hj.holding_id) AS \"holding_exists!\",\n                  EXISTS (SELECT 1 FROM holdings h WHERE h.id = hj.holding_id AND h.tags_stale)\n                      AS \"tags_stale!\"\n           FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id WHERE hj.job_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "kind: JobKind",
+        "type_info": {
+          "Custom": {
+            "name": "job_kind",
+            "kind": {
+              "Enum": [
+                "manual",
+                "finish_rip",
+                "discard_rip",
+                "holding_cover",
+                "holding_verify",
+                "holding_loudness",
+                "holding_replay_gain",
+                "remove_holding",
+                "empty_trash",
+                "holding_retag",
+                "holding_rename",
+                "settle_cut_off",
+                "library_scan",
+                "holding_rip_check",
+                "bulk_survey",
+                "transfer_copy",
+                "transfer_upload",
+                "transfer_download",
+                "transfer_clear_spool",
+                "mirror_holding",
+                "mirror_removal",
+                "follow_dry_run",
+                "transfer_clear_parts"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "holding_exists!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "tags_stale!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "8e1710cb66d788a6ea28a0f206fa038a551aa110693d7919bbf05d2cb3960045"
+}

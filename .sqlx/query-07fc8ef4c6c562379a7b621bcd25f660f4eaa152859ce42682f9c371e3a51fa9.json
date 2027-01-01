@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET\n             max_mbit_per_second = CASE WHEN $2 THEN $3 ELSE max_mbit_per_second END,\n             copy_from = CASE WHEN $4 THEN $5 ELSE copy_from END,\n             copy_to = CASE WHEN $4 THEN $6 ELSE copy_to END\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool",
+        "Int4",
+        "Bool",
+        "Int2",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07fc8ef4c6c562379a7b621bcd25f660f4eaa152859ce42682f9c371e3a51fa9"
+}

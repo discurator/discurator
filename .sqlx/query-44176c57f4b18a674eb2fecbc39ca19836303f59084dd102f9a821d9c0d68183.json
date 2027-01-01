@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.to_path FROM transfer_files f\n             LEFT JOIN library_files l ON l.media_library_id = $2 AND l.path = f.to_path\n                                      AND l.holding_id = $3\n             WHERE f.transfer_id = $1 AND f.state <> 'placed'\n               AND NOT (l.sha256 = f.sha256\n                        AND CASE WHEN f.replaces_sha256 IS NULL THEN l.verification = 'missing'\n                                 ELSE l.found_sha256 = f.replaces_sha256 END) IS TRUE\n             ORDER BY f.position LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "to_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "to_path"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "44176c57f4b18a674eb2fecbc39ca19836303f59084dd102f9a821d9c0d68183"
+}

@@ -1,0 +1,187 @@
+# The public repository's CI, on GitHub Actions (ADR 0018, #786). It lives in
+# the private monorepo under public/github/discurator/ and is placed here by
+# the snapshot tool, so it never runs on the private CI. It runs the checks
+# the private CI's `rust`, `web` and `scripts` jobs run, in the same words, so
+# that a pull request here passes or fails as it would there.
+# scripts/tests/test_public_ci.py, in the monorepo, holds the two to that.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # rustfmt, clippy and the workspace's tests, the server's against
+  # PostgreSQL 18. The agent links only glibc, so it needs nothing from the
+  # distribution.
+  rust:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - name: The toolchain rust-toolchain.toml pins
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - name: rustfmt
+        run: cargo fmt --all --check
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # For the test that restores a backup (crates/server/tests/backup.rs):
+      # pg_dump and pg_restore of the service's version, which the runner's
+      # own aren't.
+      - name: PostgreSQL 18's client
+        run: |
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-18
+          echo /usr/lib/postgresql/18/bin >> "$GITHUB_PATH"
+      # Each test's database is made for it and dropped, and the server goes
+      # with the job, so PostgreSQL needn't wait for the disk. That waiting
+      # was most of the tests' time (#1049).
+      - name: No fsync for the tests' databases
+        run: psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET fsync = off" -c "SELECT pg_reload_conf()"
+      # As many tests at a time as the runner has CPUs, which is fewer than the
+      # profile's eight: with more, each takes too long and is stopped.
+      - name: Test threads
+        run: |
+          threads="$(nproc)"
+          [ "${threads}" -le 14 ] || threads=14
+          echo "${threads} tests at a time, of $(nproc) CPUs"
+          echo "NEXTEST_TEST_THREADS=${threads}" >> "$GITHUB_ENV"
+      - name: Tests
+        run: cargo nextest run --workspace --locked --profile ci
+      - name: Doctests
+        run: cargo test --workspace --locked --doc
+
+  # The web app: its generated API client is current, it builds, and its
+  # smoke test reaches a running debug server on a seeded database. A job for
+  # each width the smoke test runs at, since GitHub's machines have room for
+  # one or two of its tests at a time.
+  web:
+    name: web (${{ matrix.width }})
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [desktop, phone]
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      CI: "true"
+      DISCURATOR_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      DISCURATOR_DEV_SIGN_IN: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - name: The toolchain rust-toolchain.toml pins
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the server
+        run: cargo build -q -p discurator-server --locked
+      - name: Start the server
+        env:
+          DISCURATOR_DATA_DIR: ${{ runner.temp }}/discurator-data
+        run: |
+          mkdir -p "${DISCURATOR_DATA_DIR}"
+          # What two-factor needs: a new one for each run.
+          DISCURATOR_SECRET_KEY="$(head -c 32 /dev/urandom | base64)"
+          export DISCURATOR_SECRET_KEY
+          nohup target/debug/discurator-server > server.log 2>&1 &
+          for _ in $(seq 60); do
+            curl -fs http://127.0.0.1:8080/healthz && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+      - name: Seed the database
+        run: psql "$DISCURATOR_DATABASE_URL" -q -v ON_ERROR_STOP=1 -f crates/server/tests/fixtures/seed.sql
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci --no-audit --no-fund
+      - name: API client is up to date
+        working-directory: web
+        run: |
+          npm run generate
+          if [ -n "$(git status --porcelain -- src/client)" ]; then
+            git diff -- src/client
+            echo "web/src/client is stale. Regenerate and commit it: npm --prefix web run generate"
+            exit 1
+          fi
+      - name: Type-check and build
+        working-directory: web
+        run: |
+          npm run build
+          if ! git diff --exit-code -- src/routeTree.gen.ts; then
+            echo "web/src/routeTree.gen.ts is stale. Build and commit it."
+            exit 1
+          fi
+      - name: The smoke test's browser
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Smoke test
+        working-directory: web
+        run: npm run test:smoke -- --project ${{ matrix.width }}
+      - name: Server log
+        if: failure()
+        run: cat server.log || true
+
+  # The docs site builds, with its API reference (docs/build.sh).
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build the site
+        run: docs/build.sh "${{ runner.temp }}/site"
+
+  # The development scripts' tests.
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python3 -m pip install -r scripts/tests/requirements.txt
+      - name: Tests
+        run: python3 -m pytest scripts/tests

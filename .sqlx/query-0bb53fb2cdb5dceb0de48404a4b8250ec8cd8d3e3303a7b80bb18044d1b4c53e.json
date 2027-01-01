@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_files SET kept_path = $2 || '/' || to_path\n         WHERE transfer_id = $1 AND state = 'sent' AND keeps_replaced AND kept_path IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0bb53fb2cdb5dceb0de48404a4b8250ec8cd8d3e3303a7b80bb18044d1b4c53e"
+}

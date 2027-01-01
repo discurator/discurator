@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT f.mime_type FROM image_files f\n        WHERE f.sha256 = $1\n          AND (EXISTS (SELECT 1 FROM release_images i WHERE i.sha256 = f.sha256)\n               OR EXISTS (SELECT 1 FROM copy_images p JOIN copies c ON c.id = p.copy_id\n                          WHERE p.sha256 = f.sha256\n                            AND access_to_collection(c.collection_id, $2, $3) >= 'view'))\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mime_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "mime_type"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "541ec7973e66369bc7e130abf021a78b9ca1ab0c1413ecabcb07a79f11492045"
+}

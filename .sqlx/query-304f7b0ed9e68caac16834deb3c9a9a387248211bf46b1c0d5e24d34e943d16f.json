@@ -1,0 +1,194 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT f.state AS \"state: FillInState\", f.stopped_by AS \"stopped_by: StoppedBy\", f.fields AS \"fields: Json<Fields>\", f.user_id,\n               u.name AS \"started_by?\", u.username AS started_by_username, f.started_at, f.finished_at, f.error,\n               (SELECT c.id FROM change_sets c WHERE c.key = f.change_set_key) AS change_set_id,\n               (SELECT count(*) FROM fill_in_pull_items) AS \"total!\",\n               (SELECT count(*) FROM fill_in_pull_items WHERE outcome IS NOT NULL) AS \"done!\",\n               (SELECT count(*) FROM fill_in_pull_items WHERE outcome = 'filled') AS \"filled!\",\n               (SELECT count(*) FROM fill_in_pull_items WHERE outcome = 'unchanged')\n                   AS \"unchanged!\",\n               (SELECT count(*) FROM fill_in_pull_items WHERE outcome = 'skipped') AS \"skipped!\",\n               (SELECT count(*) FROM fill_in_pull_items WHERE outcome = 'failed') AS \"failed!\"\n        FROM fill_in_pulls f LEFT JOIN users u ON u.id = f.user_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state: FillInState",
+        "type_info": {
+          "Custom": {
+            "name": "fill_in_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "stopped_by: StoppedBy",
+        "type_info": {
+          "Custom": {
+            "name": "stopped_by",
+            "kind": {
+              "Enum": [
+                "user",
+                "server"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "stopped_by"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "fields: Json<Fields>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "fields"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "started_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "started_by_username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "finished_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "finished_at"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "error"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "change_set_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "done!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 12,
+        "name": "filled!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 13,
+        "name": "unchanged!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 14,
+        "name": "skipped!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 15,
+        "name": "failed!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "304f7b0ed9e68caac16834deb3c9a9a387248211bf46b1c0d5e24d34e943d16f"
+}

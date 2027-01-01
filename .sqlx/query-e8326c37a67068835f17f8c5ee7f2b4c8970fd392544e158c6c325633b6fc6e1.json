@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_dry_run_removals (media_library_id, holding_id, files, bytes)\n         SELECT $1, * FROM unnest($2::bigint[], $3::bigint[], $4::bigint[])",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8326c37a67068835f17f8c5ee7f2b4c8970fd392544e158c6c325633b6fc6e1"
+}

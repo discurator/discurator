@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM following_failures\n         WHERE media_library_id = $1 AND path = ANY($2) AND (in_the_way OR NOT $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "16f8861e6f45e97a1a6afaa378ec4a13c7f23b712fda5fbe45cbe01e4a53ecca"
+}

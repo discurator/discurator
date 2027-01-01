@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            DELETE FROM suggested_copies s\n            WHERE s.collection_id = $1\n                AND EXISTS (SELECT 1 FROM copies c\n                            WHERE c.discogs_instance_id = s.discogs_instance_id)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8e7b1dcdb69a8123d191c04dd33700e79e7c00e0e2576a567c22a38b63ffbf0"
+}

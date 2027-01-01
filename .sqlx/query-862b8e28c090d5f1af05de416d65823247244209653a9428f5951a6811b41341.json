@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE suggested_copy_accepts SET state = $3, error = $4, finished_at = now()\n        WHERE collection_id = $1 AND started_at = $2 AND state = 'running'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz",
+        {
+          "Custom": {
+            "name": "suggested_copy_accept_state",
+            "kind": {
+              "Enum": [
+                "running",
+                "finished",
+                "failed",
+                "interrupted"
+              ]
+            }
+          }
+        },
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "862b8e28c090d5f1af05de416d65823247244209653a9428f5951a6811b41341"
+}

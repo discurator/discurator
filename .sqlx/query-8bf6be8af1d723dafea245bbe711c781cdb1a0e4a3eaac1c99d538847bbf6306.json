@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH pairs AS (\n               SELECT s.id AS source_id, f.id AS own_id,\n                      (s.folder, s.number, s.release_id)\n                          IS DISTINCT FROM (f.folder, f.number, f.release_id) AS otherwise\n               FROM holdings s\n               LEFT JOIN holdings f ON f.source_holding_id = s.id AND f.media_library_id = $1\n               WHERE s.media_library_id = $2\n           ), theirs AS (\n               SELECT p.source_id, f.path, f.sha256\n               FROM pairs p JOIN library_files f ON f.holding_id = p.source_id\n               WHERE p.own_id IS NOT NULL\n           ), ours AS (\n               -- What a verify found there, if that is something else.\n               SELECT p.source_id, f.path,\n                      CASE WHEN f.verification = 'missing' THEN 'missing'\n                           ELSE coalesce(f.found_sha256, f.sha256) END\n               FROM pairs p JOIN library_files f ON f.holding_id = p.own_id\n           )\n           SELECT source_id AS \"source_id!\" FROM pairs WHERE otherwise\n           UNION\n           SELECT source_id FROM (SELECT * FROM theirs EXCEPT SELECT * FROM ours) missing\n           UNION\n           SELECT source_id FROM (SELECT * FROM ours EXCEPT SELECT * FROM theirs) extra",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8bf6be8af1d723dafea245bbe711c781cdb1a0e4a3eaac1c99d538847bbf6306"
+}

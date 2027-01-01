@@ -1,0 +1,89 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: TransferKind\", relayed, held, target_media_library_id,\n                  target_holding_id\n           FROM transfers WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: TransferKind",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_kind",
+            "kind": {
+              "Enum": [
+                "copy",
+                "move",
+                "rip",
+                "follow",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "relayed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "relayed"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "held",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "held"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "target_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_holding_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "712b877fb0e1bfbebfe6ca71b5d65db525fbef1e562f79b45056ab7b990945b9"
+}

@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO release_pull_related (release_id, field, snapshot_id)\n                SELECT $1, $2, snapshot_id FROM unnest($3::bigint[]) AS snapshot_id\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_field",
+            "kind": {
+              "Enum": [
+                "title",
+                "title_variants",
+                "artist_credit",
+                "date",
+                "label",
+                "catalogue_number",
+                "labels",
+                "barcode",
+                "country",
+                "genre",
+                "genres",
+                "release_type",
+                "packaging",
+                "comes_with",
+                "status",
+                "original_date",
+                "tracklist",
+                "formats",
+                "tracklist_variants",
+                "isrcs"
+              ]
+            }
+          }
+        },
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d978a8c71ca3157384ac72a4ad873866f2660694261ac7a6aa58cbd4c68a2e51"
+}

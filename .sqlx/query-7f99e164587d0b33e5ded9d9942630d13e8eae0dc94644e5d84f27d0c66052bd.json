@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_album_files f SET writable = s.writable\n         FROM found_albums a, scan_files s\n         WHERE a.id = f.found_album_id AND a.media_library_id = $2 AND a.state <> 'confirmed'\n           AND s.scan_id = $1 AND s.path = f.path\n           AND f.writable IS DISTINCT FROM s.writable",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7f99e164587d0b33e5ded9d9942630d13e8eae0dc94644e5d84f27d0c66052bd"
+}

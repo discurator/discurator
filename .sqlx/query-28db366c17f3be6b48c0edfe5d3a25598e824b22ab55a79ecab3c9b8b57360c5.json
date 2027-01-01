@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT a.id AS \"id!\",\n               (SELECT count(DISTINCT r.id) FROM releases r\n                JOIN artist_credit_entries e ON e.credit_id = r.artist_credit_id\n                WHERE e.artist_id = a.id) AS \"releases!\",\n               (SELECT count(DISTINCT t.id) FROM tracks t\n                JOIN artist_credit_entries e ON e.credit_id = t.artist_credit_id\n                WHERE e.artist_id = a.id) AS \"tracks!\"\n        FROM artists a WHERE a.id = ANY ($1)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "releases!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "tracks!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "28db366c17f3be6b48c0edfe5d3a25598e824b22ab55a79ecab3c9b8b57360c5"
+}

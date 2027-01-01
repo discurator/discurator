@@ -1,0 +1,87 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.rip_id, t.spool_name, t.report, r.medium_id,\n                  r.verdict AS \"verdict?: crate::rips::DbVerdict\"\n           FROM transfers t LEFT JOIN rips r ON r.id = t.rip_id WHERE t.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "spool_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "spool_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "report",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "report"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "verdict?: crate::rips::DbVerdict",
+        "type_info": {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "verdict"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "25c4fb358d6e908fc5c41eb667fbe6db871be2f3977885ab3c63d41235a804e9"
+}

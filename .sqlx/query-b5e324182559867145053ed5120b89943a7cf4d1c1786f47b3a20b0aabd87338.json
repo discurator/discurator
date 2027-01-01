@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT tags AS \"tags: Json<Vec<discurator_protocol::VorbisComment>>\",\n                  (audio ->> 'duration_ms')::bigint AS duration_ms\n           FROM found_album_files WHERE found_album_id = $1 AND kind = 'track'\n           ORDER BY disc NULLS FIRST, track NULLS LAST, path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tags: Json<Vec<discurator_protocol::VorbisComment>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "tags"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "duration_ms",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "b5e324182559867145053ed5120b89943a7cf4d1c1786f47b3a20b0aabd87338"
+}

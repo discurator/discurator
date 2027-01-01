@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO library_files\n                 (media_library_id, path, holding_id, kind, track_id, rip_id, size, sha256,\n                  audio_sha256, audio_format, embedded_cover, tags_sha256)\n             SELECT $3, $4, $5, f.kind, t.id, r.id, $6, $7, $8, $9, f.embedded_cover, f.tags_sha256\n             FROM following_job_files f\n             -- Either may have been deleted since.\n             LEFT JOIN tracks t ON t.id = f.track_id\n             LEFT JOIN rips r ON r.id = f.rip_id\n             WHERE f.job_id = $1 AND f.operation = $2 AND f.kind IS NOT NULL\n             ON CONFLICT (media_library_id, path) DO UPDATE SET\n                 holding_id = EXCLUDED.holding_id, kind = EXCLUDED.kind,\n                 track_id = EXCLUDED.track_id, rip_id = EXCLUDED.rip_id, size = EXCLUDED.size,\n                 sha256 = EXCLUDED.sha256, audio_sha256 = EXCLUDED.audio_sha256,\n                 audio_format = EXCLUDED.audio_format, embedded_cover = EXCLUDED.embedded_cover,\n                 tags_sha256 = EXCLUDED.tags_sha256, writable = NULL, verification = NULL,\n                 verified_at = NULL, verified_by = NULL, found_size = NULL, found_sha256 = NULL,\n                 found_audio_sha256 = NULL, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1e8339b57b939e2e0d19041439b4b180b496eb265e7a47c30008029d60b9e253"
+}

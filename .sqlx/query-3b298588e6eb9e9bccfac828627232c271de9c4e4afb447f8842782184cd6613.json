@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE server_settings AS new SET mcp_enabled = $1, mcp_raw_api = $2\n        FROM server_settings AS old\n        WHERE new.one AND old.one\n        RETURNING old.mcp_enabled, old.mcp_raw_api\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mcp_enabled",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "server_settings",
+            "name": "mcp_enabled"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "mcp_raw_api",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "server_settings",
+            "name": "mcp_raw_api"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "3b298588e6eb9e9bccfac828627232c271de9c4e4afb447f8842782184cd6613"
+}

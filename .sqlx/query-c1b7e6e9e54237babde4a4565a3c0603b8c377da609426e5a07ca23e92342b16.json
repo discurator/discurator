@@ -1,0 +1,57 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.packaging AS \"packaging: Packaging\", count(*) AS \"count!\"\n        FROM releases r\n        WHERE (NOT $2 OR EXISTS (\n            SELECT 1 FROM copies c WHERE c.release_id = r.id AND c.collection_id = ANY ($1)))\n        GROUP BY r.packaging\n        ORDER BY count(*) DESC, r.packaging\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "packaging: Packaging",
+        "type_info": {
+          "Custom": {
+            "name": "release_packaging",
+            "kind": {
+              "Enum": [
+                "jewel_case",
+                "slim_jewel_case",
+                "super_jewel_box",
+                "digipak",
+                "digifile",
+                "digibook",
+                "book",
+                "box",
+                "cardboard_sleeve",
+                "gatefold_cover",
+                "plastic_sleeve",
+                "other",
+                "none"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "packaging"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "c1b7e6e9e54237babde4a4565a3c0603b8c377da609426e5a07ca23e92342b16"
+}

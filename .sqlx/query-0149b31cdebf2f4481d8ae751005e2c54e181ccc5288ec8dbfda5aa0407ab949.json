@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM library_files f\n         USING following_libraries l, holdings h, holdings s\n         WHERE f.media_library_id = $1 AND f.verification <> 'intact'\n           AND f.verification = 'missing' AND l.media_library_id = f.media_library_id\n           AND h.id = f.holding_id AND s.id = h.source_holding_id\n           AND s.media_library_id = l.source_media_library_id\n           AND NOT EXISTS (SELECT 1 FROM library_files t\n                           WHERE t.holding_id = s.id AND t.path = f.path)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0149b31cdebf2f4481d8ae751005e2c54e181ccc5288ec8dbfda5aa0407ab949"
+}

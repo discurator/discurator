@@ -1,0 +1,110 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO releases (id, title_id, artist_credit_id, date,\n                              barcode, country, genres, notes, musicbrainz_id, discogs_id,\n                              release_type, musicbrainz_release_group_id,\n                              packaging, comes_with, status, original_date)\n        OVERRIDING SYSTEM VALUE\n        VALUES (coalesce($12, nextval(pg_get_serial_sequence('releases', 'id'))),\n                $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $13, $14, $15, $16)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "Text",
+        "Uuid",
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_type",
+            "kind": {
+              "Enum": [
+                "album",
+                "single",
+                "ep",
+                "compilation",
+                "live",
+                "soundtrack",
+                "other"
+              ]
+            }
+          }
+        },
+        "Uuid",
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_packaging",
+            "kind": {
+              "Enum": [
+                "jewel_case",
+                "slim_jewel_case",
+                "super_jewel_box",
+                "digipak",
+                "digifile",
+                "digibook",
+                "book",
+                "box",
+                "cardboard_sleeve",
+                "gatefold_cover",
+                "plastic_sleeve",
+                "other",
+                "none"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "release_part[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "release_part",
+                  "kind": {
+                    "Enum": [
+                      "obi",
+                      "slipcase"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "release_status",
+            "kind": {
+              "Enum": [
+                "official",
+                "promotion",
+                "bootleg",
+                "pseudo_release",
+                "withdrawn",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "470a8a2135653166906de4d2b8799bacadc43a505fcefb8057faeef666e8bf66"
+}

@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT coalesce(s.release_id, s.artist_id) AS \"id!\", s.source AS \"source: Source\"\n        FROM suggested_links s\n        LEFT JOIN releases r ON r.id = s.release_id\n        LEFT JOIN artists a ON a.id = s.artist_id\n        WHERE s.kind = $1 AND coalesce(s.release_id, s.artist_id) = ANY($2) AND NOT s.dismissed\n            AND CASE s.source WHEN 'musicbrainz' THEN coalesce(r.musicbrainz_id, a.musicbrainz_id) IS NULL\n                              ELSE coalesce(r.discogs_id, a.discogs_id) IS NULL END\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "source"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      false
+    ]
+  },
+  "hash": "d865bca8b3062c9d9bfb5df245aff12b881f8b083e1452a44bdaf828d0cc1025"
+}

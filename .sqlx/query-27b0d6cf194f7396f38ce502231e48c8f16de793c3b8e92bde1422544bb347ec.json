@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.discogs_release_id, r.id AS \"linked_release?\"\n        FROM suggested_copies s LEFT JOIN releases r ON r.discogs_id = s.discogs_release_id\n        WHERE s.id = $1 AND s.collection_id = $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discogs_release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_copies",
+            "name": "discogs_release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "linked_release?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "27b0d6cf194f7396f38ce502231e48c8f16de793c3b8e92bde1422544bb347ec"
+}

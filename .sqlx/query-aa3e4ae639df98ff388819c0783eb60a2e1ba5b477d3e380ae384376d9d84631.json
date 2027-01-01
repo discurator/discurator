@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO drives (agent_id, identity, device, vendor, model, serial, port,\n                                looked_up_offset)\n            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n            ON CONFLICT (agent_id, identity) DO UPDATE SET\n                device = excluded.device,\n                vendor = excluded.vendor,\n                model = excluded.model,\n                serial = excluded.serial,\n                port = excluded.port,\n                looked_up_offset = excluded.looked_up_offset,\n                present = true,\n                last_seen_at = now()\n            RETURNING id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "aa3e4ae639df98ff388819c0783eb60a2e1ba5b477d3e380ae384376d9d84631"
+}

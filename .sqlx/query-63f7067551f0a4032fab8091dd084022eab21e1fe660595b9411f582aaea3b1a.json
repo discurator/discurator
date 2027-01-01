@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_oauth_requests WHERE user_id = $1 OR created_at < now() - $2::interval",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Interval"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "63f7067551f0a4032fab8091dd084022eab21e1fe660595b9411f582aaea3b1a"
+}

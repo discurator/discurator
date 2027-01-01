@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id FROM transfers t\n         CROSS JOIN LATERAL (SELECT f.size FROM transfer_files f\n                             WHERE f.transfer_id = t.id AND f.state = 'pending'\n                             ORDER BY f.position LIMIT 1) next\n         CROSS JOIN (SELECT coalesce(sum(f.size), 0)::bigint AS used FROM transfer_files f\n                     JOIN transfers t ON t.id = f.transfer_id\n                     JOIN media_libraries l ON l.id = t.target_media_library_id\n                     WHERE t.relayed AND t.state = 'copying'\n                       AND f.state IN ('sending', 'sent', 'fetching')\n                       AND NOT (t.kind = 'follow' AND (t.held OR NOT (\n                           t.source_agent_id = ANY($3) AND l.agent_id = ANY($3))))) spool\n         WHERE t.id > $1 AND t.relayed AND t.state = 'copying' AND t.kind <> 'follow'\n           AND (spool.used = 0 OR next.size <= $2 - spool.used)\n           AND NOT EXISTS (SELECT 1 FROM transfer_files f\n                           WHERE f.transfer_id = t.id AND f.state = 'sending')\n         ORDER BY t.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d42987757e47cc17a54a83198a38aba1a353687b26f23f7fb2ac9a02fda7ea2d"
+}

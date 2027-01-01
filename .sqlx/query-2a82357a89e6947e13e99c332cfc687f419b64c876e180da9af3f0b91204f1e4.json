@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS (SELECT 1 FROM discogs_pushes\n                       WHERE copy_id = $1 AND kind = 'remove' AND reason = 'moved'\n                         AND state <> 'done') AS \"moving!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "moving!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "2a82357a89e6947e13e99c332cfc687f419b64c876e180da9af3f0b91204f1e4"
+}

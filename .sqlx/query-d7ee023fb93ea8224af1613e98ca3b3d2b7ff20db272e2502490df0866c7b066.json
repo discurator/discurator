@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO rips (disc_id, drive_id, drive_vendor, drive_model, read_offset, verdict,\n                          verification, log, medium_id, cd_text)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,\n                -- The disc's CD-TEXT, from the session ripping it (#820).\n                (SELECT s.cd_text FROM rip_sessions s\n                 WHERE s.drive_id = $2 AND s.disc_id = $1 AND s.state = 'ripping'\n                 ORDER BY s.id DESC LIMIT 1))\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Int4",
+        {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "Jsonb",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d7ee023fb93ea8224af1613e98ca3b3d2b7ff20db272e2502490df0866c7b066"
+}

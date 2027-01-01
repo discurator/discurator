@@ -1,0 +1,101 @@
+# Discurator: the server, which also serves the web app, and its
+# PostgreSQL. The docs site (docs/guide/) walks through setting it up.
+#
+# Settings come from .env beside this file: copy env.example to .env and fill
+# it in. The secrets are files in secrets/ beside it, which the containers
+# read as compose secrets (in /run/secrets/), so they never show in the
+# containers' environment or in `docker inspect`. compose refuses to start
+# while a required setting or secret file is missing.
+
+name: discurator
+
+services:
+  server:
+    # DISCURATOR_TAG in .env: a release such as 1.10.0, which stays put, or
+    # `dev`, which follows dev (docs/guide/server/install.md, Which image).
+    image: ghcr.io/discurator/discurator:${DISCURATOR_TAG:?set DISCURATOR_TAG in .env, to a release such as 1.10.0}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Your reverse proxy forwards to this. It must serve the server over
+      # HTTPS, since the session cookie is Secure, unless
+      # DISCURATOR_ALLOW_PLAIN_HTTP is on.
+      - "${DISCURATOR_BIND:-127.0.0.1:8080}:8080"
+    volumes:
+      # Release images and, optionally, drive-offsets.tsv. Back it up with
+      # the database.
+      - data:/data
+      # The host's time zone, which libraries' scheduled Scans and verifies
+      # run in (docs/guide/agent/libraries.md, Scheduled Scans and verifies). Without
+      # it, UTC.
+      - /etc/localtime:/etc/localtime:ro
+    secrets:
+      - postgres_password
+      - oidc_client_secret
+      - secret_key
+    environment:
+      # The URL has no password: the server puts the one from the file in.
+      DISCURATOR_DATABASE_URL: "postgres://discurator@postgres:5432/discurator"
+      DISCURATOR_DATABASE_PASSWORD_FILE: /run/secrets/postgres_password
+      DISCURATOR_ALLOW_PLAIN_HTTP: "${DISCURATOR_ALLOW_PLAIN_HTTP:-false}"
+      # Empty: wrong passwords aren't slowed down by address.
+      DISCURATOR_TRUSTED_PROXIES: "${DISCURATOR_TRUSTED_PROXIES:-}"
+      # Empty: on without an identity provider, and off with one.
+      DISCURATOR_PASSWORD_SIGN_IN: "${DISCURATOR_PASSWORD_SIGN_IN:-}"
+      # The identity provider, if there is one. Empty: none. The server
+      # refuses to start with only some of what it needs.
+      DISCURATOR_OIDC_ISSUER: "${DISCURATOR_OIDC_ISSUER:-}"
+      DISCURATOR_OIDC_CLIENT_ID: "${DISCURATOR_OIDC_CLIENT_ID:-}"
+      DISCURATOR_OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+      DISCURATOR_OIDC_REDIRECT_URL: "${DISCURATOR_OIDC_REDIRECT_URL:-}"
+      DISCURATOR_OIDC_REQUIRED_GROUP: "${DISCURATOR_OIDC_REQUIRED_GROUP:-}"
+      DISCURATOR_OIDC_GROUPS_CLAIM: "${DISCURATOR_OIDC_GROUPS_CLAIM:-groups}"
+      DISCURATOR_OIDC_ADMIN_GROUP: "${DISCURATOR_OIDC_ADMIN_GROUP:-}"
+      DISCURATOR_OIDC_DISPLAY_NAME: "${DISCURATOR_OIDC_DISPLAY_NAME:-}"
+      DISCURATOR_SECRET_KEY_FILE: /run/secrets/secret_key
+      DISCURATOR_MUSICBRAINZ_CONTACT: "${DISCURATOR_MUSICBRAINZ_CONTACT:?set DISCURATOR_MUSICBRAINZ_CONTACT in .env}"
+      DISCURATOR_DISCOGS_CONTACT: "${DISCURATOR_DISCOGS_CONTACT:?set DISCURATOR_DISCOGS_CONTACT in .env}"
+      DISCURATOR_DISCOGS_PUSH: "${DISCURATOR_DISCOGS_PUSH:-true}"
+      DISCURATOR_APPLE_MUSIC_COUNTRY: "${DISCURATOR_APPLE_MUSIC_COUNTRY:-us}"
+      DISCURATOR_TRANSFER_SPOOL_MIB: "${DISCURATOR_TRANSFER_SPOOL_MIB:-2048}"
+      # Empty: drive-offsets.tsv on the data volume, if it is there.
+      DISCURATOR_DRIVE_OFFSETS: "${DISCURATOR_DRIVE_OFFSETS:-}"
+      DISCURATOR_LOG_FORMAT: "${DISCURATOR_LOG_FORMAT:-text}"
+
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    secrets:
+      - postgres_password
+    environment:
+      POSTGRES_USER: discurator
+      POSTGRES_DB: discurator
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      # PostgreSQL 18's image keeps its data in a versioned directory under
+      # /var/lib/postgresql, so the volume goes there, not on .../data.
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=discurator", "--dbname=discurator"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+# Each is a file in secrets/, holding the one value. compose mounts the file
+# into the containers as it is, so it must be readable by their users (the
+# server runs as UID 10001, PostgreSQL as 999): keep the directory mode 0700
+# and the files 0644 (docs/guide/server/install.md, Settings and secrets).
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  # An empty file without an identity provider.
+  oidc_client_secret:
+    file: ./secrets/oidc_client_secret
+  secret_key:
+    file: ./secrets/secret_key
+
+volumes:
+  data:
+  postgres:

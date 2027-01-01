@@ -1,0 +1,14 @@
+# Keep the build context small and the web stage's npm ci authoritative
+# (host node_modules must never be COPY'd over the container's - platform-
+# specific binaries like esbuild differ).
+.git
+.venv
+.idea
+.claude
+__pycache__
+**/__pycache__
+web/node_modules
+web/dist
+web/test-results
+web/playwright-report
+target

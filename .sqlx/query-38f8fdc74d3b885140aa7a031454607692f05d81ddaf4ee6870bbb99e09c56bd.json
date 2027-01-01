@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT r.id, t.original AS title, mb.payload AS \"musicbrainz!\", dg.payload AS \"discogs!\"\n        FROM releases r\n        JOIN texts t ON t.id = r.title_id\n        JOIN LATERAL (SELECT s.payload FROM source_snapshots s\n                      WHERE s.release_id = r.id AND s.source = 'musicbrainz'\n                          AND s.external_id = r.musicbrainz_id::text\n                      ORDER BY s.fetched_at DESC, s.id DESC LIMIT 1) mb ON true\n        JOIN LATERAL (SELECT s.payload FROM source_snapshots s\n                      WHERE s.release_id = r.id AND s.source = 'discogs'\n                          AND s.external_id = r.discogs_id::text\n                      ORDER BY s.fetched_at DESC, s.id DESC LIMIT 1) dg ON true\n        WHERE r.musicbrainz_id IS NOT NULL AND r.discogs_id IS NOT NULL\n            AND (EXISTS (SELECT 1 FROM artist_credit_entries e\n                         WHERE e.credit_id = r.artist_credit_id AND e.artist_id = $1)\n                 OR EXISTS (SELECT 1 FROM media m JOIN tracks k ON k.medium_id = m.id\n                            JOIN artist_credit_entries e ON e.credit_id = k.artist_credit_id\n                            WHERE m.release_id = r.id AND e.artist_id = $1))\n        ORDER BY r.id\n        LIMIT $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "original"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "musicbrainz!",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "source_snapshots",
+            "name": "payload"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "discogs!",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "source_snapshots",
+            "name": "payload"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "38f8fdc74d3b885140aa7a031454607692f05d81ddaf4ee6870bbb99e09c56bd"
+}

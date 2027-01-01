@@ -1,0 +1,238 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT i.id, i.release_id, i.medium_id, i.kind AS \"kind: ImageKind\", i.position,\n               i.comment, i.source AS \"source: ImageSource\", i.source_id, i.source_url,\n               i.sha256, f.mime_type, f.width, f.height, f.byte_size, i.created_at,\n               i.updated_at\n        FROM release_images i\n        JOIN image_files f ON f.sha256 = i.sha256\n        LEFT JOIN media m ON m.id = i.medium_id\n        WHERE i.release_id = $1\n        ORDER BY m.position NULLS FIRST, i.position\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "kind: ImageKind",
+        "type_info": {
+          "Custom": {
+            "name": "image_kind",
+            "kind": {
+              "Enum": [
+                "front",
+                "back",
+                "cd",
+                "inlay",
+                "booklet",
+                "spine",
+                "obi",
+                "sleeve_front",
+                "sleeve_back",
+                "other"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "position",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "comment",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "comment"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "source: ImageSource",
+        "type_info": {
+          "Custom": {
+            "name": "image_source",
+            "kind": {
+              "Enum": [
+                "upload",
+                "cover_art_archive",
+                "discogs",
+                "apple_music"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "source_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "source_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "source_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "source_url"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "mime_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "mime_type"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "width",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "width"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "height",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "height"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "byte_size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "image_files",
+            "name": "byte_size"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3a89472596100c2dd7e623daeba417c2eac2f86cba01473299c8b40e6cc5a47d"
+}

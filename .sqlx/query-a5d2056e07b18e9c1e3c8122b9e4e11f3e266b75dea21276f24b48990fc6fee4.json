@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files f\n           SET verification = v.verification, verified_at = now(), verified_by = $3,\n               found_size = NULL, found_sha256 = NULL, found_audio_sha256 = NULL,\n               tags_sha256 = CASE WHEN v.verification = 'intact' THEN f.tags_sha256 END,\n               updated_at = now()\n           FROM unnest($1::bigint[], $2::file_verification[]) AS v(id, verification)\n           WHERE f.id = v.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "file_verification[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "file_verification",
+                  "kind": {
+                    "Enum": [
+                      "intact",
+                      "changed",
+                      "audio_changed",
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a5d2056e07b18e9c1e3c8122b9e4e11f3e266b75dea21276f24b48990fc6fee4"
+}

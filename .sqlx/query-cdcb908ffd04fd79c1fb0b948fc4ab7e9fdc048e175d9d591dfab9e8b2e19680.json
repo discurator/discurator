@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET state = 'failed', progress = NULL, updated_at = now(),\n                         message = 'The Agent stopped ripping it: it may have restarted.'\n                     WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cdcb908ffd04fd79c1fb0b948fc4ab7e9fdc048e175d9d591dfab9e8b2e19680"
+}

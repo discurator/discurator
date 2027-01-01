@@ -1,0 +1,186 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: TransferKind\", relayed, held, state AS \"state: TransferState\",\n                  source_agent_id, source_media_library_id, target_media_library_id,\n                  holding_id, target_holding_id, old_holding_id, switched, repairs\n           FROM transfers WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: TransferKind",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_kind",
+            "kind": {
+              "Enum": [
+                "copy",
+                "move",
+                "rip",
+                "follow",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "relayed",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "relayed"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "held",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "held"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "state: TransferState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_state",
+            "kind": {
+              "Enum": [
+                "copying",
+                "removing",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "source_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "target_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "target_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "target_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "old_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "old_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "switched",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "switched"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "repairs",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "repairs"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "255ec93e87ac97e4c8825f0705ba567840c291c93ecc16e3fde78fd2ed4e71e1"
+}

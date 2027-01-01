@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT previous FROM link_searches",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "previous",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "link_searches",
+            "name": "previous"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "c7edfe8a23e4101db171756c8e518deff91493fd884085f87ac4eb59b826c49a"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT j.id FROM jobs j\n         WHERE j.state IN ('planned', 'queued')\n           AND (j.id IN (SELECT job_id FROM bulk_job_items WHERE bulk_job_id = $1)\n                OR j.id IN (SELECT survey_job_id FROM bulk_job_items WHERE bulk_job_id = $1))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b2ddf6a52df3836ea8a9e33416b2af00d1da2335fe9d7a7680eb0fb8586c2ec6"
+}

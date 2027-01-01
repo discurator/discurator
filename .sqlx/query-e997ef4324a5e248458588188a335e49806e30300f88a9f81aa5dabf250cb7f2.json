@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM bulk_job_items\n                       WHERE bulk_job_id = $1 AND holding_id <> $2 AND state = 'planned'\n                         AND (lower(plan->>'new_folder') = lower($3)\n                              OR starts_with(lower($3), lower(plan->>'new_folder') || '/')\n                              OR starts_with(lower(plan->>'new_folder'), lower($3) || '/')))\n                       AS \"taken!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "taken!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e997ef4324a5e248458588188a335e49806e30300f88a9f81aa5dabf250cb7f2"
+}

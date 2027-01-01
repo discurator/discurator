@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO discogs_pushes (kind, collection_id, copy_id)\n        SELECT 'update', c.collection_id, c.id\n        FROM copies c JOIN releases r ON r.id = c.release_id\n        WHERE c.id = $1\n          -- A Digital Copy is never sent to Discogs (ADR 0009).\n          AND c.kind = 'physical'\n          AND EXISTS (SELECT 1 FROM discogs_accounts a WHERE a.collection_id = c.collection_id)\n          AND (c.discogs_instance_id IS NOT NULL OR r.discogs_id IS NOT NULL)\n        ON CONFLICT (copy_id) WHERE kind = 'update' DO UPDATE SET\n            collection_id = EXCLUDED.collection_id,\n            state = CASE WHEN discogs_pushes.state = 'running'\n                         THEN 'running'::discogs_push_state ELSE 'pending' END,\n            again = discogs_pushes.state = 'running',\n            attempts = CASE WHEN discogs_pushes.state = 'running'\n                            THEN discogs_pushes.attempts ELSE 0 END,\n            next_attempt_at = now(),\n            updated_at = now()\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f2ad1d99186dbbb57adf55e2e76ebd9e1f886b681adbfbc1039bb4c7bc22f07f"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_checks c SET holding_id = n.id\n         FROM holdings n JOIN holdings s ON s.id = n.source_holding_id\n         WHERE n.media_library_id = $1 AND s.media_library_id = $2 AND c.holding_id = s.id\n           AND (c.rip_id IS NOT NULL OR c.note IS NOT NULL)\n           AND EXISTS (SELECT 1 FROM library_files f JOIN tracks t ON t.id = f.track_id\n                       WHERE f.holding_id = n.id AND t.medium_id = c.medium_id\n                         AND f.rip_id IS NOT DISTINCT FROM coalesce(c.rip_id, f.rip_id))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "166ec344e129eafcd676f25f04ed0b94cfd06f97a5fd2386f130224f95efc0d3"
+}

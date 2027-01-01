@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO trashed_files (media_library_id, path, folder, size, job_id, trashed_at)\n         VALUES ($1, $2, $3, $4, $5, clock_timestamp())\n         ON CONFLICT (media_library_id, path)\n         DO UPDATE SET folder = $3, size = $4, job_id = $5, trashed_at = clock_timestamp()\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "554a6b1ae795aa51141aa311459cdcdc4c1932fe95a343afe73889c3d1b8ced6"
+}

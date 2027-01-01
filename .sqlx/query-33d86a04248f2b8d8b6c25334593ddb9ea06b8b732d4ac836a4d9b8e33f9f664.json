@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE suggested_merge_searches SET to_ask = $2 WHERE started_at = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "33d86a04248f2b8d8b6c25334593ddb9ea06b8b732d4ac836a4d9b8e33f9f664"
+}

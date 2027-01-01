@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE users SET admin_from_command_line = $2\n        FROM (\n            SELECT id, admin_from_command_line, admin_from_group\n            FROM users WHERE id = $1 FOR NO KEY UPDATE\n        ) AS before\n        WHERE users.id = before.id\n        RETURNING before.admin_from_command_line AS command_line,\n                  before.admin_from_group AS \"group\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "command_line",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "admin_from_command_line"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "group",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "admin_from_group"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "16fe4cb2dd77bab6237a3a7760026e26557eed42e3529db2dce54262d4097196"
+}

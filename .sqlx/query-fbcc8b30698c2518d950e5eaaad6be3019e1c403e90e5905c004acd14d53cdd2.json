@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT count(*) AS \"count!\" FROM unnest($1::bigint[]) AS item (instance_id)\n                WHERE NOT EXISTS (SELECT 1 FROM copies c\n                                  WHERE c.discogs_instance_id = item.instance_id)\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fbcc8b30698c2518d950e5eaaad6be3019e1c403e90e5905c004acd14d53cdd2"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE discogs_pushes\n        SET state = 'failed', error = $1, again = false, adding_since = NULL,\n            updated_at = now(), finished_at = now()\n        WHERE state IN ('pending', 'running')\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "16e871142a7af443ebad3991d1d28ae4ef23de758766ec5d174f75f6ad48cf81"
+}

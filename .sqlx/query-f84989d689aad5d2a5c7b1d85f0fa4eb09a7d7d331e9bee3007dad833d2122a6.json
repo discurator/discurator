@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM removed_holdings r\n         WHERE ($1::bigint IS NULL OR r.id = $1)\n           AND NOT EXISTS (SELECT 1 FROM removed_holding_files f WHERE f.removed_holding_id = r.id)\n           AND NOT EXISTS (SELECT 1 FROM following_jobs w JOIN jobs j ON j.id = w.job_id\n                           WHERE w.removed_holding_id = r.id\n                             AND (j.cut_off OR j.state IN ('planned', 'queued', 'running')))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f84989d689aad5d2a5c7b1d85f0fa4eb09a7d7d331e9bee3007dad833d2122a6"
+}

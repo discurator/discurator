@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT $2 OR NOT EXISTS (\n                      SELECT 1 FROM transfer_files f\n                      WHERE f.job_id = $1 AND f.id = (o.operation ->> 'transfer_file')::bigint)\n                  AS \"ended!\"\n           FROM (SELECT r.outcome, j.operations -> r.operation AS operation\n                 FROM job_results r JOIN jobs j ON j.id = r.job_id\n                 WHERE r.job_id = $1 ORDER BY r.operation DESC LIMIT 1) o\n           WHERE o.outcome ->> 'status' = 'failed'\n             AND o.operation ->> 'op' IN ('upload', 'download')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ended!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ccf905bccb6a67ac9ffb0405c99997a1ec6fb146325943119aa8b77ee849c0e7"
+}

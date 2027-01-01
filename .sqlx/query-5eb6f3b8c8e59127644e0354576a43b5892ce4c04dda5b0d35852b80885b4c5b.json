@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings SET removal = $2, updated_at = now() WHERE id = ANY($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        {
+          "Custom": {
+            "name": "removal_answer",
+            "kind": {
+              "Enum": [
+                "remove",
+                "keep"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5eb6f3b8c8e59127644e0354576a43b5892ce4c04dda5b0d35852b80885b4c5b"
+}

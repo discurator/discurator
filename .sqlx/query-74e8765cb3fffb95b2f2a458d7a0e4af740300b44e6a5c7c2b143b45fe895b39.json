@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE suggested_merge_searches\n        SET state = 'interrupted', finished_at = now(),\n            error = 'the server stopped while it ran: run it again'\n        WHERE state = 'running'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "74e8765cb3fffb95b2f2a458d7a0e4af740300b44e6a5c7c2b143b45fe895b39"
+}

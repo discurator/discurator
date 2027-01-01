@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM transfer_files f\n         WHERE f.transfer_id = $1 AND f.state IN ('pending', 'sent')\n           AND (NOT EXISTS (SELECT 1 FROM library_files s\n                            WHERE s.media_library_id = $2 AND s.path = f.to_path\n                              AND s.sha256 = f.sha256)\n                OR f.replaces_sha256 IS DISTINCT FROM (\n                    SELECT coalesce(o.found_sha256, o.sha256) FROM library_files o\n                    WHERE o.media_library_id = $3 AND o.path = f.to_path\n                      AND o.verification IS DISTINCT FROM 'missing'))\n         RETURNING f.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfer_files",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6dd6a0de476eb7b68e21f609e3070f53a117f984deab69b08f5f8ef795739ed4"
+}

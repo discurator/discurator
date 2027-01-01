@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT FROM collection_grants\n                          WHERE user_id = $1 AND collection_id <> ALL ($2)) AS \"missed!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "missed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9ccf608f624286aea3da1d815df8f8e3ff1b45fa05736d208309fe89e1635c68"
+}

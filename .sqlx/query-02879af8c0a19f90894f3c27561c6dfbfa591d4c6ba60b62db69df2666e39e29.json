@@ -1,0 +1,100 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT operation, holding_id, medium_id, disc_id, log, log_claim AS \"log_claim: Json<RipLog>\",\n                  file_ids\n           FROM rip_checks WHERE job_id = $1 AND rip_id IS NULL AND note IS NULL\n           ORDER BY operation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "operation",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "operation"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "disc_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "disc_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "log",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "log"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "log_claim: Json<RipLog>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "log_claim"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "file_ids",
+        "type_info": "Int8Array",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "file_ids"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "02879af8c0a19f90894f3c27561c6dfbfa591d4c6ba60b62db69df2666e39e29"
+}

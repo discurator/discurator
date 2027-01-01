@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT location_path, folder_name, dropped_at FROM discogs_folder_mappings_dropped\n         WHERE collection_id = $1 ORDER BY dropped_at DESC, id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "location_path",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings_dropped",
+            "name": "location_path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "folder_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings_dropped",
+            "name": "folder_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "dropped_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_folder_mappings_dropped",
+            "name": "dropped_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "ce77f0f1ed0744e41cab473ff35828ca262af2aa90f7f47b38182811f5080be1"
+}

@@ -1,0 +1,137 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.id, s.kind AS \"kind: SuggestedLinkKind\",\n               coalesce(s.release_id, s.artist_id) AS \"object_id!\", s.source AS \"source: Source\",\n               s.candidates, s.best, s.lookup_failed IS NOT NULL AS \"lookup_failed!\"\n        FROM suggested_links s\n        LEFT JOIN releases r ON r.id = s.release_id\n        LEFT JOIN artists a ON a.id = s.artist_id\n        CROSS JOIN LATERAL (\n            SELECT CASE $6::text\n                       WHEN 'found_at' THEN extract(epoch FROM s.found_at)\n                       WHEN 'dismissed_at' THEN extract(epoch FROM s.dismissed_at)\n                       WHEN 'candidates' THEN nullif(jsonb_array_length(s.candidates), 0)\n                       WHEN 'strength' THEN array_position('{weak,good,strong}', s.best)\n                   END AS number,\n                   CASE $6\n                       WHEN 'source' THEN s.source::text\n                       WHEN 'best_candidate' THEN lower(s.candidates -> 0 ->> 'title')\n                       WHEN 'name' THEN (\n                           SELECT lower(coalesce(\n                               (SELECT v.value FROM text_variants v\n                                WHERE v.text_id = t.id AND v.tag = ANY($8::text[])\n                                ORDER BY array_position($8, v.tag) LIMIT 1), t.original))\n                           FROM texts t WHERE t.id = coalesce(r.title_id, a.name_id))\n                   END AS words\n        ) key\n        WHERE ($1::suggested_link_kind IS NULL OR s.kind = $1)\n            AND ($2::metadata_source IS NULL OR s.source = $2)\n            AND s.dismissed = $3\n            AND CASE s.source WHEN 'musicbrainz' THEN coalesce(r.musicbrainz_id, a.musicbrainz_id) IS NULL\n                              ELSE coalesce(r.discogs_id, a.discogs_id) IS NULL END\n            AND ($4::text IS NULL\n                 OR s.release_id = ANY($5::bigint[])\n                 OR EXISTS (SELECT 1 FROM texts t WHERE t.id = a.name_id\n                                AND strpos(t.original_folded, search_fold($4)) > 0)\n                 OR EXISTS (SELECT 1 FROM text_variants v WHERE v.text_id = a.name_id\n                                AND strpos(v.value_folded, search_fold($4)) > 0)\n                 -- Folded together: folding is what costs, and it is by the call.\n                 OR strpos(search_fold((SELECT string_agg(c ->> 'title', E'\\n')\n                                        FROM jsonb_array_elements(s.candidates) c)),\n                           search_fold($4)) > 0)\n        ORDER BY key.number IS NULL,\n                 CASE WHEN $7 THEN -key.number ELSE key.number END,\n                 CASE WHEN NOT $7 THEN key.words END,\n                 CASE WHEN $7 THEN key.words END DESC NULLS LAST,\n                 s.found_at DESC, s.id DESC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: SuggestedLinkKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "object_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "source: Source",
+        "type_info": {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "candidates",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "candidates"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "best",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "best"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "lookup_failed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Text",
+        "Int8Array",
+        "Text",
+        "Bool",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "5fa12aa27877bf085b4f74e4fd95a80406deeadb31ccaaae7e693aa21035870f"
+}

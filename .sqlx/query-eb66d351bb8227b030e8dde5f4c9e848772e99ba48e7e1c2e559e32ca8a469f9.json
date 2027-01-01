@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_failures SET verify_job_id = $3\n             WHERE media_library_id = $1 AND holding_id = $2 AND refused AND verify_job_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eb66d351bb8227b030e8dde5f4c9e848772e99ba48e7e1c2e559e32ca8a469f9"
+}

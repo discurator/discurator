@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (SELECT c.name FROM collections c WHERE c.default_media_library_id = $1\n                   ORDER BY c.id LIMIT 1) AS collection,\n                  (SELECT s.id FROM scans s WHERE s.media_library_id = $1 AND s.state = 'running'\n                   LIMIT 1) AS scan,\n                  (SELECT t.id FROM transfers t\n                   WHERE $1 IN (t.source_media_library_id, t.target_media_library_id)\n                     AND t.state IN ('copying', 'removing') ORDER BY t.id LIMIT 1) AS transfer,\n                  (SELECT s.id FROM rip_sessions s\n                   WHERE s.media_library_id = $1 AND s.state = 'ripping' LIMIT 1) AS rip_session,\n                  (SELECT f.rip_id FROM library_files f\n                   WHERE f.media_library_id = $1 AND f.holding_id IS NULL\n                   ORDER BY f.rip_id LIMIT 1) AS staged_rip,\n                  (SELECT j.id FROM jobs j\n                   WHERE $1 IN (j.media_library_id, j.source_media_library_id)\n                     AND j.kind <> 'follow_dry_run'\n                     AND (j.state IN ('planned', 'queued', 'running')\n                          -- What it did isn't known yet.\n                          OR (j.cut_off AND j.kind <> 'library_scan'\n                              AND NOT EXISTS (\n                                  SELECT 1 FROM cut_off_checks c JOIN jobs k ON k.id = c.check_job_id\n                                  WHERE c.job_id = j.id AND k.state IN ('failed', 'cancelled')\n                                    AND NOT k.cut_off)))\n                   ORDER BY j.id LIMIT 1) AS job",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "collection",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "scan",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "transfer",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "rip_session",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "staged_rip",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "job",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "3a10b203353e88d696a698719eb6a7c3c8cd5eacbe674f38f9a05f205d6af0da"
+}

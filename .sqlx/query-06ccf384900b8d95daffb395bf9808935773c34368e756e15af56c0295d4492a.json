@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            (SELECT count(DISTINCT r.id) FROM releases r\n             JOIN artist_credit_entries e ON e.credit_id = r.artist_credit_id\n             WHERE e.artist_id = $1) AS \"releases!\",\n            (SELECT count(DISTINCT t.id) FROM tracks t\n             JOIN artist_credit_entries e ON e.credit_id = t.artist_credit_id\n             WHERE e.artist_id = $1) AS \"tracks!\",\n            ARRAY(\n                SELECT r.id FROM releases r\n                JOIN artist_credit_entries e ON e.credit_id = r.artist_credit_id\n                WHERE e.artist_id = $1\n                UNION\n                SELECT m.release_id FROM media m JOIN tracks t ON t.medium_id = m.id\n                JOIN artist_credit_entries e ON e.credit_id = t.artist_credit_id\n                WHERE e.artist_id = $1\n                ORDER BY 1\n            ) AS \"changed_releases!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "releases!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "tracks!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "changed_releases!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "06ccf384900b8d95daffb395bf9808935773c34368e756e15af56c0295d4492a"
+}

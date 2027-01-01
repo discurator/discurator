@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_files f SET state = 'pending', job_id = NULL\n         FROM transfers t\n         WHERE t.id = f.transfer_id AND t.state = 'cancelled'\n           AND f.state IN ('sending', 'sent', 'fetching')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "fec9322ddf329c0dcd36ef5a690cf8cdcdf43716ef92ee317bc061b98c64b80a"
+}

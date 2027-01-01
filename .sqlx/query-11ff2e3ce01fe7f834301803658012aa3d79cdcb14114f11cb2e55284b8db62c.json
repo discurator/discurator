@@ -1,0 +1,62 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT i.position, i.kind AS \"kind: SuggestedLinkKind\", i.object_id\n            FROM link_search_items i\n            WHERE NOT i.done AND EXISTS (SELECT 1 FROM link_searches s\n                                         WHERE s.started_at = $1 AND s.state = 'running')\n            ORDER BY i.position LIMIT 1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "position",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "link_search_items",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: SuggestedLinkKind",
+        "type_info": {
+          "Custom": {
+            "name": "suggested_link_kind",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "link_search_items",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "object_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "link_search_items",
+            "name": "object_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "11ff2e3ce01fe7f834301803658012aa3d79cdcb14114f11cb2e55284b8db62c"
+}

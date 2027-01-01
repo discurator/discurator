@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM discogs_oauth_requests\n         WHERE token = $1 AND user_id = $2 AND created_at >= now() - $3::interval\n         RETURNING secret",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "secret",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "discogs_oauth_requests",
+            "name": "secret"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Interval"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cb6f17d65cf4bae75450e57377a479e1f0d0754ce60873fff392f420643073b7"
+}

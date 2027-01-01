@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (c.holding_id, c.medium_id)\n                  c.holding_id AS \"holding_id!\", c.medium_id, c.job_id, c.rip_id, c.log_path,\n                  c.note, j.state IN ('planned', 'queued', 'running') AS \"pending!\",\n                  r.verdict AS \"verdict?: DbVerdict\",\n                  (r.files_as_ripped ->> 'all_match')::boolean AS files_as_ripped\n           FROM rip_checks c JOIN jobs j ON j.id = c.job_id\n           LEFT JOIN rips r ON r.id = c.rip_id\n           WHERE c.holding_id = ANY($1)\n           ORDER BY c.holding_id, c.medium_id, c.job_id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "job_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "rip_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "log_path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "log_path"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rip_checks",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "pending!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "verdict?: DbVerdict",
+        "type_info": {
+          "Custom": {
+            "name": "verdict",
+            "kind": {
+              "Enum": [
+                "accurate",
+                "secure",
+                "suspect"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "verdict"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "files_as_ripped",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null,
+      false,
+      null
+    ]
+  },
+  "hash": "9577689de6b41cea27a6f8b5066b2d130afb5c166a8c6aacd477c72e5e377627"
+}

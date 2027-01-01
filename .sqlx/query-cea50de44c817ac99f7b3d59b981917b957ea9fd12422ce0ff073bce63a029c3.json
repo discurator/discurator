@@ -1,0 +1,113 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.media_library_id, r.path, r.holding_id, h.release_id AS \"release_id?\",\n                  r.found AS \"found: FileVerification\", r.found_at, r.repaired_at\n           FROM unnest($1::bigint[]) l (id)\n           CROSS JOIN LATERAL (SELECT * FROM following_repairs\n                               WHERE media_library_id = l.id ORDER BY id DESC LIMIT $2) r\n           LEFT JOIN holdings h ON h.id = r.holding_id\n           ORDER BY r.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "found: FileVerification",
+        "type_info": {
+          "Custom": {
+            "name": "file_verification",
+            "kind": {
+              "Enum": [
+                "intact",
+                "changed",
+                "audio_changed",
+                "missing"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "found"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "found_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "found_at"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "repaired_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_repairs",
+            "name": "repaired_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "cea50de44c817ac99f7b3d59b981917b957ea9fd12422ce0ff073bce63a029c3"
+}

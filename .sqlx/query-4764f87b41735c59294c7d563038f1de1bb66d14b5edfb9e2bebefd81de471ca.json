@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE drives SET\n            name = CASE WHEN $2 THEN $3 ELSE name END,\n            offset_override = CASE WHEN $4 THEN $5 ELSE offset_override END,\n            read_speed = COALESCE($6, read_speed),\n            slow_below_percent = CASE WHEN $7 THEN $8 ELSE slow_below_percent END,\n            slow_below_times = CASE WHEN $9 THEN $10 ELSE slow_below_times END,\n            cache_setting = COALESCE($11, cache_setting),\n            cache_kib = CASE WHEN $11 IS NULL THEN cache_kib ELSE $12 END,\n            c2_setting = COALESCE($13, c2_setting)\n        WHERE id = $1\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drives",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool",
+        "Text",
+        "Bool",
+        "Int4",
+        "Text",
+        "Bool",
+        "Int2",
+        "Bool",
+        "Float8",
+        "Text",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4764f87b41735c59294c7d563038f1de1bb66d14b5edfb9e2bebefd81de471ca"
+}

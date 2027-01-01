@@ -1,0 +1,4 @@
+# What the scripts tests need (ci.yml's scripts job installs it):
+#   python3 -m pip install -r scripts/tests/requirements.txt
+#   python3 -m pytest scripts/tests
+pytest==9.2.0

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT j.id FROM jobs j\n           WHERE j.agent_id = $1 AND j.cut_off AND j.kind <> 'settle_cut_off'\n             AND NOT EXISTS (\n                 SELECT 1 FROM cut_off_checks c JOIN jobs k ON k.id = c.check_job_id\n                 WHERE c.job_id = j.id\n                   AND (k.state IN ('planned', 'queued', 'running')\n                        OR (k.state IN ('failed', 'cancelled') AND NOT k.cut_off)))\n           ORDER BY j.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "72bb9b523b05d49da0332ef211014ebfdee01d2331a8d9be47da3e39172ca62b"
+}

@@ -1,0 +1,127 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO personal_tokens (user_id, name, token_hash, api, mcp, read_only)\n        VALUES ($1, $2, $3, $4, $5, $6)\n        RETURNING id, kind AS \"kind: TokenKind\", name, created_at, last_used_at, api, mcp, read_only\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: TokenKind",
+        "type_info": {
+          "Custom": {
+            "name": "token_kind",
+            "kind": {
+              "Enum": [
+                "personal",
+                "device"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "last_used_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "last_used_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "api",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "api"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "mcp",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "mcp"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "read_only",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "personal_tokens",
+            "name": "read_only"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Bytea",
+        "Bool",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "999149017b4b77e066be1fa2ef6c8c0173956fbe13d44271c863387b968a9fcf"
+}

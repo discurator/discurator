@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# dpkg removes the configuration and the token file itself. The state
+# directory (the spool) is the unit's StateDirectory=, which dpkg doesn't
+# know of. Only this file system, in case something is mounted in it. The
+# user stays, as Debian does it: files in the libraries may be its.
+if [ "$1" = purge ]; then
+    rm -rf --one-file-system /var/lib/discurator-agent
+    # Left when an admin put more files there: dpkg keeps those.
+    rmdir --ignore-fail-on-non-empty /etc/discurator-agent 2>/dev/null || true
+fi

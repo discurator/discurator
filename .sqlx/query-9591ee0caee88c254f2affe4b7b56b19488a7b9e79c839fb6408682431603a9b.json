@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM suggested_copies WHERE collection_id = $1 AND listed_at < $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9591ee0caee88c254f2affe4b7b56b19488a7b9e79c839fb6408682431603a9b"
+}

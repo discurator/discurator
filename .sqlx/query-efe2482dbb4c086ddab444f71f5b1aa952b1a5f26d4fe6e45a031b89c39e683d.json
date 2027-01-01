@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE library_files\n         SET holding_id = CASE WHEN holding_id = $1 THEN $2 ELSE $1 END, updated_at = now()\n         WHERE holding_id IN ($1, $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "efe2482dbb4c086ddab444f71f5b1aa952b1a5f26d4fe6e45a031b89c39e683d"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE discogs_accounts SET token = ''::bytea WHERE token <> ''::bytea",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2c7112201eee0522a1837fe9ef6d43a9ca3c86b850ff91ab99f80fe4008e3cf0"
+}

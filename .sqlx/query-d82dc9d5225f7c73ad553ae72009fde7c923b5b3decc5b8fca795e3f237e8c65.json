@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT hj.holding_id AS \"holding_id!\", hj.job_id\n           FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n           WHERE hj.holding_id = ANY($1) AND j.state IN ('planned', 'queued', 'running')\n           ORDER BY hj.job_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "holding_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "job_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holding_jobs",
+            "name": "job_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "d82dc9d5225f7c73ad553ae72009fde7c923b5b3decc5b8fca795e3f237e8c65"
+}

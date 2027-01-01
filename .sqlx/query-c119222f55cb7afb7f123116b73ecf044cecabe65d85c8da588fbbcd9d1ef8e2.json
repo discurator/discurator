@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT import_formats, import_folder_ids, import_filter_revision\n            FROM discogs_accounts WHERE collection_id = $1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "import_formats",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_formats"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "import_folder_ids",
+        "type_info": "Int8Array",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_folder_ids"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "import_filter_revision",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_accounts",
+            "name": "import_filter_revision"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c119222f55cb7afb7f123116b73ecf044cecabe65d85c8da588fbbcd9d1ef8e2"
+}

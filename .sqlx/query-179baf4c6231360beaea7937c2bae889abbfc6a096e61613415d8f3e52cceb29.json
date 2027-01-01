@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE suggested_merges m\n        SET dismissed_at = NULL, artist_revision = a.revision, other_revision = o.revision\n        FROM artists a, artists o\n        WHERE m.id = $1 AND m.dismissed_at IS NOT NULL\n          AND a.id = m.artist_id AND o.id = m.other_id\n          AND (a.musicbrainz_id <> o.musicbrainz_id) IS NOT TRUE\n          AND (a.discogs_id <> o.discogs_id) IS NOT TRUE\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "179baf4c6231360beaea7937c2bae889abbfc6a096e61613415d8f3e52cceb29"
+}

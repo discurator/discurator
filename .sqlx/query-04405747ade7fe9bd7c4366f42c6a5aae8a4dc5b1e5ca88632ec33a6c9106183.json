@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_files SET state = 'sent' WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "04405747ade7fe9bd7c4366f42c6a5aae8a4dc5b1e5ca88632ec33a6c9106183"
+}

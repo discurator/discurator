@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET issuer = NULL, subject = NULL, admin_from_group = false,\n                          provider_groups = '{}'\n         WHERE id = $1\n         RETURNING is_admin",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "is_admin",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "is_admin"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "df41198d601cef662672cb6c8d3ff708c7ffbe2b5af8dec070b101dfcb340ee1"
+}

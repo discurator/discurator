@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE discs\n            SET matrix = CASE WHEN $3 THEN $4 ELSE matrix END,\n                mastering_sid = CASE WHEN $5 THEN $6 ELSE mastering_sid END,\n                mould_sid = CASE WHEN $7 THEN $8 ELSE mould_sid END\n            WHERE copy_id = $1 AND medium_id = $2\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c79b2bbdd30f538da429dd42ec15d7bdb122452f61ed3f1506e319f362522d7d"
+}

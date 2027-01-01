@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM holdings h\n         WHERE h.id = $1\n           AND NOT EXISTS (SELECT 1 FROM library_files f WHERE f.holding_id = h.id)\n           AND NOT EXISTS (SELECT 1 FROM transfers t\n                           WHERE t.target_holding_id = h.id\n                             AND (t.kind = 'follow' AND t.state = 'copying'\n                                  OR t.kind = 'restore' AND t.state IN ('copying', 'failed')))\n           AND NOT EXISTS (SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                           WHERE hj.holding_id = h.id\n                             AND j.state IN ('planned', 'queued', 'running'))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "58ead182f7a7823bfa03cfc2a7dd7c8678645683942250917ddf9e62066a5571"
+}

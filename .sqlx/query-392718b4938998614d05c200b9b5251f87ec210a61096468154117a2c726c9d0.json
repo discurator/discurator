@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT candidates, lookup_failed FROM suggested_links\n            WHERE artist_id = $1 AND source = $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "candidates",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "candidates"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "lookup_failed",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suggested_links",
+            "name": "lookup_failed"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "392718b4938998614d05c200b9b5251f87ec210a61096468154117a2c726c9d0"
+}

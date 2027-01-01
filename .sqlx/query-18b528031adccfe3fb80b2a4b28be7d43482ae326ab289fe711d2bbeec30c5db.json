@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE agents SET features = $2 WHERE id = $1 AND features IS DISTINCT FROM $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "18b528031adccfe3fb80b2a4b28be7d43482ae326ab289fe711d2bbeec30c5db"
+}

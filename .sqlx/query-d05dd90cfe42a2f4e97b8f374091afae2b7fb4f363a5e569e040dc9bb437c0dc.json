@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE copies SET discogs_instance_id = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d05dd90cfe42a2f4e97b8f374091afae2b7fb4f363a5e569e040dc9bb437c0dc"
+}

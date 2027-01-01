@@ -1,0 +1,47 @@
+{
+  "name": "discurator-web",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "compress": "node compress-dist.ts",
+    "preview": "vite preview",
+    "generate": "openapi-ts",
+    "test:smoke": "playwright test",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.8",
+    "@tanstack/react-router": "1.172.1",
+    "barcode-detector": "3.2.6",
+    "kumimono": "file:vendor/kumimono-0.11.0.tgz",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zxing-wasm": "3.1.9"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@playwright/test": "1.66.1",
+    "@tanstack/router-plugin": "1.170.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6"
+  },
+  "overrides": {
+    "@hey-api/shared": {
+      "cross-spawn": "7.1.2",
+      "semver": "7.8.6"
+    },
+    "@hey-api/json-schema-ref-parser": {
+      "js-yaml": "4.3.3"
+    }
+  }
+}

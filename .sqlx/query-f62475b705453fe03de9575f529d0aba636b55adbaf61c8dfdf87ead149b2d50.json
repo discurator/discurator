@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM following_libraries WHERE media_library_id = $1)\n               AS \"follows!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "follows!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f62475b705453fe03de9575f529d0aba636b55adbaf61c8dfdf87ead149b2d50"
+}

@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE artist_snapshots SET checked_at = now()\n        WHERE id = (\n            SELECT id FROM artist_snapshots\n            WHERE artist_id = $1 AND source = $2 AND external_id = $3\n            ORDER BY fetched_at DESC, id DESC\n            LIMIT 1\n        ) AND payload = $4\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artist_snapshots",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "metadata_source",
+            "kind": {
+              "Enum": [
+                "musicbrainz",
+                "discogs"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d4d4794da85ba9c98d3c63a81c28ea8191cc0906816a076359664b4db0f4895a"
+}

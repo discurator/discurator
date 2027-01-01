@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"count!\" FROM copies c\n        CROSS JOIN LATERAL discogs_mapped_folder(c.collection_id, c.location_id) m\n        WHERE c.collection_id = $1 AND c.discogs_folder_id IS DISTINCT FROM m.folder_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "82f9327bc7f3789ffd231cab1203449add3809b163ebfdc06c5321e280dee8de"
+}

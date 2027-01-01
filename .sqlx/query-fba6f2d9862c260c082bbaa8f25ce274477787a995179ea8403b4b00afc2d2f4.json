@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, coalesce(musicbrainz_id = $2, false) AS \"musicbrainz!\"\n        FROM artists\n        WHERE (musicbrainz_id = $2 OR discogs_id = $3) AND id IS DISTINCT FROM $1\n        ORDER BY 2 DESC, id\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "musicbrainz!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "fba6f2d9862c260c082bbaa8f25ce274477787a995179ea8403b4b00afc2d2f4"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE suggested_merges SET dismissed_at = coalesce(dismissed_at, now()) WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3eee1d631d4cbadc395f82225a0372ad4ab9480680b5e4797a1e2ed39fecd6a"
+}

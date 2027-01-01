@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kind AS \"kind: TransferKind\", state AS \"state: TransferState\", switched\n           FROM transfers WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: TransferKind",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_kind",
+            "kind": {
+              "Enum": [
+                "copy",
+                "move",
+                "rip",
+                "follow",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "state: TransferState",
+        "type_info": {
+          "Custom": {
+            "name": "transfer_state",
+            "kind": {
+              "Enum": [
+                "copying",
+                "removing",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "switched",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "switched"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "144baca97d7686544179722dc7b281a8c5993375ba76fca36100e646d7d7c404"
+}

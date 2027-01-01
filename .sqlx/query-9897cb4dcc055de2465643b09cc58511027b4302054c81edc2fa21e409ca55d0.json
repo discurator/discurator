@@ -1,0 +1,225 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO users (issuer, subject, name, email, admin_from_group, provider_groups,\n                           last_sign_in_at)\n        VALUES ($1, $2, $3, $4, coalesce($5, false), coalesce($6::text[], '{}'), now())\n        ON CONFLICT (issuer, subject) DO UPDATE\n            SET name = excluded.name, email = excluded.email, last_sign_in_at = now(),\n                admin_from_group = coalesce($5, users.admin_from_group),\n                provider_groups = coalesce($6::text[], users.provider_groups)\n        RETURNING id, name, username, email, display_variants, list_views, accent, theme, time_display, user_names,\n                  time_zone, format_locale, time_locale, page_size, is_admin, admin_from_group,\n                  provider_groups\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "display_variants",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "display_variants"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "list_views",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "list_views"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "accent",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "accent"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "theme",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "theme"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "time_display",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_display"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "user_names",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "user_names"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "time_zone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_zone"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "format_locale",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "format_locale"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "time_locale",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "time_locale"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "page_size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "page_size"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "is_admin",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "is_admin"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "admin_from_group",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "admin_from_group"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "provider_groups",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "provider_groups"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9897cb4dcc055de2465643b09cc58511027b4302054c81edc2fa21e409ca55d0"
+}

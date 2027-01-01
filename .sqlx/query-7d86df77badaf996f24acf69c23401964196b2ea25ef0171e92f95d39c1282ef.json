@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.media_library_id, p.kind AS \"kind: ProblemKind\", p.since,\n                  CASE WHEN p.kind = 'failing_files' THEN (\n                      SELECT count(*) FROM following_failures f\n                      WHERE f.media_library_id = p.media_library_id AND f.failing_since IS NOT NULL\n                  ) ELSE 0 END AS \"failing!\"\n           FROM following_problems p WHERE p.media_library_id = ANY($1)\n           ORDER BY p.media_library_id, p.kind",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_problems",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: ProblemKind",
+        "type_info": {
+          "Custom": {
+            "name": "following_problem",
+            "kind": {
+              "Enum": [
+                "large_removal",
+                "behind",
+                "failing_files"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "following_problems",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "since",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "following_problems",
+            "name": "since"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "failing!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "7d86df77badaf996f24acf69c23401964196b2ea25ef0171e92f95d39c1282ef"
+}

@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH forms (artist_id, form) AS (\n            SELECT a.id, t.original_folded FROM artists a JOIN texts t ON t.id = a.name_id\n            UNION ALL\n            SELECT a.id, v.value_folded\n            FROM artists a JOIN text_variants v ON v.text_id = a.name_id\n            UNION ALL\n            SELECT a.id, a.sort_name_folded FROM artists a\n        ), matched AS (\n            SELECT artist_id,\n                   max(CASE WHEN form LIKE $2 THEN 1 ELSE word_similarity($1, form) END) AS score\n            FROM forms\n            WHERE form LIKE $2 OR $1 <% form\n            GROUP BY artist_id\n        )\n        SELECT ARRAY(\n                   SELECT m.artist_id\n                   FROM matched m JOIN artists a ON a.id = m.artist_id\n                   ORDER BY m.score DESC, lower(a.sort_name), a.id\n                   LIMIT $3 OFFSET $4\n               ) AS \"ids!\",\n               (SELECT count(*) FROM matched) AS \"total!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ids!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "28acf592f8857946a5c4eda2fe4033ef347d4b6ad09015afdacb105377ce83ef"
+}

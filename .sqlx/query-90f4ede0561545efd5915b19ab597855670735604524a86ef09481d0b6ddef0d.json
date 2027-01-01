@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        DELETE FROM release_images WHERE id = $1 AND release_id = $2\n        RETURNING kind AS \"kind: ImageKind\", medium_id, position\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind: ImageKind",
+        "type_info": {
+          "Custom": {
+            "name": "image_kind",
+            "kind": {
+              "Enum": [
+                "front",
+                "back",
+                "cd",
+                "inlay",
+                "booklet",
+                "spine",
+                "obi",
+                "sleeve_front",
+                "sleeve_back",
+                "other"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "medium_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "medium_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "position",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "position"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "90f4ede0561545efd5915b19ab597855670735604524a86ef09481d0b6ddef0d"
+}

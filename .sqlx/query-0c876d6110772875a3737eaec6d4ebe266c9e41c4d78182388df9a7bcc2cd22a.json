@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_job_files (job_id, operation, path, sha256, kind, track_id, rip_id,\n                                          embedded_cover, tags_sha256)\n         SELECT $1, o.operation, o.path, o.sha256, f.kind, f.track_id, f.rip_id, f.embedded_cover,\n                f.tags_sha256\n         FROM unnest($2::integer[], $3::text[], $4::text[], $5::bigint[])\n              o (operation, path, sha256, copies)\n         LEFT JOIN library_files f ON f.id = o.copies",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4Array",
+        "TextArray",
+        "TextArray",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0c876d6110772875a3737eaec6d4ebe266c9e41c4d78182388df9a7bcc2cd22a"
+}

@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.log, d.copy_id AS \"copy_id?\" FROM rips r LEFT JOIN discs d ON d.id = r.disc_id\n           WHERE r.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "log",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rips",
+            "name": "log"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "copy_id?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "copy_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "205d95d80099fdb0dd16d7844cebeb47de90f11ed6f1ebfb9b4ac93d6c527093"
+}

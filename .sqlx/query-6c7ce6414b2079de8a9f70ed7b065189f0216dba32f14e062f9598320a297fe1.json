@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE removed_holding_files f SET trashed_file_id = $3\n                         FROM removed_holdings r\n                         WHERE r.media_library_id = $1 AND f.removed_holding_id = r.id\n                           AND f.path = $2 AND f.trashed_file_id IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6c7ce6414b2079de8a9f70ed7b065189f0216dba32f14e062f9598320a297fe1"
+}

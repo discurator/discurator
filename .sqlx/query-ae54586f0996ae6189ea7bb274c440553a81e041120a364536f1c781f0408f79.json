@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH removed AS (\n            DELETE FROM text_variants WHERE text_id = $1 AND tag <> ALL ($2::text[])\n        )\n        INSERT INTO text_variants (text_id, tag, value)\n        SELECT $1, v.tag, v.value FROM UNNEST($2::text[], $3::text[]) AS v (tag, value)\n        ON CONFLICT (text_id, tag) DO UPDATE SET value = EXCLUDED.value\n        WHERE text_variants.value <> EXCLUDED.value\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae54586f0996ae6189ea7bb274c440553a81e041120a364536f1c781f0408f79"
+}

@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE artists\n        SET sort_name = $2, musicbrainz_id = $3, discogs_id = $4,\n            artist_type = CASE WHEN $5 THEN $6 ELSE artist_type END,\n            area = CASE WHEN $7 THEN $8 ELSE area END,\n            country = CASE WHEN $9 THEN $10 ELSE country END,\n            begin_date = CASE WHEN $11 THEN $12 ELSE begin_date END,\n            end_date = CASE WHEN $13 THEN $14 ELSE end_date END,\n            disambiguation = CASE WHEN $15 THEN $16 ELSE disambiguation END,\n            updated_at = now(), revision = revision + 1\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Uuid",
+        "Int8",
+        "Bool",
+        {
+          "Custom": {
+            "name": "artist_type",
+            "kind": {
+              "Enum": [
+                "person",
+                "group",
+                "orchestra",
+                "choir",
+                "character",
+                "other"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "601f5ce3cf12a7e51e54e924e788951b5d4120edd3a1a3f87e7da2bd99677bbf"
+}

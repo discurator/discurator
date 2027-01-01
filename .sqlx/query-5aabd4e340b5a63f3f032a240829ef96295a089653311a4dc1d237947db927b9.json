@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_failures w\n         SET try_now = true,\n             -- A verify made for it that didn't get through is made again.\n             verify_job_id = (SELECT j.id FROM jobs j\n                              WHERE j.id = w.verify_job_id\n                                AND j.state IN ('planned', 'queued', 'running'))\n         WHERE w.media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5aabd4e340b5a63f3f032a240829ef96295a089653311a4dc1d237947db927b9"
+}

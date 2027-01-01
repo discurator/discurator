@@ -1,0 +1,104 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH matched AS (\n               SELECT j.id FROM jobs j\n               WHERE ($1::bigint IS NULL OR agent_id = $1)\n                 AND ($2::bigint IS NULL OR media_library_id = $2)\n                 AND (cardinality($3::job_state[]) = 0 OR state = ANY($3))\n                 AND ($4::boolean IS NULL OR corrupted = $4)\n                 AND (cardinality($7::job_kind[]) = 0 OR kind = ANY($7))\n                 AND ($8::boolean IS NULL\n                      OR (created_by IS NULL AND NOT scheduled) = $8)\n                 AND ($9::boolean IS NULL OR (\n                      EXISTS (SELECT 1 FROM jobs r WHERE r.retry_of = j.id)\n                      OR j.kind IN ('mirror_holding', 'mirror_removal')\n                      OR EXISTS (SELECT 1 FROM transfer_jobs tj JOIN transfers t ON t.id = tj.transfer_id\n                                 WHERE tj.job_id = j.id AND t.kind = 'follow')\n                      OR EXISTS (SELECT 1 FROM holding_jobs h\n                                 JOIN holding_jobs later ON later.holding_id = h.holding_id\n                                                        AND later.job_id > h.job_id\n                                 JOIN jobs l ON l.id = later.job_id\n                                 WHERE h.job_id = j.id AND l.kind = j.kind\n                                   AND l.state = 'succeeded')) = $9)\n                 AND (cardinality($10::text[]) = 0\n                      OR CASE WHEN created_by IS NOT NULL THEN 'user'\n                              WHEN scheduled THEN 'schedule'\n                              ELSE 'server' END = ANY($10))\n                 AND (NOT $12::boolean\n                      OR media_library_id = ANY($13::bigint[])\n                      OR source_media_library_id = ANY($13)\n                      OR j.id IN (\n                          SELECT hj.job_id FROM holding_jobs hj\n                          WHERE hj.release_id = ANY($14::bigint[]) OR hj.holding_id = ANY($15::bigint[])\n                          UNION ALL\n                          SELECT tj.job_id FROM transfer_jobs tj JOIN transfers t ON t.id = tj.transfer_id\n                          WHERE t.holding_id = ANY($15) OR t.target_holding_id = ANY($15)\n                             OR t.rip_id IN (SELECT p.id FROM rips p JOIN media m ON m.id = p.medium_id\n                                             WHERE m.release_id = ANY($14))\n                          UNION ALL\n                          SELECT fj.job_id FROM following_jobs fj\n                          WHERE fj.removed_holding_id = ANY($16::bigint[])\n                          UNION ALL\n                          SELECT i.survey_job_id FROM bulk_job_items i\n                          WHERE i.survey_job_id IS NOT NULL AND i.holding_id = ANY($15)))\n           )\n           SELECT ARRAY(SELECT id FROM matched ORDER BY CASE WHEN $11 THEN id ELSE -id END\n                        LIMIT $5 OFFSET $6) AS \"ids!\",\n                  (SELECT count(*) FROM matched) AS \"total!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ids!",
+        "type_info": "Int8Array",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "job_state[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "job_state",
+                  "kind": {
+                    "Enum": [
+                      "planned",
+                      "queued",
+                      "running",
+                      "succeeded",
+                      "failed",
+                      "cancelled"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Bool",
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "job_kind[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "job_kind",
+                  "kind": {
+                    "Enum": [
+                      "manual",
+                      "finish_rip",
+                      "discard_rip",
+                      "holding_cover",
+                      "holding_verify",
+                      "holding_loudness",
+                      "holding_replay_gain",
+                      "remove_holding",
+                      "empty_trash",
+                      "holding_retag",
+                      "holding_rename",
+                      "settle_cut_off",
+                      "library_scan",
+                      "holding_rip_check",
+                      "bulk_survey",
+                      "transfer_copy",
+                      "transfer_upload",
+                      "transfer_download",
+                      "transfer_clear_spool",
+                      "mirror_holding",
+                      "mirror_removal",
+                      "follow_dry_run",
+                      "transfer_clear_parts"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Bool",
+        "Bool",
+        "TextArray",
+        "Bool",
+        "Bool",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "7dfae4f487458b5509eb85807568d4d8d280e7a9ea4c2d827b4612c7daf30e4d"
+}

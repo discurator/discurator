@@ -1,0 +1,159 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT path, kind AS \"kind: LibraryFileKind\", size, sha256, audio_sha256, audio_format,\n                  tags AS \"tags: Json<Vec<VorbisComment>>\",\n                  audio AS \"audio: Json<AudioProperties>\", disc, track, writable\n           FROM found_album_files WHERE found_album_id = $1\n           ORDER BY kind <> 'track', disc NULLS LAST, track NULLS LAST, path COLLATE \"C\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "tags: Json<Vec<VorbisComment>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "tags"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "audio: Json<AudioProperties>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "audio"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "disc",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "disc"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "track",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "track"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "writable",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "found_album_files",
+            "name": "writable"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "3c9dcc855eb0ccdd9513dca0c5d6a4e5ce07224782d0edbcb3be0f61263a9844"
+}

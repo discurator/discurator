@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE fill_in_pulls SET state = 'failed', finished_at = now(), error = $2\n                WHERE started_at = $1 AND state = 'running'\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c029811d46ed20fa9a9d23dd17af6b0535d0a667306b437019f943d5e0cba0c0"
+}

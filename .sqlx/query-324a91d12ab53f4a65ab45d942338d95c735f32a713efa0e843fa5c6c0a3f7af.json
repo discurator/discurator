@@ -1,0 +1,49 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT packaging AS \"packaging: crate::packaging::Packaging\" FROM releases WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "packaging: crate::packaging::Packaging",
+        "type_info": {
+          "Custom": {
+            "name": "release_packaging",
+            "kind": {
+              "Enum": [
+                "jewel_case",
+                "slim_jewel_case",
+                "super_jewel_box",
+                "digipak",
+                "digifile",
+                "digibook",
+                "book",
+                "box",
+                "cardboard_sleeve",
+                "gatefold_cover",
+                "plastic_sleeve",
+                "other",
+                "none"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "releases",
+            "name": "packaging"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "324a91d12ab53f4a65ab45d942338d95c735f32a713efa0e843fa5c6c0a3f7af"
+}

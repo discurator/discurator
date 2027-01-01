@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO release_pulls (release_id, field, snapshot_id)\n            VALUES ($1, $2, $3)\n            ON CONFLICT (release_id, field)\n                DO UPDATE SET snapshot_id = EXCLUDED.snapshot_id, pulled_at = now()\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "release_field",
+            "kind": {
+              "Enum": [
+                "title",
+                "title_variants",
+                "artist_credit",
+                "date",
+                "label",
+                "catalogue_number",
+                "labels",
+                "barcode",
+                "country",
+                "genre",
+                "genres",
+                "release_type",
+                "packaging",
+                "comes_with",
+                "status",
+                "original_date",
+                "tracklist",
+                "formats",
+                "tracklist_variants",
+                "isrcs"
+              ]
+            }
+          }
+        },
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8afa48fd8eaa18fb8013afe2bf73bc752e209fb4ca03975f9499c0bd45a92d9f"
+}

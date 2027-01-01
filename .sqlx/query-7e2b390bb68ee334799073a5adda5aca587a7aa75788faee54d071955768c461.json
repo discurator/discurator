@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rips r SET staged_extras = coalesce(\n                         (SELECT jsonb_agg(e) FROM jsonb_array_elements(r.staged_extras) e\n                          WHERE e->>'path' <> $2),\n                         '[]')\n                     FROM holding_jobs hj\n                     WHERE hj.job_id = $1 AND hj.rip_id = r.id AND r.staged_extras <> '[]'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7e2b390bb68ee334799073a5adda5aca587a7aa75788faee54d071955768c461"
+}

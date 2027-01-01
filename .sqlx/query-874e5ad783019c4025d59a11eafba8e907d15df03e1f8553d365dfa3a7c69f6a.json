@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT j.id FROM jobs j\n         WHERE j.media_library_id = $1 AND j.kind = 'empty_trash'\n           AND j.state IN ('planned', 'queued', 'running')\n           AND EXISTS (SELECT 1 FROM jsonb_array_elements(j.operations) o\n                       WHERE o ->> 'path' = ANY($2))\n         ORDER BY j.id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "874e5ad783019c4025d59a11eafba8e907d15df03e1f8553d365dfa3a7c69f6a"
+}

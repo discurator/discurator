@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_failures SET holding_id = $3\n         WHERE media_library_id = $1 AND path = ANY($2) AND holding_id IS DISTINCT FROM $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c7c42f4210adb786a34aaba83a12f0c54371e1a0d04a61e57ee6c877d8380cde"
+}

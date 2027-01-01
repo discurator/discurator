@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums\n             SET state = CASE WHEN state = 'ignored' THEN state ELSE 'pending' END,\n                 title = $2, album_artist = $3, track_count = $4, disc_count = $5,\n                 duration_ms = $6, size = $7, formats = $8, files_digest = $9,\n                 suggestions = NULL, matched_at = NULL, lookup_failed = NULL, holding_id = NULL,\n                 copy_id = NULL,\n                 confirmed_by = NULL, confirmed_at = NULL, updated_at = now()\n             WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Int4",
+        "Int4",
+        "Int8",
+        "Int8",
+        "TextArray",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e8e09d157f7932641c09633e07c3f0bb2b9a2d82218ca94104c7a86b4c187be5"
+}

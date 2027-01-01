@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT 'follower' AS \"kind!\", count(*) AS \"count!\", min(media_library_id) AS id,\n               NULL::bigint AS release_id\n        FROM following_libraries WHERE source_media_library_id = $1\n        UNION ALL\n        SELECT 'taken_over', count(*), min(taken_over_by), NULL\n        FROM media_libraries WHERE id = $1 AND taken_over_by IS NOT NULL\n        UNION ALL\n        SELECT 'rip_session', count(*), min(id), NULL\n        FROM rip_sessions WHERE media_library_id = $1 AND state = 'ripping'\n        UNION ALL\n        SELECT 'staged_rip', count(DISTINCT f.rip_id), min(f.rip_id),\n               (array_agg(m.release_id ORDER BY f.rip_id))[1]\n        FROM library_files f JOIN rips r ON r.id = f.rip_id JOIN media m ON m.id = r.medium_id\n        WHERE f.media_library_id = $1 AND f.holding_id IS NULL\n        UNION ALL\n        SELECT 'unsent_rip', count(*), min(t.id), (array_agg(m.release_id ORDER BY t.id))[1]\n        FROM transfers t JOIN rips r ON r.id = t.rip_id JOIN media m ON m.id = r.medium_id\n        WHERE t.target_media_library_id = $1 AND t.kind = 'rip' AND t.state = 'failed'\n        UNION ALL\n        SELECT 'scan', count(*), min(id), NULL\n        FROM scans WHERE media_library_id = $1 AND state = 'running'\n        UNION ALL\n        SELECT 'transfer', count(*), min(id), NULL\n        FROM transfers\n        WHERE $1 IN (source_media_library_id, target_media_library_id)\n          AND state IN ('copying', 'removing')\n        UNION ALL\n        SELECT 'bulk_job', count(*), min(id), NULL\n        FROM bulk_jobs\n        WHERE $1 IN (media_library_id, target_media_library_id)\n          AND state IN ('surveying', 'planned', 'executing')\n        UNION ALL\n        -- Those above have Jobs of their own, which aren't told of twice. One\n        -- reading the folder for a dry run ends with the library.\n        SELECT 'job', count(*), min(j.id), NULL\n        FROM jobs j\n        WHERE $1 IN (j.media_library_id, j.source_media_library_id)\n          AND j.state IN ('queued', 'running')\n          AND j.kind NOT IN ('library_scan', 'follow_dry_run')\n          AND NOT EXISTS (SELECT 1 FROM transfer_jobs x JOIN transfers t ON t.id = x.transfer_id\n                          WHERE x.job_id = j.id AND t.state IN ('copying', 'removing'))\n          AND NOT EXISTS (SELECT 1 FROM bulk_job_items i JOIN bulk_jobs b ON b.id = i.bulk_job_id\n                          WHERE j.id IN (i.job_id, i.survey_job_id)\n                            AND b.state IN ('surveying', 'planned', 'executing'))\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kind!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "692aad916c4df5952eedd7d26e41a0d0707e173bd5f3f81e24ebc14694999f26"
+}

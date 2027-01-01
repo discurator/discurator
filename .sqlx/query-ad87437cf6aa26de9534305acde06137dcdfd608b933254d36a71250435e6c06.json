@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (f.path) f.path, f.sha256, f.operation,\n                      (SELECT h.id FROM holding_jobs hj JOIN holdings h ON h.id = hj.holding_id\n                       WHERE hj.job_id = $1) AS holding_id\n               FROM following_job_files f\n               JOIN jobs j ON j.id = f.job_id\n               CROSS JOIN LATERAL (SELECT j.operations -> $2::integer AS failed) o\n               WHERE f.job_id = $1 AND f.operation >= $2\n                 AND ($3\n                      OR f.operation = (SELECT min(n.operation) FROM following_job_files n\n                                     WHERE n.job_id = $1 AND n.operation >= $2)\n                      OR (o.failed ->> 'op' = 'mkdir'\n                          AND starts_with(rtrim(j.root_path, '/') || '/' || f.path,\n                                          (o.failed ->> 'path') || '/')))\n               ORDER BY f.path, f.operation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_job_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "following_job_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "operation",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "following_job_files",
+            "name": "operation"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "holding_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "ad87437cf6aa26de9534305acde06137dcdfd608b933254d36a71250435e6c06"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings SET removal = 'keep', updated_at = now()\n             WHERE id = $1 AND removal IS DISTINCT FROM 'keep'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "19b40fff85dbca48a5264493ee45aaf4f95aa1476c2d3d431fbd13975f549b91"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT i.collection_id FROM discogs_imports i\n        JOIN discogs_accounts a USING (collection_id)\n        WHERE i.state <> 'running' AND coalesce(i.finished_at, i.started_at) <= now() - $1::interval\n        ORDER BY coalesce(i.finished_at, i.started_at)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_imports",
+            "name": "collection_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Interval"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6738f87f2f62bf3c1630bf2c0fb50c94467068c0fbbb524d47ca9db5b1e6d05f"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings n\n         SET newer_rip_id = s.newer_rip_id, tags_stale = s.tags_stale, updated_at = now()\n         FROM holdings s\n         WHERE n.media_library_id = $1 AND s.id = n.source_holding_id\n           AND s.media_library_id = $2\n           AND (n.newer_rip_id, n.tags_stale) IS DISTINCT FROM (s.newer_rip_id, s.tags_stale)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7779211713ba7c993976d2c61a25f4dc644131cf5658ac9bafaeaae1e688a913"
+}

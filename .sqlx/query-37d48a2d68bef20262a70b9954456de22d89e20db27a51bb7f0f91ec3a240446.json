@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings h\n         SET source_holding_id = s.id, release_id = s.release_id, removal = NULL,\n             newer_rip_id = NULL, tags_stale = false, updated_at = now()\n         FROM unnest($1::bigint[], $2::bigint[]) AS o (own, source)\n         JOIN holdings s ON s.id = o.source\n         WHERE h.id = o.own",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37d48a2d68bef20262a70b9954456de22d89e20db27a51bb7f0f91ec3a240446"
+}

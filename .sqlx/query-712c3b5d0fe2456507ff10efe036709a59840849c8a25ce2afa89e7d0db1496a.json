@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id FROM transfer_jobs tj JOIN transfers t ON t.id = tj.transfer_id\n           WHERE tj.job_id = $1 AND t.relayed",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "712c3b5d0fe2456507ff10efe036709a59840849c8a25ce2afa89e7d0db1496a"
+}

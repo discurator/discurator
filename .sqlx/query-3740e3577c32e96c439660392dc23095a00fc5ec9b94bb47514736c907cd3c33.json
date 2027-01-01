@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n                       SELECT 1 FROM following_job_files f JOIN jobs j ON j.id = f.job_id\n                       WHERE j.media_library_id = $1 AND f.path = ANY($2)\n                         AND (j.cut_off OR j.state IN ('planned', 'queued', 'running')))\n                       AS \"going!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "going!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3740e3577c32e96c439660392dc23095a00fc5ec9b94bb47514736c907cd3c33"
+}

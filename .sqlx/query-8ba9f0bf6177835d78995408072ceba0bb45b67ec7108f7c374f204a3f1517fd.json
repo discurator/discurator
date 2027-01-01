@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE fill_in_pulls\n        SET state = 'running', user_id = $1, started_at = now(), finished_at = NULL, error = NULL,\n            stopped_by = NULL\n        WHERE state IN ('failed', 'interrupted', 'cancelled')\n        RETURNING started_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "fill_in_pulls",
+            "name": "started_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8ba9f0bf6177835d78995408072ceba0bb45b67ec7108f7c374f204a3f1517fd"
+}

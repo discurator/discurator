@@ -1,0 +1,122 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.source_media_library_id, l.agent_id, s.agent_id AS source_agent_id,\n                  $2 = ANY (a.features) AS \"able!\", f.copy_from, f.copy_to,\n                  t.id AS \"sending?\", t.held AS \"held?\",\n                  coalesce(f.rests_until > now(), false) AS \"resting!\",\n                  EXISTS (SELECT 1 FROM jobs j\n                          WHERE j.media_library_id = f.media_library_id\n                            AND j.kind IN ('mirror_holding', 'mirror_removal')\n                            AND j.state IN ('planned', 'queued', 'running')) AS \"pending!\"\n           FROM following_libraries f\n           JOIN media_libraries l ON l.id = f.media_library_id\n           JOIN media_libraries s ON s.id = f.source_media_library_id\n           JOIN agents a ON a.id = l.agent_id\n           LEFT JOIN LATERAL (\n               SELECT t.id, t.held FROM transfers t\n               WHERE t.target_media_library_id = f.media_library_id AND t.kind = 'follow'\n                 AND t.state = 'copying' ORDER BY t.id LIMIT 1) t ON true\n           WHERE f.media_library_id = $1 AND f.kind = 'mirror'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "source_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "source_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source_agent_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "agent_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "able!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "copy_from",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_from"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "copy_to",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "following_libraries",
+            "name": "copy_to"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "sending?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "held?",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "transfers",
+            "name": "held"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "resting!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "pending!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "f51a71d1307998a82a460520e6f973edb9a58199d8164a2f3ea8a6ef4bfd3908"
+}

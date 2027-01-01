@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT j.id FROM transfer_jobs tj JOIN jobs j ON j.id = tj.job_id\n         WHERE tj.transfer_id = $1 AND j.state IN ('planned', 'queued', 'running')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "95e1a37ca3cd23287477bfd8ded7406122c47c1a0a4d6a94cc5f5942fcfd5518"
+}

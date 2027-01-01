@@ -1,0 +1,185 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.path, t.path AS \"trashed?\", t.folder AS \"trash_folder?\", f.trashed_file_id,\n                  f.kind AS \"kind: LibraryFileKind\",\n                  (SELECT id FROM tracks WHERE id = f.track_id) AS track_id,\n                  (SELECT id FROM rips WHERE id = f.rip_id) AS rip_id,\n                  f.size, f.sha256, f.audio_sha256, f.audio_format, f.embedded_cover,\n                  f.tags_sha256, f.damaged\n           FROM removed_holding_files f LEFT JOIN trashed_files t ON t.id = f.trashed_file_id\n           WHERE f.removed_holding_id = $1 ORDER BY f.path",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "path",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "trashed?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "path"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "trash_folder?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "trashed_files",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "trashed_file_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "trashed_file_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "kind: LibraryFileKind",
+        "type_info": {
+          "Custom": {
+            "name": "library_file_kind",
+            "kind": {
+              "Enum": [
+                "track",
+                "cover",
+                "extra"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "track_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "rip_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "size",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "size"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "audio_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "audio_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "audio_format",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "audio_format"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "embedded_cover",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "embedded_cover"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "tags_sha256",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "tags_sha256"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "damaged",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "removed_holding_files",
+            "name": "damaged"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      null,
+      null,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "02383a97a140e709c1b11595a0ec3e8b416c1bb1da4e7ba2705aeab9f7aa6fbf"
+}

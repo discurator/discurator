@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT files_digest FROM found_albums WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "files_digest",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "found_albums",
+            "name": "files_digest"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ce3899a5b184deeccab987a79eff7405bb6d879f396158976ed465dfac7703a1"
+}

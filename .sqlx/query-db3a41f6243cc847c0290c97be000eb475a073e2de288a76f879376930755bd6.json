@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT i.id AS \"id!\",\n               CASE WHEN i.artist <> ''\n                    THEN dense_rank() OVER (ORDER BY lower(i.artist)) END AS artist,\n               search_fold(i.name) LIKE ALL ($4) AS \"named!\"\n        FROM unnest($1::bigint[], $2::text[], $3::text[]) AS i (id, artist, name)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "artist",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "named!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "TextArray",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "db3a41f6243cc847c0290c97be000eb475a073e2de288a76f879376930755bd6"
+}

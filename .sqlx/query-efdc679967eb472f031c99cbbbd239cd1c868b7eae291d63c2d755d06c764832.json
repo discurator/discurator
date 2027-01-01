@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO release_images\n            (release_id, medium_id, kind, position, comment, source, source_id, source_url, sha256)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "release_images",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "image_kind",
+            "kind": {
+              "Enum": [
+                "front",
+                "back",
+                "cd",
+                "inlay",
+                "booklet",
+                "spine",
+                "obi",
+                "sleeve_front",
+                "sleeve_back",
+                "other"
+              ]
+            }
+          }
+        },
+        "Int4",
+        "Text",
+        {
+          "Custom": {
+            "name": "image_source",
+            "kind": {
+              "Enum": [
+                "upload",
+                "cover_art_archive",
+                "discogs",
+                "apple_music"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "efdc679967eb472f031c99cbbbd239cd1c868b7eae291d63c2d755d06c764832"
+}

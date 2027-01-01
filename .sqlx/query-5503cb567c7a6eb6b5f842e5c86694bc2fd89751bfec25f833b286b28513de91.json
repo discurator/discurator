@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT f.paused IS NOT NULL AS \"paused!\",\n                  r.waiting AS \"waiting!\", r.forgotten AS \"forgotten!\",\n                  (SELECT count(*) FROM removed_holdings g\n                   WHERE g.media_library_id = $1 AND g.removal IS NULL\n                     AND g.removed_at > greatest(now() - interval '24 hours', f.answered_at)\n                     AND NOT EXISTS (SELECT 1 FROM removed_holding_files l\n                                     WHERE l.removed_holding_id = g.id\n                                       AND l.trashed_file_id IS NULL)) AS \"gone!\",\n                  (SELECT count(*) FROM holdings h WHERE h.media_library_id = $1) AS \"holdings!\"\n           FROM following_libraries f\n           CROSS JOIN (SELECT count(*) AS waiting,\n                              count(*) FILTER (WHERE holding_id IS NULL) AS forgotten\n                       FROM following_removals\n                       WHERE media_library_id = $1 AND removal IS NULL) r\n           WHERE f.media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "paused!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "waiting!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "forgotten!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "gone!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "holdings!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "5503cb567c7a6eb6b5f842e5c86694bc2fd89751bfec25f833b286b28513de91"
+}

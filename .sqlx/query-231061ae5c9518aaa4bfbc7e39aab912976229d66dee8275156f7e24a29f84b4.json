@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE discogs_imports\n            SET copies_updated = least(copies_updated::bigint + $3, 2147483647)::integer,\n                conflicts_found = least(conflicts_found::bigint + $4, 2147483647)::integer,\n                items_suggested = least(items_suggested::bigint + $5, 2147483647)::integer,\n                items_skipped = least(items_skipped::bigint + $6, 2147483647)::integer\n            WHERE collection_id = $1 AND started_at = $2 AND state = 'running'\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "231061ae5c9518aaa4bfbc7e39aab912976229d66dee8275156f7e24a29f84b4"
+}

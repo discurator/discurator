@@ -1,0 +1,248 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT s.id, s.made_at, s.user_id, s.user_name,\n               (SELECT u.username FROM users u WHERE u.id = s.user_id) AS username, s.via AS \"via: Via\", s.token_id,\n               s.token_name, s.tool, s.run AS \"run: Run\", s.undoes,\n               EXISTS (SELECT 1 FROM personal_tokens t WHERE t.id = s.token_id)\n                   AS \"token_current!\",\n               count(*) OVER () AS \"total!\"\n        FROM change_sets s\n        WHERE EXISTS (\n                SELECT 1 FROM changes c\n                WHERE c.change_set_id = s.id\n                  AND ($3::history_object IS NULL OR c.object = $3)\n                  AND (NOT $11 OR (c.object, c.object_id) IN (\n                          SELECT * FROM unnest($12::history_object[], $13::bigint[])))\n                  AND ($2 OR cardinality(c.collection_ids) = 0\n                       OR EXISTS (SELECT 1 FROM unnest(c.collection_ids) AS k (id)\n                                  WHERE access_to_collection(k.id, $1, false) >= 'view'))\n              )\n          AND ($4::bigint IS NULL OR s.user_id = $4)\n          AND ($5::change_via IS NULL OR s.via = $5)\n          AND ($6::bigint IS NULL OR (s.token_id = $6 AND ($2 OR s.user_id = $1)))\n          AND ($7::timestamptz IS NULL OR s.made_at >= $7)\n          AND ($8::timestamptz IS NULL OR s.made_at < $8)\n        ORDER BY CASE WHEN $14 THEN s.made_at END, CASE WHEN $14 THEN s.id END,\n                 s.made_at DESC, s.id DESC\n        LIMIT $9 OFFSET $10\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "made_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "made_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "user_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "user_name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "username",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "via: Via",
+        "type_info": {
+          "Custom": {
+            "name": "change_via",
+            "kind": {
+              "Enum": [
+                "web",
+                "token",
+                "mcp",
+                "device",
+                "system"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "via"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "token_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "token_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "token_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "token_name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "tool",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "tool"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "run: Run",
+        "type_info": {
+          "Custom": {
+            "name": "system_run",
+            "kind": {
+              "Enum": [
+                "pull",
+                "discogs_pull",
+                "discogs_push",
+                "confirm",
+                "merge",
+                "suggested_copies",
+                "rip",
+                "suggested_link",
+                "fill_in"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "run"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "undoes",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_sets",
+            "name": "undoes"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "token_current!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 12,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bool",
+        {
+          "Custom": {
+            "name": "history_object",
+            "kind": {
+              "Enum": [
+                "release",
+                "artist",
+                "copy",
+                "collection",
+                "location",
+                "media_library"
+              ]
+            }
+          }
+        },
+        "Int8",
+        {
+          "Custom": {
+            "name": "change_via",
+            "kind": {
+              "Enum": [
+                "web",
+                "token",
+                "mcp",
+                "device",
+                "system"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Timestamptz",
+        "Timestamptz",
+        "Int8",
+        "Int8",
+        "Bool",
+        {
+          "Custom": {
+            "name": "history_object[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "history_object",
+                  "kind": {
+                    "Enum": [
+                      "release",
+                      "artist",
+                      "copy",
+                      "collection",
+                      "location",
+                      "media_library"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      null,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "54364d92767e46ee7af30fa0a0e2aa9fdb516958dd824f5d212dc9e47c21145d"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE media_libraries l SET\n             folder_pattern = s.folder_pattern, medium_pattern = s.medium_pattern,\n             track_pattern = s.track_pattern, path_variants = s.path_variants,\n             tag_variants = s.tag_variants, embed_front_cover = s.embed_front_cover,\n             write_cover_sidecar = s.write_cover_sidecar\n         FROM media_libraries s WHERE l.id = $1 AND s.id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "216fd2ad24e2c06befbac4c239513299ccd49c72b137c4402b90f977344b1a32"
+}

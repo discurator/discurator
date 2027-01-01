@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings SET folder = '.discurator-moving/' || id WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "664c72428bfdea1f28eea466c7e317f56bb175e341849374c508466c711e2a58"
+}

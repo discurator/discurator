@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE following_libraries SET\n             copied_bytes = copied_bytes * exp(-least($3::double precision, 9000) / 900) + $2,\n             copied_seconds = copied_seconds * exp(-least($3, 9000) / 900) + $3\n         WHERE media_library_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d4a51ca91fe7460a3375ab23e82879bb893494e7ae25a6cb621c510c9b02f60e"
+}

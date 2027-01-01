@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH made AS (\n             INSERT INTO found_albums\n                 (media_library_id, folder, album_key, own_folder, state, title, album_artist,\n                  track_count, disc_count, duration_ms, size, formats, files_digest, suggestions,\n                  matched_at, release_choice, copy_choice, holding_id, copy_id, confirmed_by,\n                  confirmed_at, logs, created_at)\n             SELECT $1, a.folder, a.album_key, a.own_folder, a.state, a.title, a.album_artist,\n                    a.track_count, a.disc_count, a.duration_ms, a.size, a.formats,\n                    a.files_digest, a.suggestions, a.matched_at, a.release_choice, a.copy_choice,\n                    n.id, a.copy_id, a.confirmed_by, a.confirmed_at, a.logs, a.created_at\n             FROM found_albums a JOIN holdings n ON n.source_holding_id = a.holding_id\n             WHERE a.media_library_id = $2 AND a.state = 'confirmed' AND n.media_library_id = $1\n             RETURNING id, folder, album_key\n         )\n         INSERT INTO found_album_files\n             (found_album_id, path, kind, size, sha256, audio_sha256, audio_format, tags, audio,\n              disc, track, text)\n         SELECT m.id, f.path, f.kind, f.size, f.sha256, f.audio_sha256, f.audio_format, f.tags,\n                f.audio, f.disc, f.track, f.text\n         FROM made m\n         JOIN found_albums a ON a.media_library_id = $2 AND lower(a.folder) = lower(m.folder)\n                            AND a.album_key = m.album_key\n         JOIN found_album_files f ON f.found_album_id = a.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8b81c8d1a342a09f3d6c5528a8e0219ab03bb8c0de984f9e876021d74fa6f047"
+}

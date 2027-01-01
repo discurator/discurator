@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE holdings h SET newer_rip_id = $1, updated_at = now()\n             WHERE h.release_id = $2 AND h.media_library_id <> $3\n               AND h.id IN (SELECT o.id FROM ordinary_holdings o WHERE o.release_id = $2)\n               AND EXISTS (SELECT 1 FROM library_files f JOIN tracks t ON t.id = f.track_id\n                           WHERE f.holding_id = h.id AND t.medium_id = $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "772d1851cf300198e386fd95574b135c627b649754edd9fec66ff3d4f1e70b8d"
+}

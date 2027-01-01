@@ -1,0 +1,71 @@
+/* The API reference, Redoc's page, in the website's colours and fonts:
+   docs/build.sh puts this after colours.css, in api/reference.css. It sets
+   Redoc's own variables, most of which follow the grey and brand scales, for
+   both of its modes. Redoc defines them on :root and again on its .redoc
+   element, so this does both, one class stronger. The names are those of the
+   Redocly CLI that docs/build.sh pins. */
+
+:root:has(.redoc.light) { color-scheme: light; }
+:root:has(.redoc.dark) { color-scheme: dark; }
+body { background: var(--d-bg); }
+
+:root:root, .redoc.redoc.redoc {
+  --font-family-base: var(--d-sans);
+  --font-family-monospaced: var(--d-mono);
+
+  --color-white: var(--d-bg);
+  --color-warm-grey-1: var(--d-card);
+  --color-warm-grey-2: var(--d-secondary);
+  --color-warm-grey-3: var(--d-border);
+  --color-warm-grey-4: var(--d-window);
+  --color-warm-grey-5: var(--d-input);
+  --color-warm-grey-6: var(--d-mfg);
+  --color-warm-grey-7: var(--d-mfg-tint);
+  --color-warm-grey-8: var(--d-fg);
+  --color-warm-grey-9: var(--d-fg);
+  --color-warm-grey-10: var(--d-fg);
+  --color-warm-grey-11: var(--d-fg);
+  --color-hover-base: var(--d-secondary);
+
+  --color-brand-1: var(--d-psub);
+  --color-brand-2: var(--d-psub);
+  --color-brand-3: var(--d-primary);
+  --color-brand-4: var(--d-primary);
+  --color-brand-5: var(--d-primary);
+  --color-brand-6: var(--d-ptext); /* text too, so the one that reads as text */
+  --color-brand-7: var(--d-ptext);
+  --color-brand-8: var(--d-ptext);
+  --color-brand-9: var(--d-ptext);
+  --color-brand-10: var(--d-ptext);
+  --color-brand-11: var(--d-ptext);
+  --text-color-on-color: var(--d-pfg);
+  --link-color-primary-palette: var(--d-ptext);
+
+  --bg-color: var(--d-bg);
+  --bg-color-raised: var(--d-pop);
+  --bg-color-tonal: var(--d-side);
+  --bg-color-hover: var(--d-secondary);
+  --bg-color-active: var(--d-secondary);
+  --layer-color: var(--d-card);
+  --layer-color-hover: var(--d-secondary);
+  --layer-color-active: var(--d-secondary);
+  --border-color-primary: var(--d-border);
+  --border-color-secondary: var(--d-border);
+  --input-content-placeholder-color: var(--d-mfg);
+  --schema-required-color: var(--d-red);
+  --code-block-tokens-string-color: var(--d-acc);
+  --code-block-tokens-property-string-color: var(--d-ptext);
+  --code-block-tokens-boolean-color: var(--d-sus);
+  --d-red: light-dark(#a3202f, #f59aa5);
+  --d-blue: light-dark(#1d4f8f, #b5d4f4);
+}
+
+/* The methods, in colours that read on both backgrounds */
+.redoc .tag-get { --tag-color: var(--d-acc); }
+.redoc .tag-post { --tag-color: var(--d-blue); }
+.redoc .tag-put { --tag-color: var(--d-ptext); }
+.redoc .tag-patch { --tag-color: var(--d-sus); }
+.redoc .tag-delete { --tag-color: var(--d-red); }
+
+/* The + and − that open a nested schema, whose colour has no variable */
+.redoc [data-schema-nested-open] > button > span { color: var(--d-ptext); }

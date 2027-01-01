@@ -1,0 +1,66 @@
+#!/usr/bin/make -f
+# The agent's DEB (docs/agents/agent.md, The DEB). packaging/deb/build.sh
+# lays out the source tree with this debian/ in it, writes debian/changelog
+# and debian/copyright, and passes AGENT_SEMVER. It builds with rustup's
+# cargo and downloads the crates, like the RPM, so it isn't for a buildd.
+
+# Rust's own release build: none of dpkg's C flags, as in the RPM's spec.
+export DISCURATOR_VERSION = $(AGENT_SEMVER)
+# CI builds into a CARGO_TARGET_DIR of its own, which it caches (#160).
+CARGO_TARGET_DIR ?= $(CURDIR)/target
+export CARGO_TARGET_DIR
+ROOT = debian/discurator-agent
+
+%:
+	dh $@
+
+override_dh_auto_configure override_dh_auto_test override_dh_auto_clean:
+
+override_dh_auto_build:
+	env -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS \
+		cargo build --release --locked -p discurator-agent
+
+# The files the RPM installs, in the same places: every release this is for
+# has /lib merged into /usr/lib. dh_installsystemd and dh_installsysusers
+# find the unit and the user by these names under debian/.
+override_dh_auto_install:
+	install -Dpm 0755 $(CARGO_TARGET_DIR)/release/discurator-agent $(ROOT)/usr/bin/discurator-agent
+	install -Dpm 0644 packaging/discurator-agent.modules-load $(ROOT)/usr/lib/modules-load.d/discurator-agent.conf
+	install -Dpm 0644 packaging/config.toml $(ROOT)/etc/discurator-agent/config.toml
+	# Empty until the admin puts the Agent's token in it.
+	install -pm 0644 /dev/null $(ROOT)/etc/discurator-agent/token
+	cp -p packaging/discurator-agent.service debian/discurator-agent.service
+	cp -p packaging/discurator-agent.sysusers debian/discurator-agent.sysusers
+
+# As the RPM does, not Debian's default: without its server and token the
+# agent can't run, so installing neither enables nor starts it. An upgrade
+# restarts it if it runs. debhelper then doesn't stop it on removal either,
+# so debian/prerm does.
+override_dh_installsystemd:
+	# dh runs this one by itself only from compat 14 on. Its part of postinst
+	# comes first, so that the user is there for the service's.
+	dh_installsysusers
+	dh_installsystemd --no-enable --no-start --restart-after-upgrade
+	# This debhelper puts units in /lib, newer ones in /usr/lib.
+	if [ -d $(ROOT)/lib/systemd/system ]; then \
+		mkdir -p $(ROOT)/usr/lib/systemd && \
+		mv $(ROOT)/lib/systemd/system $(ROOT)/usr/lib/systemd/system && \
+		rmdir -p --ignore-fail-on-non-empty $(ROOT)/lib/systemd; \
+	fi
+
+# The configuration is for root and the agent only. debian/postinst gives it
+# the agent's group, which exists only on the machine.
+execute_after_dh_fixperms:
+	chmod 0750 $(ROOT)/etc/discurator-agent
+	chmod 0640 $(ROOT)/etc/discurator-agent/config.toml $(ROOT)/etc/discurator-agent/token
+
+# What the RPM installs as its documentation.
+override_dh_installdocs:
+	dh_installdocs packaging/doc/README.md
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+# xz, not Ubuntu's zstd, which older dpkgs and tools can't read.
+override_dh_builddeb:
+	dh_builddeb -- -Zxz

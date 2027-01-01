@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE found_albums SET logs = $2 WHERE id = $1 AND logs IS DISTINCT FROM $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "059aaf1dea50e94be312ab12400b241dcb426ec43aa88f7c016df3261084bfa4"
+}

@@ -1,0 +1,7 @@
+# Generated files, committed so the API's contract shows in review (#293).
+# Forgejo collapses them in a PR's diff. Never edit them by hand, or merge them:
+# scripts/merge_dev.sh regenerates them when merging dev.
+crates/server/openapi.json linguist-generated=true
+web/src/client/** linguist-generated=true
+web/src/routeTree.gen.ts linguist-generated=true
+.sqlx/** linguist-generated=true

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET error = NULL, finished_at = NULL, updated_at = now(),\n             state = CASE WHEN switched THEN 'removing'::transfer_state\n                          ELSE 'copying'::transfer_state END\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59176f5855d797528b87b2eb661389397a7fcba485faff2500f413400d36e31c"
+}

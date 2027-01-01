@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO discogs_sync_bases (copy_id, field, discogs_user_id, instance_id, local, discogs)\n        VALUES ($1, $2, $3, $4, $5, $6)\n        ON CONFLICT (copy_id, field) DO UPDATE SET\n            discogs_user_id = excluded.discogs_user_id,\n            instance_id = excluded.instance_id,\n            local = excluded.local,\n            discogs = excluded.discogs,\n            synced_at = now()\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "discogs_sync_field",
+            "kind": {
+              "Enum": [
+                "folder",
+                "media_condition",
+                "sleeve_condition",
+                "sleeve_type",
+                "notes",
+                "item"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b1f99346ebda02e49a0eecca01cc6cc6293158e6f231cfbd38b2b8a3a215eb05"
+}

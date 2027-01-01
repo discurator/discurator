@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            DELETE FROM oidc_sign_ins\n            WHERE state = $1 AND expires_at > now()\n            RETURNING nonce, pkce_verifier, return_to, connecting_session\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "nonce",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "oidc_sign_ins",
+            "name": "nonce"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "pkce_verifier",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "oidc_sign_ins",
+            "name": "pkce_verifier"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "return_to",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "oidc_sign_ins",
+            "name": "return_to"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "connecting_session",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "oidc_sign_ins",
+            "name": "connecting_session"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "cc8e47dcf88e846985c69900af3d85ae9860507d302d2e4127569ac570fbc887"
+}

@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.new_library, d.follows AS \"follows: Json<FollowsInput>\", d.confirmed_by,\n                  u.name AS \"confirmed_by_name?\"\n           FROM following_dry_runs d LEFT JOIN users u ON u.id = d.confirmed_by\n           WHERE d.media_library_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "new_library",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "new_library"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "follows: Json<FollowsInput>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "follows"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "confirmed_by",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "following_dry_runs",
+            "name": "confirmed_by"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "confirmed_by_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "2d9f84142daf24a6e52f669695e33d903292939947a5cfb16f2b55a407cb3061"
+}

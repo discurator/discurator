@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO release_labels (release_id, position, label, catalogue_number)\n        SELECT $1, position, label, catalogue_number\n        FROM unnest($2::text[], $3::text[]) WITH ORDINALITY AS l (label, catalogue_number, position)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "887d9d37a0c9eea23eaca6d10b18785d7ef0ed823c228b0c82b073ae04ee92db"
+}

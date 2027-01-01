@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO discogs_accounts\n                (collection_id, discogs_user_id, username, token, verified_at, refreshed_at,\n                 through_connection, connection_user_id)\n            VALUES ($1, $2, $3, $4, now(), now(), $5, $6)\n            ON CONFLICT (collection_id) DO UPDATE SET\n                discogs_user_id = excluded.discogs_user_id,\n                username = excluded.username,\n                token = excluded.token,\n                through_connection = excluded.through_connection,\n                connection_user_id = excluded.connection_user_id,\n                linked_at = now(),\n                verified_at = now(),\n                refreshed_at = now(),\n                -- The import filter's folders were the old account's.\n                import_folder_ids = CASE\n                    WHEN discogs_accounts.discogs_user_id = excluded.discogs_user_id\n                    THEN discogs_accounts.import_folder_ids ELSE '{}' END,\n                import_filter_revision = discogs_accounts.import_filter_revision + CASE\n                    WHEN discogs_accounts.discogs_user_id <> excluded.discogs_user_id\n                        AND discogs_accounts.import_folder_ids <> '{}'\n                    THEN 1 ELSE 0 END\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Bytea",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "664c9474d83966e5b93b978c9458bb075c43483074ebb3ef7effb16e595b196b"
+}

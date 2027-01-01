@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE rip_sessions SET state = $2, message = $3, progress = NULL, updated_at = now(),\n             stopped_by = CASE WHEN $2 = 'cancelled'::rip_session_state\n                               THEN coalesce(stopped_by, 'server') END\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        {
+          "Custom": {
+            "name": "rip_session_state",
+            "kind": {
+              "Enum": [
+                "inserted",
+                "ripping",
+                "ripped",
+                "cancelled",
+                "failed"
+              ]
+            }
+          }
+        },
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4118142434ad31a4b0b402fd8ff0711d636d01e23eaca10145caae67c565ba3c"
+}

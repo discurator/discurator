@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE copies\n        SET discogs_instance_id = $2,\n            -- A Copy without a folder takes the item's, as a push adding it does.\n            discogs_folder_id = coalesce(discogs_folder_id, $3),\n            revision = revision + (discogs_folder_id IS NULL AND $3::bigint IS NOT NULL)::int,\n            updated_at = now()\n        WHERE id = $1 AND discogs_instance_id IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "69ac9564a9bf470e4db171e9417aebb451cb66d90651a0a3df321c65cce58408"
+}

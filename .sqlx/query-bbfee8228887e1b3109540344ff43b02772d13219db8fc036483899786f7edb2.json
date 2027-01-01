@@ -1,0 +1,121 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT d.id AS disc_id, d.copy_id, c.collection_id, k.name AS collection_name,\n                  d.release_id, t.original AS release_title, m.position AS medium_position,\n                  k.default_media_library_id,\n                  (SELECT count(*) FROM ordinary_holdings h WHERE h.release_id = d.release_id)\n                      AS \"holdings!\"\n           FROM medium_disc_ids x\n           JOIN media m ON m.id = x.medium_id\n           JOIN discs d ON d.medium_id = m.id\n           JOIN copies c ON c.id = d.copy_id\n           JOIN collections k ON k.id = c.collection_id\n           JOIN releases r ON r.id = d.release_id\n           JOIN texts t ON t.id = r.title_id\n           WHERE x.disc_id = $1 AND m.format = 'cd'\n             AND access_to_collection(k.id, $2, $3) >= 'view'\n           ORDER BY k.name, t.original, d.copy_id, m.position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "disc_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "copies",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "collection_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "release_title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "original"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "medium_position",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "media",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "default_media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "collections",
+            "name": "default_media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "holdings!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "bbfee8228887e1b3109540344ff43b02772d13219db8fc036483899786f7edb2"
+}

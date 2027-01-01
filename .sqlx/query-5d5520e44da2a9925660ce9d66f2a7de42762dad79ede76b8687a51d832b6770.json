@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT media_condition AS \"media_condition: Condition\" FROM discs\n               WHERE copy_id = $1 AND NOT missing",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_condition: Condition",
+        "type_info": {
+          "Custom": {
+            "name": "condition",
+            "kind": {
+              "Enum": [
+                "P",
+                "F",
+                "G",
+                "G+",
+                "VG",
+                "VG+",
+                "NM",
+                "M"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discs",
+            "name": "media_condition"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "5d5520e44da2a9925660ce9d66f2a7de42762dad79ede76b8687a51d832b6770"
+}

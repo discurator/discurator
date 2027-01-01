@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE discogs_pushes SET adding_since = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "02b07b8fc79dbf8f5f5075d4f2773c058194a2c80c147b705dc2853fc1e5d53b"
+}

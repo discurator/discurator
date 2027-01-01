@@ -1,0 +1,166 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE discogs_pushes p\n        SET state = 'running', again = false, attempts = p.attempts + 1, updated_at = now()\n        WHERE p.id = (SELECT id FROM discogs_pushes\n                      WHERE state = 'pending' AND after_id IS NULL AND next_attempt_at <= now()\n                      ORDER BY next_attempt_at, id\n                      LIMIT 1\n                      FOR UPDATE SKIP LOCKED)\n        RETURNING p.id, p.kind AS \"kind: PushKind\", p.collection_id, p.copy_id,\n                  p.discogs_user_id, p.username, p.instance_id, p.discogs_release_id,\n                  p.reason AS \"reason: RemovalReason\", p.adding_since, p.attempts\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: PushKind",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_push_kind",
+            "kind": {
+              "Enum": [
+                "update",
+                "remove"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "collection_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "collection_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "copy_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "copy_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "discogs_user_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "discogs_user_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "username",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "instance_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "instance_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "discogs_release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "discogs_release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "reason: RemovalReason",
+        "type_info": {
+          "Custom": {
+            "name": "discogs_removal_reason",
+            "kind": {
+              "Enum": [
+                "deleted",
+                "moved"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "reason"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "adding_since",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "adding_since"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "attempts",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "discogs_pushes",
+            "name": "attempts"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "fca97b3ef988ab2bb4df84388b6bd03695c20c073b3e69003e0aeb0c8bce85ea"
+}

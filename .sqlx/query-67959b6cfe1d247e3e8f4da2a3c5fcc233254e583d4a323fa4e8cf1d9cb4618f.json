@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM library_files f JOIN following_libraries USING (media_library_id)\n                          WHERE f.media_library_id = $1 AND f.verification <> 'intact'\n                            AND f.verification = 'missing') AS \"any!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "any!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "67959b6cfe1d247e3e8f4da2a3c5fcc233254e583d4a323fa4e8cf1d9cb4618f"
+}

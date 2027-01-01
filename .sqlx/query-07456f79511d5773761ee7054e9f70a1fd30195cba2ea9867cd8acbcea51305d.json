@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE link_searches\n        SET searched = searched + 1, failed = failed + $2, strong = strong + $3,\n            good = good + $4, weak = weak + $5, nothing = nothing + $6\n        WHERE started_at = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07456f79511d5773761ee7054e9f70a1fd30195cba2ea9867cd8acbcea51305d"
+}

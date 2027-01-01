@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT media_library_id, action AS \"action: BulkAction\", state AS \"state: Stored\"\n           FROM bulk_jobs WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "action: BulkAction",
+        "type_info": {
+          "Custom": {
+            "name": "bulk_job_action",
+            "kind": {
+              "Enum": [
+                "rename",
+                "copy",
+                "move",
+                "fix_tags",
+                "replay_gain",
+                "verify",
+                "restore"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "action"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "state: Stored",
+        "type_info": {
+          "Custom": {
+            "name": "bulk_job_state",
+            "kind": {
+              "Enum": [
+                "surveying",
+                "planned",
+                "executing",
+                "executed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "bulk_jobs",
+            "name": "state"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7aacac4782b2d4313d24e6fbddd02ac2ed43ca80451d62ed5e2648a6af859d5c"
+}

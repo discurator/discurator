@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE fill_in_pull_items\n        SET outcome = $2, filled = $3, reason = $4, field_outcomes = $5\n        WHERE position = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        {
+          "Custom": {
+            "name": "fill_in_outcome",
+            "kind": {
+              "Enum": [
+                "filled",
+                "unchanged",
+                "skipped",
+                "failed"
+              ]
+            }
+          }
+        },
+        "TextArray",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "14840d3b53c4cee3506a527299bde7603cfa7b6f6451dba6a6d181c89b1c9659"
+}

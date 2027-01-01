@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_parts SET failures = failures + 1 WHERE transfer_file_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a84aa4e744775613a4cdc802781e1f06e7028ab2ad7c148238bed7eb9098ec7b"
+}

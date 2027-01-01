@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO drive_features (drive_id, features)\n        SELECT id, $3 FROM drives WHERE agent_id = $1 AND device = $2 AND present\n        ON CONFLICT (drive_id) DO UPDATE SET\n            features = excluded.features,\n            detected_at = now()\n        RETURNING drive_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "drive_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "drive_features",
+            "name": "drive_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3ba41b1ee659c27f4d8a9bb0099202038bcc4f13418955743d423c37947b7ea0"
+}

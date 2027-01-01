@@ -1,0 +1,105 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT h.id, h.media_library_id, h.release_id, h.number, h.folder, h.source_holding_id,\n                  h.removal IS NOT DISTINCT FROM 'keep' AS \"kept!\",\n                  (h.media_library_id = $2\n                   AND (EXISTS (SELECT 1 FROM holding_jobs hj JOIN jobs j ON j.id = hj.job_id\n                                WHERE hj.holding_id = h.id AND j.kind <> 'holding_verify'\n                                  AND j.state IN ('planned', 'queued', 'running'))\n                        OR EXISTS (SELECT 1 FROM transfers t\n                                   WHERE (t.holding_id = h.id OR t.target_holding_id = h.id\n                                          OR t.old_holding_id = h.id)\n                                     AND t.state IN ('copying', 'removing'))\n                        OR EXISTS (SELECT 1 FROM unfinished_restores r\n                                   WHERE r.holding_id = h.id))) AS \"busy!\"\n           FROM holdings h\n           LEFT JOIN holdings s ON s.id = h.source_holding_id AND s.media_library_id = $2\n           WHERE h.id = ANY($3)\n              OR (h.media_library_id = $1 AND (s.id = ANY($3) OR ($4 AND s.id IS NULL)))\n           ORDER BY h.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "media_library_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "media_library_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "release_id"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "number",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "folder",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "folder"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "source_holding_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "source_holding_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "kept!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "busy!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "32353abcff5cdfb711fc8acbbb6934a0985efc6202f503984f0fefa50158658a"
+}

@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO following_dry_run_changes (media_library_id, position, kind, path,\n                                                    from_path, size, bytes, replaces_size,\n                                                    release_id)\n             SELECT $1, $2 + f.n, f.kind, f.path, f.from_path, f.size, f.bytes, f.replaces_size,\n                    f.release_id\n             FROM unnest($3::follow_dry_run_file[], $4::text[], $5::text[], $6::bigint[],\n                         $7::bigint[], $8::bigint[], $9::bigint[]) WITH ORDINALITY\n                  AS f (kind, path, from_path, size, bytes, replaces_size, release_id, n)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        {
+          "Custom": {
+            "name": "follow_dry_run_file[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "follow_dry_run_file",
+                  "kind": {
+                    "Enum": [
+                      "kept",
+                      "moved",
+                      "copied",
+                      "replaced",
+                      "left_alone",
+                      "removed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "TextArray",
+        "TextArray",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "526d14ce470ac4a94ef011f1f55fe31c7bfe96b31d4d0dde4b08d5d4aaa5dff4"
+}

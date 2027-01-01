@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT a.musicbrainz_id, a.discogs_id, t.original,\n               ARRAY(SELECT v.value FROM text_variants v WHERE v.text_id = a.name_id)\n                   AS \"variants!\"\n        FROM artists a JOIN texts t ON t.id = a.name_id WHERE a.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "musicbrainz_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "musicbrainz_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discogs_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "discogs_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "original",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "texts",
+            "name": "original"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "variants!",
+        "type_info": "TextArray",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "ffe41dc9729bd5161cd16156d3a1dd9cdc164148475a5367fca17210ef0be187"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfers SET state = 'cancelled', stopped_by = 'user', finished_at = now(),\n             updated_at = now()\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "136e6ae9a0571727156899617662f2f77d00530c297a411d54c9ed4c1c48257d"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM jobs\n         WHERE media_library_id = $1 AND kind IN ('mirror_holding', 'mirror_removal')\n           AND state IN ('planned', 'queued', 'running') AND NOT cancel_requested\n         ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "db9bac0ed28ba425a8674204a1fe6916588f5cac778b358367e211d2cd842934"
+}

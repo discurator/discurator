@@ -1,0 +1,48 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.operation, r.outcome AS \"outcome: Json<OperationOutcome>\",\n                  j.operations -> r.operation AS \"was: Json<Operation>\"\n           FROM job_results r JOIN jobs j ON j.id = r.job_id\n           WHERE r.job_id = $1 AND r.operation >= $2 AND r.outcome ->> 'status' <> 'done'\n           ORDER BY r.operation LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "operation",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "operation"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "outcome: Json<OperationOutcome>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "job_results",
+            "name": "outcome"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "was: Json<Operation>",
+        "type_info": "Jsonb",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "ffe692b9ce7eb22759165345caced092bc98f7cbc6aa8d2489543cde7a22b7cd"
+}

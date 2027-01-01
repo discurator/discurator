@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT NOT EXISTS (SELECT 1 FROM holdings s\n                                      WHERE s.id = h.source_holding_id AND s.media_library_id = $3)\n                       AS \"unwanted!\"\n                   FROM holdings h WHERE h.id = $1 AND h.media_library_id = $2\n                     AND h.removal IS DISTINCT FROM 'keep'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "unwanted!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "de39409c720f7f5f44397b9ff82ae2f6aeb52172a90297831b69b54b8c17f656"
+}

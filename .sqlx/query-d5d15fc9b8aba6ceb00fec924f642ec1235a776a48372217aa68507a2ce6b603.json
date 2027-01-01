@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO media_libraries (id, name, agent_id, root_path, folder_pattern,\n                                     medium_pattern, track_pattern, path_variants, tag_variants,\n                                     embed_front_cover, write_cover_sidecar,\n                                     trash_retention_days, excluded_paths)\n        OVERRIDING SYSTEM VALUE\n        VALUES (coalesce($13, nextval(pg_get_serial_sequence('media_libraries', 'id'))),\n                $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "media_libraries",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "TextArray",
+        "TextArray",
+        "Bool",
+        "Bool",
+        "Int4",
+        "TextArray",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d5d15fc9b8aba6ceb00fec924f642ec1235a776a48372217aa68507a2ce6b603"
+}

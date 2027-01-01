@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO suggested_copy_accept_items (collection_id, suggested_copy_id, position)\n        VALUES ($1, $2, 2)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5fd9309a668132a6c1a02d59d7b0d7eb9c8398b3c3f859524f504b2d6bca7801"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE media_libraries SET updated_at = now(), revision = revision + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a07aaaa82d22bc69cb64fe686ef3e0a192bf3d1b430ef3af41c4c43d0ea0424d"
+}

@@ -1,0 +1,1007 @@
+{
+  "id": 3511043,
+  "status": "Accepted",
+  "year": 2012,
+  "resource_url": "https://api.discogs.com/releases/3511043",
+  "uri": "https://www.discogs.com/release/3511043-Pink-Floyd-The-Wall-Experience-Edition",
+  "artists": [
+    {
+      "name": "Pink Floyd",
+      "anv": "",
+      "join": "",
+      "role": "",
+      "tracks": "",
+      "id": 45467,
+      "resource_url": "https://api.discogs.com/artists/45467",
+      "thumbnail_url": "https://i.discogs.com/L3xODvccXCrOv8yQ717EIfcw52brkl4GlTv6rkGVAXo/rs:fit/g:sm/q:90/h:397/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTQ1NDY3/LTE0MDU1OTMzMDIt/ODYzMy5qcGVn.jpeg"
+    }
+  ],
+  "artists_sort": "Pink Floyd",
+  "labels": [
+    {
+      "name": "EMI",
+      "catno": "TOCP-71173~75",
+      "entity_type": "1",
+      "entity_type_name": "Label",
+      "id": 26126,
+      "resource_url": "https://api.discogs.com/labels/26126",
+      "thumbnail_url": "https://i.discogs.com/kyUkdCkRdB9c0UbyACsewybDBqUqAVAU6ndQAp2VII4/rs:fit/g:sm/q:90/h:331/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI2MTI2/LTEyMDY0Njg0NTEu/anBlZw.jpeg"
+    }
+  ],
+  "series": [
+    {
+      "name": "Why Pink Floyd? Experience Edition",
+      "catno": "",
+      "entity_type": "2",
+      "entity_type_name": "Series",
+      "id": 290516,
+      "resource_url": "https://api.discogs.com/labels/290516",
+      "thumbnail_url": "https://i.discogs.com/mytHn4N615bc3m8jHFkGs1M7gkHkYY84tVlNBXDIKVU/rs:fit/g:sm/q:90/h:177/w:175/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI5MDUx/Ni0xNTYxNTQ5Mjg5/LTM4MDMuanBlZw.jpeg"
+    }
+  ],
+  "companies": [
+    {
+      "name": "Super Bear Studios",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 284670,
+      "resource_url": "https://api.discogs.com/labels/284670",
+      "thumbnail_url": "https://i.discogs.com/MqkGDKwpPT4mLdMSTrY9yjCsd6LjGfd7S3pSFNI_k2I/rs:fit/g:sm/q:90/h:430/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI4NDY3/MC0xMzQ3OTI1ODI4/LTU5MTkuanBlZw.jpeg"
+    },
+    {
+      "name": "Studio Miraval",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 271897,
+      "resource_url": "https://api.discogs.com/labels/271897",
+      "thumbnail_url": "https://i.discogs.com/4bQwyKJBhC1G_ZN0HNtTed-2uXdCkNhOAtDT2LPXiy4/rs:fit/g:sm/q:90/h:370/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI3MTg5/Ny0xNjY5NjUyNTEy/LTQyNzcucG5n.jpeg"
+    },
+    {
+      "name": "Producers Workshop",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 275068,
+      "resource_url": "https://api.discogs.com/labels/275068",
+      "thumbnail_url": "https://i.discogs.com/GKAvBQ-Sycqg5suC7J_LQYrzlN51acKPOBmzjXMdoE8/rs:fit/g:sm/q:90/h:600/w:585/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI3NTA2/OC0xNDE5NDYzMTA1/LTY4MDEuanBlZw.jpeg"
+    },
+    {
+      "name": "CBS Studios, New York",
+      "catno": "",
+      "entity_type": "23",
+      "entity_type_name": "Recorded At",
+      "id": 270550,
+      "resource_url": "https://api.discogs.com/labels/270550",
+      "thumbnail_url": "https://i.discogs.com/7P-QV5bNN-c8c25Lb3TS83-HWjrJs9pEpVXZyDtPjJ8/rs:fit/g:sm/q:90/h:319/w:472/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTI3MDU1/MC0xNjMyNzYzNTU3/LTU2ODYuanBlZw.jpeg"
+    },
+    {
+      "name": "Pink Floyd Music Ltd.",
+      "catno": "",
+      "entity_type": "13",
+      "entity_type_name": "Phonographic Copyright (p)",
+      "id": 272650,
+      "resource_url": "https://api.discogs.com/labels/272650"
+    },
+    {
+      "name": "Pink Floyd Music Ltd.",
+      "catno": "",
+      "entity_type": "14",
+      "entity_type_name": "Copyright (c)",
+      "id": 272650,
+      "resource_url": "https://api.discogs.com/labels/272650"
+    },
+    {
+      "name": "EMI Records Ltd.",
+      "catno": "",
+      "entity_type": "5",
+      "entity_type_name": "Licensed To",
+      "id": 63404,
+      "resource_url": "https://api.discogs.com/labels/63404",
+      "thumbnail_url": "https://i.discogs.com/j7eyUKOPLq2XGa0eivsfFHGTqKWym8ph7yn0NR19rVA/rs:fit/g:sm/q:90/h:195/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTYzNDA0/LTE2MTQ1MzQ5Mzgt/OTgyMi5qcGVn.jpeg"
+    },
+    {
+      "name": "EMI Music Japan Inc",
+      "catno": "",
+      "entity_type": "10",
+      "entity_type_name": "Manufactured By",
+      "id": 93293,
+      "resource_url": "https://api.discogs.com/labels/93293",
+      "thumbnail_url": "https://i.discogs.com/OaGRbDtIEQPr21gJalscAFn2diVD_jXOh7e0UfKgQS8/rs:fit/g:sm/q:90/h:600/w:449/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTkzMjkz/LTE2NDE2MTMzOTUt/NTMyMS5qcGVn.jpeg"
+    },
+    {
+      "name": "Das Boot Recording",
+      "catno": "",
+      "entity_type": "29",
+      "entity_type_name": "Mastered At",
+      "id": 284405,
+      "resource_url": "https://api.discogs.com/labels/284405"
+    },
+    {
+      "name": "Victor Entertainment, Inc.",
+      "catno": "",
+      "entity_type": "17",
+      "entity_type_name": "Pressed By",
+      "id": 71242,
+      "resource_url": "https://api.discogs.com/labels/71242",
+      "thumbnail_url": "https://i.discogs.com/vB_IDEJblFMzcLWUku7HPGzEYkX5mB9fSXAvOFtH4Ss/rs:fit/g:sm/q:90/h:500/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTcxMjQy/LTE2NzgxNDAwNzIt/MTk5MS5qcGVn.jpeg"
+    }
+  ],
+  "formats": [
+    {
+      "name": "CD",
+      "qty": "2",
+      "descriptions": [
+        "Album",
+        "Reissue",
+        "Remastered"
+      ]
+    },
+    {
+      "name": "CD",
+      "qty": "1",
+      "descriptions": []
+    },
+    {
+      "name": "All Media",
+      "qty": "1",
+      "descriptions": [],
+      "text": "Slipcase, Gatefold Cardboard Sleeve"
+    }
+  ],
+  "data_quality": "Needs Vote",
+  "community": {
+    "have": 47,
+    "want": 951,
+    "rating": {
+      "count": 14,
+      "average": 4.64
+    },
+    "data_quality": "Needs Vote",
+    "status": "Accepted"
+  },
+  "format_quantity": 4,
+  "date_added": "2012-04-01T17:20:21-07:00",
+  "date_changed": "2023-02-14T13:23:38-08:00",
+  "num_for_sale": 9,
+  "lowest_price": 62.0,
+  "master_id": 11329,
+  "master_url": "https://api.discogs.com/masters/11329",
+  "title": "The Wall • Experience Edition",
+  "country": "Japan",
+  "released": "2012-02-29",
+  "notes": "This Japanese edition comes with: \r\n- an OBI strip, \r\n- a slipcase\r\n- a four-panel gatefold cardboard sleeve, \r\n- a protection sleeve for each CD, \r\n- a 28-page color booklet with lyrics in English, \r\n- an additional 24-page black & white booklet with liner notes and lyrics both in Japanese, as well an overview of the 2011/2012 reissue program.\r\n\r\n2011 remaster.\r\n\r\n(P)&(C)2011 Pink Floyd Music Ltd.\r\n\r\nMade in Japan. \r\n",
+  "released_formatted": "29 Feb 2012",
+  "identifiers": [
+    {
+      "type": "Barcode",
+      "value": "4 988006 892149",
+      "description": "Printed On OBI"
+    },
+    {
+      "type": "Barcode",
+      "value": "4988006892149",
+      "description": "String"
+    },
+    {
+      "type": "Rights Society",
+      "value": "JASRAC"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "TOCP-71173 1A V",
+      "description": "CD1"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "TOCP-71174 1A V",
+      "description": "CD2"
+    },
+    {
+      "type": "Matrix / Runout",
+      "value": "TOCP-71175 1A V",
+      "description": "CD3"
+    },
+    {
+      "type": "Mastering SID Code",
+      "value": "IFPI L245",
+      "description": "CD1, CD2 & CD3"
+    },
+    {
+      "type": "Mould SID Code",
+      "value": "IFPI 4011",
+      "description": "CD1, CD2 & CD3"
+    }
+  ],
+  "videos": [],
+  "genres": [
+    "Rock"
+  ],
+  "styles": [
+    "Art Rock",
+    "Prog Rock"
+  ],
+  "tracklist": [
+    {
+      "position": "1-1",
+      "type_": "track",
+      "title": "In The Flesh?",
+      "duration": "3:20"
+    },
+    {
+      "position": "1-2",
+      "type_": "track",
+      "title": "The Thin Ice",
+      "duration": "2:26"
+    },
+    {
+      "position": "1-3",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 1",
+      "duration": "3:11"
+    },
+    {
+      "position": "1-4",
+      "type_": "track",
+      "title": "The Happiest Days In Our Lives",
+      "duration": "1:50"
+    },
+    {
+      "position": "1-5",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 2",
+      "duration": "3:58"
+    },
+    {
+      "position": "1-6",
+      "type_": "track",
+      "title": "Mother",
+      "duration": "5:34"
+    },
+    {
+      "position": "1-7",
+      "type_": "track",
+      "title": "Goodbye Blue Sky",
+      "duration": "2:47"
+    },
+    {
+      "position": "1-8",
+      "type_": "track",
+      "title": "Empty Spaces",
+      "duration": "2:07"
+    },
+    {
+      "position": "1-9",
+      "type_": "track",
+      "title": "Young Lust",
+      "duration": "3:29"
+    },
+    {
+      "position": "1-10",
+      "type_": "track",
+      "title": "One Of My Turns",
+      "duration": "3:36"
+    },
+    {
+      "position": "1-11",
+      "type_": "track",
+      "title": "Don't Leave Me Now",
+      "duration": "4:14"
+    },
+    {
+      "position": "1-12",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 3",
+      "duration": "1:14"
+    },
+    {
+      "position": "1-13",
+      "type_": "track",
+      "title": "Goodbye Cruel World",
+      "duration": "1:17"
+    },
+    {
+      "position": "2-1",
+      "type_": "track",
+      "title": "Hey You",
+      "duration": "4:40"
+    },
+    {
+      "position": "2-2",
+      "type_": "track",
+      "title": "Is There Anybody Out There?",
+      "duration": "2:41"
+    },
+    {
+      "position": "2-3",
+      "type_": "track",
+      "title": "Nobody Home",
+      "duration": "3:22"
+    },
+    {
+      "position": "2-4",
+      "type_": "track",
+      "title": "Vera",
+      "duration": "1:33"
+    },
+    {
+      "position": "2-5",
+      "type_": "track",
+      "title": "Bring The Boys Back Home",
+      "duration": "1:27"
+    },
+    {
+      "position": "2-6",
+      "type_": "track",
+      "title": "Comfortably Numb",
+      "duration": "6:22"
+    },
+    {
+      "position": "2-7",
+      "type_": "track",
+      "title": "The Show Must Go On",
+      "duration": "1:36"
+    },
+    {
+      "position": "2-8",
+      "type_": "track",
+      "title": "In The Flesh",
+      "duration": "4:15"
+    },
+    {
+      "position": "2-9",
+      "type_": "track",
+      "title": "Run Like Hell",
+      "duration": "4:23"
+    },
+    {
+      "position": "2-10",
+      "type_": "track",
+      "title": "Waiting For The Worms",
+      "duration": "3:57"
+    },
+    {
+      "position": "2-11",
+      "type_": "track",
+      "title": "Stop",
+      "duration": "0:30"
+    },
+    {
+      "position": "2-12",
+      "type_": "track",
+      "title": "The Trial",
+      "duration": "5:18"
+    },
+    {
+      "position": "2-13",
+      "type_": "track",
+      "title": "Outside The Wall",
+      "duration": "1:46"
+    },
+    {
+      "position": "",
+      "type_": "heading",
+      "title": "Work In Progress",
+      "duration": ""
+    },
+    {
+      "position": "",
+      "type_": "heading",
+      "title": "Programme 1 (Band Demos)",
+      "duration": ""
+    },
+    {
+      "position": "3-1",
+      "type_": "track",
+      "title": "Prelude (Vera Lynn) - Roger Waters Original Demo",
+      "duration": "0:58"
+    },
+    {
+      "position": "3-2",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 1",
+      "duration": "4:48"
+    },
+    {
+      "position": "3-3",
+      "type_": "track",
+      "title": "The Thin Ice",
+      "duration": "3:32"
+    },
+    {
+      "position": "3-4",
+      "type_": "track",
+      "title": "Goodbye Blue Sky",
+      "duration": "2:23"
+    },
+    {
+      "position": "3-5",
+      "type_": "track",
+      "title": "Teacher, Teacher",
+      "duration": "2:50"
+    },
+    {
+      "position": "3-6",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 2",
+      "duration": "1:31"
+    },
+    {
+      "position": "3-7",
+      "type_": "track",
+      "title": "Empty Spaces",
+      "duration": "1:54"
+    },
+    {
+      "position": "3-8",
+      "type_": "track",
+      "title": "Young Lust",
+      "duration": "4:27"
+    },
+    {
+      "position": "3-9",
+      "type_": "track",
+      "title": "Mother",
+      "duration": "4:39"
+    },
+    {
+      "position": "3-10",
+      "type_": "track",
+      "title": "Don't Leave Me Now",
+      "duration": "4:35"
+    },
+    {
+      "position": "3-11",
+      "type_": "track",
+      "title": "Sexual Revolution",
+      "duration": "5:01"
+    },
+    {
+      "position": "3-12",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 3",
+      "duration": "1:26"
+    },
+    {
+      "position": "3-13",
+      "type_": "track",
+      "title": "Goodbye Cruel World",
+      "duration": "1:13"
+    },
+    {
+      "position": "",
+      "type_": "heading",
+      "title": "Programme 2 (Band Demos)",
+      "duration": ""
+    },
+    {
+      "position": "3-14",
+      "type_": "track",
+      "title": "In The Flesh?",
+      "duration": "3:25"
+    },
+    {
+      "position": "3-15",
+      "type_": "track",
+      "title": "The Thin Ice",
+      "duration": "2:36"
+    },
+    {
+      "position": "3-16",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 1",
+      "duration": "3:41"
+    },
+    {
+      "position": "3-17",
+      "type_": "track",
+      "title": "The Happiest Days In Our Lives",
+      "duration": "1:44"
+    },
+    {
+      "position": "3-18",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 2",
+      "duration": "1:57"
+    },
+    {
+      "position": "3-19",
+      "type_": "track",
+      "title": "Mother",
+      "duration": "4:34"
+    },
+    {
+      "position": "",
+      "type_": "heading",
+      "title": "Programme 3 (Band Demos)",
+      "duration": ""
+    },
+    {
+      "position": "3-20",
+      "type_": "track",
+      "title": "One Of My Turns",
+      "duration": "2:29"
+    },
+    {
+      "position": "3-21",
+      "type_": "track",
+      "title": "Don't Leave Me Now",
+      "duration": "4:05"
+    },
+    {
+      "position": "3-22",
+      "type_": "track",
+      "title": "Empty Spaces",
+      "duration": "0:52"
+    },
+    {
+      "position": "3-23",
+      "type_": "track",
+      "title": "Backs To The Wall",
+      "duration": "1:33"
+    },
+    {
+      "position": "3-24",
+      "type_": "track",
+      "title": "Another Brick In The Wall, Part 3",
+      "duration": "1:23"
+    },
+    {
+      "position": "3-25",
+      "type_": "track",
+      "title": "Goodbye Cruel World",
+      "duration": "1:05"
+    },
+    {
+      "position": "3-26",
+      "type_": "track",
+      "title": "The Doctor (Comfortably Numb)",
+      "duration": "3:16"
+    },
+    {
+      "position": "3-27",
+      "type_": "track",
+      "title": "Run Like Hell",
+      "duration": "3:09"
+    }
+  ],
+  "extraartists": [
+    {
+      "name": "Bob Ezrin",
+      "anv": "",
+      "join": "",
+      "role": "Arranged By [Orchestra]",
+      "tracks": "",
+      "id": 125350,
+      "resource_url": "https://api.discogs.com/artists/125350"
+    },
+    {
+      "name": "Michael Kamen",
+      "anv": "",
+      "join": "",
+      "role": "Arranged By [Orchestra]",
+      "tracks": "",
+      "id": 106802,
+      "resource_url": "https://api.discogs.com/artists/106802"
+    },
+    {
+      "name": "Bruce Johnston",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 100702,
+      "resource_url": "https://api.discogs.com/artists/100702"
+    },
+    {
+      "name": "Islington Green School",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 386604,
+      "resource_url": "https://api.discogs.com/artists/386604"
+    },
+    {
+      "name": "Jim Haas",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277535,
+      "resource_url": "https://api.discogs.com/artists/277535"
+    },
+    {
+      "name": "Joe Chemay",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277531,
+      "resource_url": "https://api.discogs.com/artists/277531"
+    },
+    {
+      "name": "Jon Joyce",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 318148,
+      "resource_url": "https://api.discogs.com/artists/318148"
+    },
+    {
+      "name": "Stan Farber",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 277530,
+      "resource_url": "https://api.discogs.com/artists/277530"
+    },
+    {
+      "name": "Toni Tennille",
+      "anv": "",
+      "join": "",
+      "role": "Backing Vocals",
+      "tracks": "",
+      "id": 386605,
+      "resource_url": "https://api.discogs.com/artists/386605"
+    },
+    {
+      "name": "James Guthrie",
+      "anv": "",
+      "join": "",
+      "role": "Co-producer, Engineer",
+      "tracks": "",
+      "id": 171450,
+      "resource_url": "https://api.discogs.com/artists/171450"
+    },
+    {
+      "name": "Stormstudios",
+      "anv": "",
+      "join": "",
+      "role": "Design [Experience Design]",
+      "tracks": "",
+      "id": 1040780,
+      "resource_url": "https://api.discogs.com/artists/1040780"
+    },
+    {
+      "name": "Gerald Scarfe",
+      "anv": "",
+      "join": "",
+      "role": "Design [Sleeve]",
+      "tracks": "",
+      "id": 1831200,
+      "resource_url": "https://api.discogs.com/artists/1831200"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Design [Sleeve]",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "Brian Christian",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 329354,
+      "resource_url": "https://api.discogs.com/artists/329354"
+    },
+    {
+      "name": "John McClure",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 381298,
+      "resource_url": "https://api.discogs.com/artists/381298"
+    },
+    {
+      "name": "Nick Griffiths",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 259621,
+      "resource_url": "https://api.discogs.com/artists/259621"
+    },
+    {
+      "name": "Patrice Quef",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 386606,
+      "resource_url": "https://api.discogs.com/artists/386606"
+    },
+    {
+      "name": "Rick Hart",
+      "anv": "",
+      "join": "",
+      "role": "Engineer",
+      "tracks": "",
+      "id": 376979,
+      "resource_url": "https://api.discogs.com/artists/376979"
+    },
+    {
+      "name": "James Guthrie",
+      "anv": "",
+      "join": "",
+      "role": "Mastered By",
+      "tracks": "",
+      "id": 171450,
+      "resource_url": "https://api.discogs.com/artists/171450"
+    },
+    {
+      "name": "Joel Plante",
+      "anv": "",
+      "join": "",
+      "role": "Mastered By",
+      "tracks": "",
+      "id": 409280,
+      "resource_url": "https://api.discogs.com/artists/409280"
+    },
+    {
+      "name": "David Gilmour",
+      "anv": "",
+      "join": "",
+      "role": "Performer",
+      "tracks": "",
+      "id": 110863,
+      "resource_url": "https://api.discogs.com/artists/110863"
+    },
+    {
+      "name": "Nick Mason",
+      "anv": "",
+      "join": "",
+      "role": "Performer",
+      "tracks": "",
+      "id": 246097,
+      "resource_url": "https://api.discogs.com/artists/246097"
+    },
+    {
+      "name": "Richard Wright",
+      "anv": "",
+      "join": "",
+      "role": "Performer",
+      "tracks": "",
+      "id": 110861,
+      "resource_url": "https://api.discogs.com/artists/110861"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Performer",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "Bob Ezrin",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 125350,
+      "resource_url": "https://api.discogs.com/artists/125350"
+    },
+    {
+      "name": "David Gilmour",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 110863,
+      "resource_url": "https://api.discogs.com/artists/110863"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Producer",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    },
+    {
+      "name": "Bob Ezrin",
+      "anv": "",
+      "join": "",
+      "role": "Written-By",
+      "tracks": "2-12",
+      "id": 125350,
+      "resource_url": "https://api.discogs.com/artists/125350"
+    },
+    {
+      "name": "David Gilmour",
+      "anv": "",
+      "join": "",
+      "role": "Written-By",
+      "tracks": "1-9, 2-6, 2-9, 3-8, 3-26, 3-27",
+      "id": 110863,
+      "resource_url": "https://api.discogs.com/artists/110863"
+    },
+    {
+      "name": "Roger Waters",
+      "anv": "",
+      "join": "",
+      "role": "Written-By",
+      "tracks": "",
+      "id": 110862,
+      "resource_url": "https://api.discogs.com/artists/110862"
+    }
+  ],
+  "images": [
+    {
+      "type": "primary",
+      "uri": "https://i.discogs.com/rJeiy6uTLeN_QaqzYgjRubyM3NcFylPEuhNfEPxHoYU/rs:fit/g:sm/q:90/h:559/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC0yNzczLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/rJeiy6uTLeN_QaqzYgjRubyM3NcFylPEuhNfEPxHoYU/rs:fit/g:sm/q:90/h:559/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC0yNzczLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/yMMdpohZqFo19CsM2nLJ7vAwv3oyCkQquN_xFVRm9-E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC0yNzczLmpwZWc.jpeg",
+      "width": 600,
+      "height": 559
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Kc42WWrrRyUIbkpgomEqPNX6BNQYfbxkfQF9ROHYX5A/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC02ODAyLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Kc42WWrrRyUIbkpgomEqPNX6BNQYfbxkfQF9ROHYX5A/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC02ODAyLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/L0CRy1FCqDYNHGYNeDDttZkDzyQclisqQCGG5Wza7Q8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC02ODAyLmpwZWc.jpeg",
+      "width": 600,
+      "height": 587
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/1J1uRyLpCmUVb-1fVtmAUe6FMdb0xUFAki_ari8PesE/rs:fit/g:sm/q:90/h:600/w:404/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MC0yMzkwLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/1J1uRyLpCmUVb-1fVtmAUe6FMdb0xUFAki_ari8PesE/rs:fit/g:sm/q:90/h:600/w:404/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MC0yMzkwLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/IgwOfXvkP2T1px9VhaYkA-ozZRI9GCgT0_mmTggxm9E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MC0yMzkwLmpwZWc.jpeg",
+      "width": 404,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/MrOWmOVRkZ8JaWE1PGXQNCpOB3coWX35X7Rx_MHZRm0/rs:fit/g:sm/q:90/h:600/w:413/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MS0zNzgyLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/MrOWmOVRkZ8JaWE1PGXQNCpOB3coWX35X7Rx_MHZRm0/rs:fit/g:sm/q:90/h:600/w:413/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MS0zNzgyLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/iDY4FzUMLB3lCZ0JK5-l2xzxg3bFud5TNHjmtZbuqHo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTkz/MS0zNzgyLmpwZWc.jpeg",
+      "width": 413,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Z5iHXtnDHu2-G4aYTUjtXBWjdR7rRI10WEXfX_QVLyc/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/Ny01MjU3LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Z5iHXtnDHu2-G4aYTUjtXBWjdR7rRI10WEXfX_QVLyc/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/Ny01MjU3LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/MpKyX2Uvf_LlNbWFppQwX6nfZUSNzXw9YJAuESDvgDc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/Ny01MjU3LmpwZWc.jpeg",
+      "width": 600,
+      "height": 533
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/pmGLWIDA95DlB4KV_3hAVoBUfxhREAHzWXHerEXY2Ts/rs:fit/g:sm/q:90/h:108/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjAz/MS00NzMxLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/pmGLWIDA95DlB4KV_3hAVoBUfxhREAHzWXHerEXY2Ts/rs:fit/g:sm/q:90/h:108/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjAz/MS00NzMxLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/6PF53R-R-wSGKNHS2RZbVVG3PnzVXluA5OadJ7r8xhM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjAz/MS00NzMxLmpwZWc.jpeg",
+      "width": 600,
+      "height": 108
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/OwINa60VZwrCvRGXIJ1LAEcPCWl6p7PzhI1Q5gIU1Bc/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/OC05MTYxLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/OwINa60VZwrCvRGXIJ1LAEcPCWl6p7PzhI1Q5gIU1Bc/rs:fit/g:sm/q:90/h:538/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/OC05MTYxLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/_JN--IWZ-_50o1i9_XITl0qO73rPOrqu_PrdErqQvfs/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMTk0/OC05MTYxLmpwZWc.jpeg",
+      "width": 600,
+      "height": 538
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/IW_NYuirUn678NcYraMWOaWqzAiZYVoQqsmOF9DiYa8/rs:fit/g:sm/q:90/h:125/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/OC03OTQ4LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/IW_NYuirUn678NcYraMWOaWqzAiZYVoQqsmOF9DiYa8/rs:fit/g:sm/q:90/h:125/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/OC03OTQ4LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/JGwCeb0dxukQI1cgZjddifpoFd_qgRYek5Hw0j_iF7k/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/OC03OTQ4LmpwZWc.jpeg",
+      "width": 600,
+      "height": 125
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/qdRHmYsaFNmb9JgongWBBtf-DawVLWw6GmExjURHo8M/rs:fit/g:sm/q:90/h:131/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ni03NDMxLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/qdRHmYsaFNmb9JgongWBBtf-DawVLWw6GmExjURHo8M/rs:fit/g:sm/q:90/h:131/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ni03NDMxLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/jID8WqON8_t0Wlemat7qai4D7Wz0V6AivDzu11CML_8/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ni03NDMxLmpwZWc.jpeg",
+      "width": 600,
+      "height": 131
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/G5k8taYTI-9SS8DkJ_att6bQzMdAJNNywzg8wiajxCk/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0xMDgzLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/G5k8taYTI-9SS8DkJ_att6bQzMdAJNNywzg8wiajxCk/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0xMDgzLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/YvNHgjm8PS_CIa9AQFK-oV4gnQnQCpFSWUYq1qRRmPY/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0xMDgzLmpwZWc.jpeg",
+      "width": 600,
+      "height": 598
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/k30OP7xjZF21koKsgVcPsGwdoxs6ohFB0F_k_PXNwgg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/Ni0xMTgzLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/k30OP7xjZF21koKsgVcPsGwdoxs6ohFB0F_k_PXNwgg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/Ni0xMTgzLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/6Grh0UsHWiOrz4b6BG3ElcGhQdieRPaeiklkXdVBOvo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/Ni0xMTgzLmpwZWc.jpeg",
+      "width": 600,
+      "height": 597
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/vloO6QisYMneq90sRHVFXwJpGPt8o8oIvjawboeaS8k/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0zNzczLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/vloO6QisYMneq90sRHVFXwJpGPt8o8oIvjawboeaS8k/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0zNzczLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/3bX7G3tQecs8Iq0iPWqx07ENXVvGn4L6rdW_cEieSzc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA1/NS0zNzczLmpwZWc.jpeg",
+      "width": 599,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/CFpBnFRgE6TOnR5jtKI-8EtjIAVWLUxI6dlyWFBuOdE/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni01OTc1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/CFpBnFRgE6TOnR5jtKI-8EtjIAVWLUxI6dlyWFBuOdE/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni01OTc1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/AkFaAPE-fOW4LwQNWnfhwV7sHzeBi71dVvNbT6-Smjk/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni01OTc1LmpwZWc.jpeg",
+      "width": 600,
+      "height": 585
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/j5dV-1qyWk7nd9fQza8byi9uyfC2owtfme3nrh11uPo/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/NS0zMDQ1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/j5dV-1qyWk7nd9fQza8byi9uyfC2owtfme3nrh11uPo/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/NS0zMDQ1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/AMfAjdOKQhaR_keSaYvHR1IcRDUS18R0Q9hBCPaw19E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/NS0zMDQ1LmpwZWc.jpeg",
+      "width": 600,
+      "height": 593
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Xr8mX5Kf7KzkJ6g_Vyqad2aZewg8K2YJTU7zPdkCAgk/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni0xMjIyLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Xr8mX5Kf7KzkJ6g_Vyqad2aZewg8K2YJTU7zPdkCAgk/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni0xMjIyLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/i5hii7kzHh11pXNinMrXFRgM0B7mCCjwE3O7nzftp2A/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA3/Ni0xMjIyLmpwZWc.jpeg",
+      "width": 600,
+      "height": 597
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Yx-dawMw_p_lto9VWpnxGI9l2xt1oNJKf0YANIJDEv0/rs:fit/g:sm/q:90/h:298/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA5/NC0zNTAxLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Yx-dawMw_p_lto9VWpnxGI9l2xt1oNJKf0YANIJDEv0/rs:fit/g:sm/q:90/h:298/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA5/NC0zNTAxLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/izXekhAnFYtwSKz2ZvuuVpQ6OaAwrBxnjV5bfms29AM/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjA5/NC0zNTAxLmpwZWc.jpeg",
+      "width": 600,
+      "height": 298
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/AYNwr7JrkiT9Rcx_sfQzeAdW9hTAdi_xOK4WzLaC-NE/rs:fit/g:sm/q:90/h:301/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEw/MS00MTQ4LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/AYNwr7JrkiT9Rcx_sfQzeAdW9hTAdi_xOK4WzLaC-NE/rs:fit/g:sm/q:90/h:301/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEw/MS00MTQ4LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/_C-pn9h2YaXczoGJb3FPBFCNxccKqRyADV1hVXOIl18/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEw/MS00MTQ4LmpwZWc.jpeg",
+      "width": 600,
+      "height": 301
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/Bw-rzq_YqhYqcsdN1LxvBkGT7JGUckej_8GXCT-wG9I/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEy/MS04NjQ4LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/Bw-rzq_YqhYqcsdN1LxvBkGT7JGUckej_8GXCT-wG9I/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEy/MS04NjQ4LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/dm66NU2OiHMEDjTn9yk8xiC1omLAKZD8N-wzcLNZwIo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEy/MS04NjQ4LmpwZWc.jpeg",
+      "width": 599,
+      "height": 600
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/lqvCZylq1s66yI3KbJko4jDx_xoIf29ug89oqbiHyOQ/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny0zODEzLmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/lqvCZylq1s66yI3KbJko4jDx_xoIf29ug89oqbiHyOQ/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny0zODEzLmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/SC0cupt4ystXNfY-3fw-ygHRzIQm7MnRUnsPpIi6KEc/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny0zODEzLmpwZWc.jpeg",
+      "width": 600,
+      "height": 590
+    },
+    {
+      "type": "secondary",
+      "uri": "https://i.discogs.com/U5tfkfepWU6Ml9gIBzNWXMnYfFHNcMBbyWJrvM1z0No/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny05NDY1LmpwZWc.jpeg",
+      "resource_url": "https://i.discogs.com/U5tfkfepWU6Ml9gIBzNWXMnYfFHNcMBbyWJrvM1z0No/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny05NDY1LmpwZWc.jpeg",
+      "uri150": "https://i.discogs.com/MF5yok-QX-ZNlh3ptd4tt6AYgGN-CIt6pgxb52xg_OU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTY2NzIxMjEx/Ny05NDY1LmpwZWc.jpeg",
+      "width": 600,
+      "height": 588
+    }
+  ],
+  "thumb": "https://i.discogs.com/yMMdpohZqFo19CsM2nLJ7vAwv3oyCkQquN_xFVRm9-E/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MTEw/NDMtMTU2MTA1ODIz/NC0yNzczLmpwZWc.jpeg",
+  "estimated_weight": 485,
+  "blocked_from_sale": false,
+  "is_offensive": false
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT coalesce(bool_and(\n                      j.operations -> f.operation ->> 'op' = 'move'\n                      AND starts_with(j.operations -> f.operation ->> 'to',\n                                      rtrim(j.root_path, '/') || '/' || $2 || '/')), false)\n                      AS \"parks!\"\n           FROM following_job_files f JOIN jobs j ON j.id = f.job_id WHERE f.job_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "parks!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "64445d76f5c8bc973eed51eeeaf7b779c87dcaa71ba4fe8028a76df56d862eb8"
+}

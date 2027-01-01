@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE transfer_files SET failures = failures + 1, message = $2\n                     WHERE job_id = $1 AND (starts_with($4 || to_path, $3)\n                                            OR starts_with($4 || kept_path, $3))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bb5a0d78c4b1f06a6106060e93d693b78c339b8f02aa597eb7a8b4bb24dbbb17"
+}

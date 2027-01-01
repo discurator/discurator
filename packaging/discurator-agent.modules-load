@@ -1,0 +1,4 @@
+# Load the SCSI CD-ROM driver at boot, so the sr block driver is registered
+# before discurator-agent starts: its unit's DeviceAllow=block-sr can only
+# allow /dev/srN when sr is in /proc/devices at the service's start.
+sr_mod

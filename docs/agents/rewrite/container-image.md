@@ -1,0 +1,5 @@
+# Container image
+
+`Dockerfile` builds the release server and the web app into one image, published for each release (`docs/agents/image.md`). With `DISCURATOR_WEB_ROOT` set, the server serves the built app at `/`, with `index.html` for client-side routes, while `/api`, `/healthz` and `/openapi.json` stay the API's. Building and running it locally: `docs/agents/image.md`.
+
+**Compressed files**. The image's build writes a Brotli and a gzip copy (`.br`, `.gz`) beside each JavaScript, CSS, HTML, SVG, manifest and `.wasm` file of the web app, with `npm run compress` (`web/compress-dist.ts`), and the server sends a browser the Brotli one if it accepts that, or else the gzip one (`src/web.rs`), with `Vary: Accept-Encoding`. It never compresses anything itself. A web root without the copies, such as one from `npm run build` alone, is served as it is. The API's answers aren't compressed, on purpose: they hold secrets next to text a caller chose, which a compressed size can give away (BREACH), so that needs a decision of its own.
